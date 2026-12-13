@@ -1,0 +1,5346 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{THEME}}" data-photo-filter="{{PHOTO_FILTER}}" data-gift-mode="{{GIFT_MODE}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{PAGE_TITLE}}</title>
+<style>
+  /* =========================================================================
+     XMAS ADVENT CALENDAR MAKER — MUSEUM-GRADE OFFLINE ENGINE
+     3 Built-in Architectural Themes: manor | mahogany | nordic-wood
+     ========================================================================= */
+  :root {
+    --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --star-power: 0.25;
+  }
+
+  /* Theme 1: 欧式暖灯雪夜老洋房 (Default) */
+  [data-theme="manor"] {
+    --bg-sky-top: #09111f;
+    --bg-sky-mid: #101b2d;
+    --bg-sky-bot: #1c2f4a;
+    --hill-back: #132238;
+    --hill-front: #1a2d47;
+    --snow-tint: #f4f8fc;
+    --snow-shadow: #c7d7ea;
+
+    --header-bg: rgb(14 25 43 / 0.78);
+    --header-border: rgb(245 199 107 / 0.26);
+    --header-text: #f6efe2;
+    --header-muted: #b8c6db;
+
+    --roof-fill: #1e314b;
+    --roof-dark: #132136;
+    --roof-trim: #e5bd6c;
+    --chimney-fill: #8d4536;
+    --chimney-dark: #632d22;
+
+    --house-wall: #efe3cf;
+    --house-wall-2: #e3d1b4;
+    --house-pilaster: #c9ae89;
+    --house-border: #8a6c49;
+    --house-shadow: rgb(4 9 18 / 0.62);
+
+    --plate-bg: linear-gradient(135deg, #2d2013 0%, #4b351e 48%, #2a1d11 100%);
+    --plate-border: #e7c06d;
+    --plate-text: #fdf4df;
+    --plate-sub: #e6cfa0;
+
+    --door-a: #1d4a3c;
+    --door-a-dark: #123127;
+    --door-a-text: #f8ecd2;
+    --door-b: #7b242c;
+    --door-b-dark: #54161c;
+    --door-b-text: #fdf0d8;
+    --door-c: #223b5a;
+    --door-c-dark: #15273d;
+    --door-c-text: #f5ebd5;
+
+    --door-frame: #cfa556;
+    --cubby-bg: radial-gradient(circle at 50% 35%, #5b3b1e 0%, #2a190d 78%);
+    --cubby-glow: #f5c76b;
+    --cubby-text: #fdf3dc;
+
+    --gold: #dfb357;
+    --gold-bright: #ffe28a;
+    --accent-crimson: #a82832;
+    --accent-pine: #215240;
+
+    --dialog-bg: #172438;
+    --dialog-surface: #fcf7ec;
+    --dialog-ink: #291e16;
+    --dialog-border: #dfb357;
+    --focus-ring: #ffe28a;
+    --plinth-bg: linear-gradient(180deg, #4b3d33 0%, #2d241e 100%);
+    --plinth-text: #f5ebd9;
+  }
+
+  /* Theme 2: 复古红木黄铜百宝格 */
+  [data-theme="mahogany"] {
+    --bg-sky-top: #120706;
+    --bg-sky-mid: #200d0b;
+    --bg-sky-bot: #311510;
+    --hill-back: #26100d;
+    --hill-front: #1a0a08;
+    --snow-tint: #f8efe4;
+    --snow-shadow: #d5c1af;
+
+    --header-bg: rgb(35 15 12 / 0.84);
+    --header-border: rgb(216 171 84 / 0.34);
+    --header-text: #f9efdc;
+    --header-muted: #d6bca0;
+
+    --roof-fill: #3b1812;
+    --roof-dark: #220c09;
+    --roof-trim: #d8ab54;
+    --chimney-fill: #59241b;
+    --chimney-dark: #38140e;
+
+    --house-wall: #2b130f;
+    --house-wall-2: #210e0b;
+    --house-pilaster: #472018;
+    --house-border: #b88a3a;
+    --house-shadow: rgb(7 2 2 / 0.72);
+
+    --plate-bg: linear-gradient(135deg, #3c2610 0%, #6b491f 50%, #36200d 100%);
+    --plate-border: #e6be6c;
+    --plate-text: #fff5de;
+    --plate-sub: #ebd19a;
+
+    --door-a: #451c16;
+    --door-a-dark: #2c100c;
+    --door-a-text: #f5dca5;
+    --door-b: #5a1b20;
+    --door-b-dark: #3a0f13;
+    --door-b-text: #f9e4b4;
+    --door-c: #381812;
+    --door-c-dark: #230d09;
+    --door-c-text: #f2d598;
+
+    --door-frame: #d8ab54;
+    --cubby-bg: radial-gradient(circle at 50% 35%, #8f222c 0%, #521017 78%);
+    --cubby-glow: #f5c970;
+    --cubby-text: #fff3db;
+
+    --gold: #d8ab54;
+    --gold-bright: #ffe094;
+    --accent-crimson: #8f1d28;
+    --accent-pine: #284b3a;
+
+    --dialog-bg: #26120e;
+    --dialog-surface: #fbf6ec;
+    --dialog-ink: #2a1812;
+    --dialog-border: #d8ab54;
+    --focus-ring: #ffe094;
+    --plinth-bg: linear-gradient(180deg, #381913 0%, #1d0c09 100%);
+    --plinth-text: #f6e7cb;
+  }
+
+  /* Theme 3: 北欧松木红白手作盒 */
+  [data-theme="nordic-wood"] {
+    --bg-sky-top: #20343e;
+    --bg-sky-mid: #2f4a57;
+    --bg-sky-bot: #416270;
+    --hill-back: #34525e;
+    --hill-front: #e7eef2;
+    --snow-tint: #ffffff;
+    --snow-shadow: #cfe0ea;
+
+    --header-bg: rgb(32 52 62 / 0.84);
+    --header-border: rgb(239 228 210 / 0.34);
+    --header-text: #faf6ef;
+    --header-muted: #c9dce3;
+
+    --roof-fill: #b8322c;
+    --roof-dark: #87201c;
+    --roof-trim: #f7efe2;
+    --chimney-fill: #9b2a25;
+    --chimney-dark: #6f1a16;
+
+    --house-wall: #efe4d2;
+    --house-wall-2: #e3d3ba;
+    --house-pilaster: #d7c2a3;
+    --house-border: #b59b78;
+    --house-shadow: rgb(15 28 36 / 0.44);
+
+    --plate-bg: linear-gradient(135deg, #264e3e 0%, #1d3d30 100%);
+    --plate-border: #f3e6d0;
+    --plate-text: #fdfaf4;
+    --plate-sub: #d7e7de;
+
+    --door-a: #f7f0e4;
+    --door-a-dark: #dfd1bb;
+    --door-a-text: #3a261b;
+    --door-b: #b8322c;
+    --door-b-dark: #89211d;
+    --door-b-text: #fdf7ee;
+    --door-c: #264e3e;
+    --door-c-dark: #19362a;
+    --door-c-text: #f7f1e6;
+
+    --door-frame: #c9a778;
+    --cubby-bg: radial-gradient(circle at 50% 35%, #f5dfb9 0%, #d4b686 82%);
+    --cubby-glow: #fff2cf;
+    --cubby-text: #382315;
+
+    --gold: #d29a43;
+    --gold-bright: #ffe18f;
+    --accent-crimson: #b8322c;
+    --accent-pine: #264e3e;
+
+    --dialog-bg: #264e3e;
+    --dialog-surface: #fdfaf3;
+    --dialog-ink: #2c2017;
+    --dialog-border: #d29a43;
+    --focus-ring: #ffe18f;
+    --plinth-bg: linear-gradient(180deg, #b8322c 0%, #86201c 100%);
+    --plinth-text: #fdf7ee;
+  }
+
+  /* Base Reset */
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html[data-gift-mode="true"] #btn-photo-studio { display: none !important; }
+
+  /* 3 Curated Photo Atmosphere Filters */
+  :root,
+  [data-photo-filter="polaroid"] {
+    --photo-developed-filter: contrast(1.06) saturate(0.92) sepia(0.14) brightness(1.02);
+  }
+  [data-photo-filter="warm-film"] {
+    --photo-developed-filter: contrast(1.1) saturate(1.12) sepia(0.18) hue-rotate(-5deg) brightness(0.99);
+  }
+  [data-photo-filter="original"] {
+    --photo-developed-filter: contrast(1.02) saturate(1.03) brightness(1.01);
+  }
+  html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    color: var(--header-text);
+    background:
+      radial-gradient(ellipse 80% 55% at 50% 10%, rgb(255 218 145 / 0.11), transparent 65%),
+      linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-mid) 52%, var(--bg-sky-bot) 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.45s ease;
+  }
+
+  /* Focus accessibility (WCAG 1.4.11 3:1 ring) */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2.5px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  /* Tactile button defaults */
+  :where(button) {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    transition: transform 160ms ease-out, scale 160ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out, color 180ms ease-out;
+  }
+  :where(button):active:not(:disabled) {
+    scale: 0.97;
+  }
+
+  /* Background Canvas & Starry Horizon */
+  #snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .horizon-hills {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 170px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.85;
+  }
+
+  /* =========================================================================
+     TOP CONTROL BAR
+     ========================================================================= */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--header-border);
+    padding: 10px 18px;
+  }
+  .top-bar-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+  }
+  .brand-cluster {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .crest-mini {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.01em;
+    color: #fff6df;
+    background: radial-gradient(circle at 32% 30%, #c83e42 0%, #831b22 72%, #591015 100%);
+    border: 1.5px solid var(--gold);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.35), inset 0 1px 2px rgb(255 235 185 / 0.38);
+    flex-shrink: 0;
+  }
+  .progress-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    background: rgb(255 255 255 / 0.08);
+    border: 1px solid var(--header-border);
+    color: var(--header-text);
+    white-space: nowrap;
+  }
+  .progress-pill strong {
+    color: var(--gold-bright);
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+  }
+
+  .controls-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Segmented Unlock Mode Toggle */
+  .mode-switch {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.28);
+    border: 1px solid var(--header-border);
+  }
+  .mode-btn {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--header-muted);
+    white-space: nowrap;
+  }
+  .mode-btn:hover {
+    color: var(--header-text);
+  }
+  .mode-btn.is-active {
+    background: linear-gradient(135deg, var(--gold) 0%, #c69135 100%);
+    color: #211306;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
+  }
+
+  .tool-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    background: rgb(255 255 255 / 0.08);
+    border: 1px solid var(--header-border);
+    color: var(--header-text);
+    white-space: nowrap;
+  }
+  .tool-btn:hover {
+    background: rgb(255 255 255 / 0.16);
+    border-color: var(--gold);
+    box-shadow: 0 2px 10px rgb(0 0 0 / 0.25);
+  }
+  .tool-btn.is-warn {
+    background: rgb(184 50 44 / 0.88);
+    border-color: #ffd399;
+    color: #fff;
+  }
+  .tool-btn-photo {
+    background: linear-gradient(135deg, rgb(245 199 107 / 0.22) 0%, rgb(196 138 42 / 0.28) 100%);
+    border-color: var(--gold);
+    color: #fff6dc;
+    font-weight: 600;
+  }
+  .tool-btn-photo:hover {
+    background: linear-gradient(135deg, rgb(245 199 107 / 0.36) 0%, rgb(196 138 42 / 0.44) 100%);
+    box-shadow: 0 2px 12px rgb(245 199 107 / 0.28);
+  }
+
+  /* =========================================================================
+     MAIN STAGE & ARCHITECTURAL ADVENT HOUSE
+     ========================================================================= */
+  .stage {
+    position: relative;
+    z-index: 5;
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 20px 18px 56px;
+  }
+
+  .advent-house {
+    position: relative;
+    margin: 0 auto;
+    max-width: 940px;
+  }
+
+  /* Roof SVG sits seamlessly atop the house body */
+  .house-roof-wrap {
+    position: relative;
+    width: 100%;
+    margin-bottom: -8px;
+    z-index: 4;
+    filter: drop-shadow(0 14px 22px rgb(0 0 0 / 0.36));
+  }
+  .house-roof-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  /* Rising Chimney Smoke */
+  .smoke-puff {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    body:not(.motion-paused) .smoke-puff {
+      animation: chimneySmoke 5.4s ease-out infinite;
+    }
+    body:not(.motion-paused) .smoke-puff.s2 { animation-delay: 1.8s; }
+    body:not(.motion-paused) .smoke-puff.s3 { animation-delay: 3.6s; }
+  }
+  @keyframes chimneySmoke {
+    0%   { opacity: 0; transform: translate(0, 0) scale(0.55); }
+    20%  { opacity: 0.42; }
+    70%  { opacity: 0.18; transform: translate(16px, -38px) scale(1.25); }
+    100% { opacity: 0; transform: translate(28px, -62px) scale(1.65); }
+  }
+
+  /* Attic Christmas Star Radiance */
+  .star-aura {
+    opacity: calc(0.18 + var(--star-power) * 0.72);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    transform-origin: 480px 116px;
+  }
+  .advent-house.is-complete .star-aura {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .advent-house.is-complete .star-aura {
+      animation: starPulse 2.8s ease-in-out infinite;
+    }
+  }
+  @keyframes starPulse {
+    0%, 100% { transform: scale(1); opacity: 0.92; }
+    50%      { transform: scale(1.16); opacity: 1; }
+  }
+
+  /* Garland Bulbs along Roof Eaves */
+  .garland-bulb {
+    transition: fill 0.4s ease, filter 0.4s ease, opacity 0.4s ease;
+    fill: rgb(255 245 215 / 0.28);
+  }
+  .garland-bulb-halo {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .garland-bulb-wrap.is-lit .garland-bulb {
+    fill: #ffe382;
+  }
+  .garland-bulb-wrap.is-lit .garland-bulb-halo {
+    opacity: 0.95;
+  }
+
+  /* Architectural House Facade Body */
+  .house-body {
+    position: relative;
+    margin: 0 24px;
+    padding: 20px 26px 28px;
+    background:
+      linear-gradient(180deg, rgb(0 0 0 / 0.16) 0%, transparent 18px),
+      repeating-linear-gradient(90deg, rgb(255 255 255 / 0.025) 0 18px, transparent 18px 36px),
+      linear-gradient(180deg, var(--house-wall) 0%, var(--house-wall-2) 100%);
+    border-left: 5px solid var(--house-border);
+    border-right: 5px solid var(--house-border);
+    box-shadow:
+      0 26px 58px var(--house-shadow),
+      inset 14px 0 0 var(--house-pilaster),
+      inset -14px 0 0 var(--house-pilaster),
+      inset 15px 0 0 rgb(0 0 0 / 0.14),
+      inset -15px 0 0 rgb(0 0 0 / 0.14);
+    transition: background 0.4s ease, border-color 0.4s ease;
+  }
+
+  /* Brass / Wood Dedication Nameplate */
+  .house-nameplate {
+    position: relative;
+    max-width: 680px;
+    margin: 2px auto 22px;
+    padding: 14px 28px 15px;
+    text-align: center;
+    background: var(--plate-bg);
+    border: 2px solid var(--plate-border);
+    border-radius: 10px;
+    box-shadow:
+      0 8px 20px rgb(0 0 0 / 0.28),
+      inset 0 0 0 3px rgb(255 234 176 / 0.16);
+  }
+  .plate-rivet {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff0c2, var(--gold) 65%, #6e4e18 100%);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+  }
+  .plate-rivet.tl { top: 7px; left: 8px; }
+  .plate-rivet.tr { top: 7px; right: 8px; }
+  .plate-rivet.bl { bottom: 7px; left: 8px; }
+  .plate-rivet.br { bottom: 7px; right: 8px; }
+
+  .nameplate-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(19px, 2.7vw, 27px);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--plate-text);
+    text-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+  }
+  .nameplate-title [data-slot="recipient"] {
+    color: var(--gold-bright);
+  }
+  .nameplate-sub {
+    margin: 5px 0 0;
+    font-size: 13.5px;
+    letter-spacing: 0.04em;
+    color: var(--plate-sub);
+  }
+
+  /* =========================================================================
+     DOOR GRID (7 / 12 / 24 Responsive Layouts)
+     ========================================================================= */
+  .doors-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    padding: 4px 10px;
+  }
+  .doors-grid[data-count="24"] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .doors-grid[data-count="7"] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+  }
+  .doors-grid[data-count="7"] .door-slot {
+    flex: 0 1 calc(25% - 14px);
+    min-width: 155px;
+  }
+
+  /* Individual 3D Hinged Door Slot */
+  .door-slot {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 4.65;
+    padding: 0;
+    border-radius: 10px;
+    perspective: 950px;
+    text-align: left;
+    background: transparent;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .door-slot:active {
+    scale: 0.985;
+  }
+
+  /* Interior Recessed Glowing Cubby */
+  .door-cubby {
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    background: var(--cubby-bg);
+    border: 2px solid var(--door-frame);
+    box-shadow:
+      inset 0 6px 18px rgb(0 0 0 / 0.65),
+      inset 0 0 24px rgb(255 206 115 / 0.24);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 10px;
+    text-align: center;
+    color: var(--cubby-text);
+    overflow: hidden;
+  }
+  .cubby-glow-halo {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 42%, rgb(255 217 125 / 0.28), transparent 70%);
+    pointer-events: none;
+  }
+  .cubby-icon {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 6px;
+    color: var(--gold-bright);
+    filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.45));
+  }
+  .cubby-photo-mini {
+    width: 48px;
+    height: 38px;
+    padding: 2.5px 2.5px 6px;
+    margin-bottom: 5px;
+    background: #fdf9ef;
+    border-radius: 3px;
+    box-shadow: 0 3px 9px rgb(0 0 0 / 0.46);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cubby-photo-mini { transform: rotate(-2deg); }
+  }
+  .cubby-photo-mini img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--photo-pos, 50% 22%);
+    filter: var(--photo-developed-filter);
+    border-radius: 1.5px;
+  }
+  .doors-grid[data-count="24"] .cubby-photo-mini {
+    width: 36px;
+    height: 28px;
+    padding: 1.5px 1.5px 4px;
+  }
+  .cubby-type {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    opacity: 0.85;
+    margin-bottom: 3px;
+  }
+  .cubby-title {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    max-width: 100%;
+  }
+  .cubby-badge {
+    margin-top: 7px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 600;
+    background: rgb(255 224 140 / 0.2);
+    border: 1px solid rgb(255 224 140 / 0.5);
+    color: var(--gold-bright);
+  }
+  .cubby-badge.is-redeemed {
+    background: rgb(184 42 48 / 0.88);
+    border-color: #ffd3c4;
+    color: #fff6f2;
+  }
+
+  /* Swinging 3D Door Leaf */
+  .door-leaf {
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    padding: 10px 10px 9px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    border: 2px solid var(--door-frame);
+    box-shadow:
+      0 6px 14px rgb(0 0 0 / 0.34),
+      inset 0 0 0 4px rgb(255 255 255 / 0.08),
+      inset 0 0 0 6px rgb(0 0 0 / 0.16);
+    /* Fallback easing, overridden inline by physics-based linear() spring */
+    transition: transform 0.65s cubic-bezier(0.34, 1.35, 0.64, 1), box-shadow 0.25s ease, filter 0.25s ease;
+    transition-timing-function: linear(0, 0.08 4%, 0.42 12%, 0.82 22%, 1.06 34%, 1.07 42%, 0.99 56%, 1.01 72%, 1);
+  }
+
+  /* Alternating architectural door colors */
+  .door-slot[data-tone="a"] .door-leaf {
+    background: linear-gradient(155deg, var(--door-a) 0%, var(--door-a-dark) 100%);
+    color: var(--door-a-text);
+  }
+  .door-slot[data-tone="b"] .door-leaf {
+    background: linear-gradient(155deg, var(--door-b) 0%, var(--door-b-dark) 100%);
+    color: var(--door-b-text);
+  }
+  .door-slot[data-tone="c"] .door-leaf {
+    background: linear-gradient(155deg, var(--door-c) 0%, var(--door-c-dark) 100%);
+    color: var(--door-c-text);
+  }
+
+  /* Recessed panel border & brass hinges + doorknob */
+  .door-leaf::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid currentColor;
+    opacity: 0.22;
+    border-radius: 6px;
+    pointer-events: none;
+  }
+  .door-hinge {
+    position: absolute;
+    left: -3px;
+    width: 6px;
+    height: 16px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #fae096 0%, #b38028 100%);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.5);
+    pointer-events: none;
+  }
+  .door-hinge.h-top { top: 22%; }
+  .door-hinge.h-bot { bottom: 22%; }
+
+  .door-knob {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 32%, #fff3c7 0%, #dfad47 55%, #7a5210 100%);
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.5);
+    pointer-events: none;
+  }
+
+  .door-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 10.5px;
+    opacity: 0.86;
+    z-index: 1;
+  }
+  .door-date {
+    font-family: var(--font-mono);
+    letter-spacing: 0.02em;
+  }
+  .door-mech-tag {
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 10px;
+    border: 1px solid currentColor;
+    opacity: 0.8;
+  }
+  .door-top-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .door-photo-hint {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff4c4 0%, #e4b44d 64%, #a8721b 100%);
+    color: #361e06;
+    box-shadow: 0 0 8px rgb(255 224 138 / 0.7), 0 1px 2px rgb(0 0 0 / 0.36);
+    flex-shrink: 0;
+  }
+  .door-photo-hint svg {
+    width: 10px;
+    height: 10px;
+    display: block;
+  }
+  .doors-grid[data-count="24"] .door-photo-hint {
+    width: 14px;
+    height: 14px;
+  }
+  .doors-grid[data-count="24"] .door-photo-hint svg {
+    width: 8.5px;
+    height: 8.5px;
+  }
+
+  .door-motif {
+    width: 44px;
+    height: 44px;
+    margin: 2px auto;
+    display: block;
+    filter: drop-shadow(0 2px 5px rgb(0 0 0 / 0.28));
+    transition: transform 0.3s ease;
+  }
+  .doors-grid[data-count="24"] .door-motif {
+    width: 34px;
+    height: 34px;
+  }
+
+  .door-num-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    z-index: 1;
+  }
+  .door-num {
+    font-family: var(--font-serif);
+    font-size: clamp(22px, 2.6vw, 30px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.03em;
+    text-shadow: 0 2px 4px rgb(0 0 0 / 0.3);
+  }
+  .doors-grid[data-count="24"] .door-num {
+    font-size: 20px;
+  }
+  .door-day-hint {
+    font-size: 10.5px;
+    opacity: 0.72;
+    letter-spacing: 0.05em;
+  }
+
+  /* Hover peek on unopened interactive doors */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .door-slot:not(.is-opened):not(.is-locked):hover .door-leaf {
+      transform: rotateY(-12deg);
+      box-shadow: 8px 10px 20px rgb(0 0 0 / 0.42), 0 0 18px rgb(245 199 107 / 0.34);
+    }
+    .door-slot:not(.is-opened):not(.is-locked):hover .door-motif {
+      transform: scale(1.08);
+    }
+  }
+
+  /* Opened Door 3D Swing State */
+  .door-slot.is-opened .door-leaf {
+    transform: rotateY(-90deg);
+    box-shadow: 10px 8px 18px rgb(0 0 0 / 0.42);
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .door-slot .door-leaf {
+      transition: opacity 0.2s ease;
+    }
+    .door-slot.is-opened .door-leaf {
+      transform: none;
+      opacity: 0;
+    }
+  }
+
+  /* Locked State (Date Unlock Mode) */
+  .door-lock-veil {
+    display: none;
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    background: rgb(10 18 30 / 0.46);
+    backdrop-filter: blur(1px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: #f6e7c8;
+    font-size: 11.5px;
+    font-weight: 600;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .door-slot.is-locked .door-lock-veil {
+    display: flex;
+  }
+  .door-slot.is-locked .door-leaf {
+    filter: saturate(0.65) brightness(0.86);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .door-slot.is-shaking {
+      animation: doorShake 0.42s ease-in-out;
+    }
+  }
+  @keyframes doorShake {
+    0%, 100% { transform: translateX(0); }
+    20%      { transform: translateX(-6px) rotate(-1.4deg); }
+    40%      { transform: translateX(6px) rotate(1.4deg); }
+    60%      { transform: translateX(-4px) rotate(-0.8deg); }
+    80%      { transform: translateX(4px) rotate(0.8deg); }
+  }
+
+  /* =========================================================================
+     FOUNDATION PLINTH, PROGRESS SHELF & FINALE BANNER
+     ========================================================================= */
+  .house-plinth {
+    position: relative;
+    margin: 0 10px;
+    padding: 16px 22px 18px;
+    background: var(--plinth-bg);
+    color: var(--plinth-text);
+    border: 2px solid var(--door-frame);
+    border-radius: 6px 6px 14px 14px;
+    box-shadow: 0 18px 38px rgb(0 0 0 / 0.44);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+  }
+  .plinth-stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    font-size: 13.5px;
+  }
+  .stat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .stat-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--gold-bright);
+    box-shadow: 0 0 8px var(--gold-bright);
+  }
+
+  .finale-banner {
+    display: none;
+    width: 100%;
+    margin-top: 6px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgb(245 199 107 / 0.22) 0%, rgb(168 40 50 / 0.34) 100%);
+    border: 1.5px solid var(--gold-bright);
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .finale-banner.is-visible {
+    display: flex;
+  }
+  .finale-banner-copy strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 16px;
+    color: var(--gold-bright);
+  }
+  .finale-banner-copy span {
+    font-size: 13px;
+    opacity: 0.92;
+  }
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #241405;
+    background: linear-gradient(135deg, #ffe799 0%, #dfb04b 60%, #c8912e 100%);
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.35), inset 0 1px 1px rgb(255 255 255 / 0.6);
+  }
+  .btn-gold:hover {
+    filter: brightness(1.07);
+    box-shadow: 0 6px 18px rgb(245 199 107 / 0.38);
+  }
+
+  .house-credit {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--header-muted);
+    opacity: 0.72;
+  }
+
+  /* Polite floating status toast */
+  .status-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translate(-50%, 16px);
+    z-index: 40;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgb(18 26 39 / 0.94);
+    border: 1.5px solid var(--gold);
+    color: #fff6e4;
+    font-size: 13.5px;
+    box-shadow: 0 12px 30px rgb(0 0 0 / 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.28s ease;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+  }
+  .status-toast.is-shown {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  /* =========================================================================
+     NATIVE <dialog> MODAL — MODERN WEB GUIDANCE COMPLIANT
+     - No unconditional display on dialog (scoped strictly to dialog[open])
+     - overscroll-behavior: contain on dialog:modal & dialog::backdrop
+     - @starting-style + transition-behavior: allow-discrete + overlay
+     ========================================================================= */
+  dialog {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--dialog-ink);
+    width: min(560px, calc(100vw - 28px));
+    max-height: min(94dvh, 790px);
+    margin: auto;
+    overflow: visible;
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 0.32s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog {
+      transform: scale(0.92) translateY(12px);
+    }
+  }
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  :is(dialog[open]):where(:not([data-closing])) {
+    opacity: 1;
+    @starting-style {
+      opacity: 0;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      transform: scale(1) translateY(0);
+      @starting-style {
+        transform: scale(0.92) translateY(12px);
+      }
+    }
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: rgb(6 11 20 / 0);
+    backdrop-filter: blur(0px);
+    transition-property: background-color, backdrop-filter, display, overlay;
+    transition-duration: 0.32s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  :is(dialog[open]):where(:not([data-closing]))::backdrop {
+    background-color: rgb(6 11 20 / 0.72);
+    backdrop-filter: blur(5px);
+    @starting-style {
+      background-color: rgb(6 11 20 / 0);
+      backdrop-filter: blur(0px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    dialog, dialog::backdrop {
+      transition-duration: 0.1s;
+    }
+  }
+
+  .dialog-shell {
+    display: flex;
+    flex-direction: column;
+    max-height: min(94dvh, 790px);
+    border-radius: 20px;
+    background: var(--dialog-bg);
+    border: 2px solid var(--dialog-border);
+    box-shadow: 0 28px 68px rgb(0 0 0 / 0.62), 0 0 0 1px rgb(255 240 200 / 0.14) inset;
+    overflow: hidden;
+  }
+  .dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 18px 13px;
+    border-bottom: 1px solid rgb(255 224 150 / 0.2);
+    color: #fff6e5;
+  }
+  .dialog-head-left {
+    min-width: 0;
+  }
+  .dialog-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .meta-pill {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    background: rgb(255 224 140 / 0.16);
+    border: 1px solid rgb(255 224 140 / 0.42);
+    color: var(--gold-bright);
+  }
+  .dialog-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-weight: 700;
+    color: #fff8ea;
+    line-height: 1.25;
+  }
+  .dialog-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: rgb(255 255 255 / 0.1);
+    border: 1px solid rgb(255 255 255 / 0.22);
+    color: #fff6e5;
+  }
+  .dialog-close:hover {
+    background: rgb(255 255 255 / 0.22);
+    border-color: var(--gold-bright);
+  }
+
+  .dialog-body {
+    padding: 14px 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    flex: 1 1 auto;
+  }
+
+  .unwrap-stage {
+    position: relative;
+    min-height: 310px;
+    border-radius: 15px;
+  }
+
+  .card-reveal-slot {
+    transition: transform 0.55s cubic-bezier(0.22, 1.25, 0.36, 1), filter 0.35s ease;
+  }
+  .card-reveal-slot.is-veiled {
+    opacity: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .card-reveal-slot.is-revealed {
+    opacity: 1;
+    transform: scale(1);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .card-reveal-slot.is-just-revealed {
+      animation: cardPopReveal 0.48s cubic-bezier(0.22, 1.3, 0.36, 1);
+    }
+  }
+  @keyframes cardPopReveal {
+    0%   { transform: scale(0.97); filter: brightness(1.08); }
+    100% { transform: scale(1); filter: brightness(1); }
+  }
+
+  /* =========================================================================
+     3 TACTILE UNWRAPPING MECHANICS
+     ========================================================================= */
+  .mechanic-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    transition: opacity 0.42s ease;
+  }
+  .mechanic-layer.is-done {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* --- Mechanic 1: Kraft Paper Tear Strip (tear) --- */
+  .tear-wrap {
+    position: relative;
+    flex: 1;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 12px 26px rgb(0 0 0 / 0.36);
+  }
+  .kraft-half {
+    position: relative;
+    flex: 1;
+    padding: 11px 16px;
+    background:
+      repeating-linear-gradient(135deg, rgb(120 78 38 / 0.08) 0 4px, transparent 4px 10px),
+      linear-gradient(160deg, #d7b282 0%, #c19461 55%, #b1824f 100%);
+    color: #462b14;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  }
+  .kraft-top {
+    border-bottom: 2px dashed rgb(80 46 18 / 0.45);
+  }
+  .kraft-bot {
+    border-top: 2px dashed rgb(80 46 18 / 0.45);
+  }
+  .tear-wrap.is-torn .kraft-top {
+    transform: translateY(-108%) rotate(-3deg);
+    opacity: 0;
+  }
+  .tear-wrap.is-torn .kraft-bot {
+    transform: translateY(108%) rotate(3deg);
+    opacity: 0;
+  }
+  .kraft-wax {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffe9be;
+    background: radial-gradient(circle at 35% 30%, #ca3f44 0%, #8c1c23 68%, #5f1015 100%);
+    border: 3px double rgb(255 215 140 / 0.55);
+    box-shadow: 0 4px 10px rgb(65 25 10 / 0.42);
+    margin-bottom: 6px;
+  }
+  .kraft-stamp-title {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+  .kraft-stamp-sub {
+    font-size: 12px;
+    opacity: 0.82;
+    margin-top: 3px;
+  }
+
+  .tear-channel {
+    position: relative;
+    height: 46px;
+    background: #8f6338;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    user-select: none;
+    touch-action: none;
+    box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.32);
+  }
+  .tear-reveal-gap {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0%;
+    background: linear-gradient(90deg, #ffe38f 0%, #f5b942 75%, #fff6d1 100%);
+    box-shadow: 0 0 18px rgb(255 215 110 / 0.85);
+    pointer-events: none;
+  }
+  .tear-perforation {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 50%;
+    border-top: 2px dashed rgb(255 245 225 / 0.72);
+    pointer-events: none;
+  }
+  .tear-handle {
+    position: relative;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #c2353b 0%, #8f1d23 100%);
+    color: #fff6ea;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1.5px solid #ffd88c;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.38);
+    cursor: grab;
+    touch-action: none;
+  }
+  .tear-handle:active {
+    cursor: grabbing;
+  }
+  .tear-track-hint {
+    position: absolute;
+    right: 16px;
+    font-size: 12px;
+    color: #f8e9d2;
+    opacity: 0.86;
+    pointer-events: none;
+  }
+
+  /* --- Mechanic 2: Gold Foil Canvas Scratch-Off (scratch) --- */
+  .scratch-wrap {
+    position: relative;
+    flex: 1;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 2px solid #e7c16a;
+    box-shadow: 0 12px 26px rgb(0 0 0 / 0.36);
+    background: transparent;
+  }
+  .scratch-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+    touch-action: none;
+  }
+  .scratch-hud {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .scratch-pct {
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgb(28 18 8 / 0.78);
+    border: 1px solid rgb(255 224 140 / 0.5);
+    color: #ffe8a3;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .scratch-sparkles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 3;
+  }
+  .gold-spark {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff8d6, #e8b33c);
+    pointer-events: none;
+    animation: sparkFly 0.55s ease-out forwards;
+  }
+  @keyframes sparkFly {
+    0%   { opacity: 1; transform: translate(0, 0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
+  }
+
+  /* --- Mechanic 3: European Twin Wooden Shutters (shutter) --- */
+  .shutter-wrap {
+    position: relative;
+    flex: 1;
+    border-radius: 15px;
+    perspective: 1150px;
+    overflow: hidden;
+    border: 3px solid var(--gold);
+    background: radial-gradient(circle at 50% 50%, rgb(255 224 138 / 0.55), rgb(255 186 72 / 0.14) 68%, transparent);
+    box-shadow: 0 12px 26px rgb(0 0 0 / 0.36);
+    touch-action: none;
+  }
+  .shutter-seam-glow {
+    position: absolute;
+    left: 50%;
+    top: 8%;
+    bottom: 8%;
+    width: 10px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse, #fff4bd 0%, rgb(255 206 90 / 0.35) 55%, transparent 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .shutter-leaf {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    padding: 16px 12px;
+    background:
+      linear-gradient(180deg, #5e3922 0%, #442615 100%);
+    border: 2px solid #8a5b35;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    z-index: 2;
+    transform-style: preserve-3d;
+    transition: transform 0.72s cubic-bezier(0.34, 1.32, 0.64, 1);
+    transition-timing-function: linear(0, 0.08 4%, 0.44 13%, 0.85 24%, 1.07 37%, 1.04 49%, 0.99 66%, 1);
+  }
+  .shutter-leaf.is-left {
+    left: 0;
+    transform-origin: left center;
+    border-right: 2px solid #cfa04e;
+    box-shadow: inset -6px 0 12px rgb(0 0 0 / 0.35);
+  }
+  .shutter-leaf.is-right {
+    right: 0;
+    transform-origin: right center;
+    border-left: 2px solid #cfa04e;
+    box-shadow: inset 6px 0 12px rgb(0 0 0 / 0.35);
+  }
+  .shutter-slat {
+    height: 16px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #74492d 0%, #4d2c19 52%, #311a0d 100%);
+    box-shadow: 0 2px 3px rgb(0 0 0 / 0.35);
+  }
+  .shutter-wrap.is-open .shutter-leaf.is-left {
+    transform: rotateY(-116deg);
+  }
+  .shutter-wrap.is-open .shutter-leaf.is-right {
+    transform: rotateY(116deg);
+  }
+  .shutter-latch-btn {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ffe799 0%, #d49d39 100%);
+    color: #271506;
+    font-weight: 700;
+    font-size: 14px;
+    border: 2px solid #fff4cf;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .shutter-latch-btn:hover {
+    filter: brightness(1.06);
+  }
+  .shutter-wrap.is-open .shutter-latch-btn {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Accessible mechanic quick-action bar */
+  .mechanic-a11y-bar {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    color: #e8dbc5;
+    font-size: 12.5px;
+  }
+  .btn-a11y-reveal {
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgb(255 224 140 / 0.16);
+    border: 1px solid var(--gold);
+    color: var(--gold-bright);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .btn-a11y-reveal:hover {
+    background: rgb(255 224 140 / 0.28);
+  }
+
+  /* =========================================================================
+     4 RICH REVEALED CARD ARCHETYPES
+     ========================================================================= */
+
+  /* 1. Polaroid Memory Card (memory) */
+  .card-memory {
+    position: relative;
+    background: #fdfaf2;
+    color: #2b2018;
+    border-radius: 10px;
+    padding: 16px 16px 20px;
+    box-shadow: 0 12px 28px rgb(0 0 0 / 0.28);
+    border: 1px solid #e6dac4;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .card-memory { transform: rotate(-0.6deg); }
+  }
+  .polaroid-tape {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1.5deg);
+    width: 86px;
+    height: 22px;
+    background: rgb(235 213 166 / 0.8);
+    border-left: 1px dashed rgb(150 118 68 / 0.35);
+    border-right: 1px dashed rgb(150 118 68 / 0.35);
+    box-shadow: 0 2px 5px rgb(0 0 0 / 0.12);
+  }
+  .polaroid-frame {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #162338;
+    border: 1px solid #d9cbb3;
+    aspect-ratio: 16 / 8.5;
+    max-height: 185px;
+  }
+  .polaroid-frame.has-photo {
+    aspect-ratio: 4 / 3;
+    max-height: 270px;
+    background: #231914;
+    box-shadow: inset 0 1px 4px rgb(0 0 0 / 0.3);
+  }
+  .polaroid-frame.has-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    box-shadow: inset 0 0 26px rgb(22 12 4 / 0.36), inset 0 0 0 1px rgb(255 246 226 / 0.22);
+    background: radial-gradient(ellipse at center, transparent 58%, rgb(20 11 4 / 0.22) 100%);
+    z-index: 2;
+  }
+  .polaroid-frame svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .polaroid-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--photo-pos, 50% 22%);
+    filter: var(--photo-developed-filter);
+    transition: filter 0.35s ease;
+  }
+  .polaroid-photo.is-unexposed {
+    filter: brightness(1.78) contrast(0.32) sepia(0.9) saturate(0.2) blur(6px);
+    opacity: 0.72;
+  }
+  .polaroid-emulsion {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(145deg, rgb(247 236 212 / 0.78) 0%, rgb(224 198 158 / 0.56) 100%);
+    opacity: 0;
+    z-index: 1;
+  }
+  .polaroid-frame.is-unexposed .polaroid-emulsion {
+    opacity: 0.9;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .polaroid-photo.is-developing {
+      animation: polaroidDevelop 2.4s cubic-bezier(0.22, 0.72, 0.28, 1) forwards;
+    }
+    .polaroid-frame.is-developing .polaroid-emulsion {
+      animation: polaroidEmulsionClear 2.4s cubic-bezier(0.24, 0.65, 0.3, 1) forwards;
+    }
+  }
+  @keyframes polaroidDevelop {
+    0% {
+      filter: brightness(1.78) contrast(0.32) sepia(0.9) saturate(0.2) blur(6px);
+      opacity: 0.74;
+    }
+    32% {
+      filter: brightness(1.42) contrast(0.58) sepia(0.62) saturate(0.48) blur(2.6px);
+      opacity: 0.88;
+    }
+    68% {
+      filter: brightness(1.14) contrast(0.86) sepia(0.32) saturate(0.8) blur(0.6px);
+      opacity: 0.96;
+    }
+    100% {
+      filter: var(--photo-developed-filter);
+      opacity: 1;
+    }
+  }
+  @keyframes polaroidEmulsionClear {
+    0%   { opacity: 0.88; }
+    45%  { opacity: 0.42; }
+    100% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .polaroid-photo.is-unexposed,
+    .polaroid-photo.is-developing {
+      animation: none;
+      filter: var(--photo-developed-filter);
+      opacity: 1;
+    }
+    .polaroid-frame.is-unexposed .polaroid-emulsion,
+    .polaroid-frame.is-developing .polaroid-emulsion {
+      animation: none;
+      opacity: 0;
+    }
+  }
+
+  /* Tucked-in Mini Polaroid for whisper / coupon / riddle cards with photo */
+  .mini-polaroid-tuck {
+    position: relative;
+    width: min(268px, 100%);
+    margin: 10px auto 14px;
+    padding: 7px 7px 11px;
+    background: #fffdf8;
+    border: 1px solid #e2d4bc;
+    border-radius: 7px;
+    box-shadow: 0 7px 18px rgb(0 0 0 / 0.16), 0 1px 2px rgb(0 0 0 / 0.08);
+    text-align: center;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mini-polaroid-tuck { transform: rotate(-1.1deg); }
+  }
+  .mini-polaroid-tape {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%) rotate(1.6deg);
+    width: 60px;
+    height: 16px;
+    background: rgb(235 213 166 / 0.84);
+    border-left: 1px dashed rgb(150 118 68 / 0.35);
+    border-right: 1px dashed rgb(150 118 68 / 0.35);
+    pointer-events: none;
+    z-index: 3;
+  }
+  .mini-polaroid-tuck .polaroid-frame.has-photo {
+    aspect-ratio: 16 / 10;
+    max-height: 155px;
+    border-radius: 4px;
+  }
+  .mini-polaroid-caption {
+    margin: 6px 2px 0;
+    font-family: var(--font-serif);
+    font-size: 12px;
+    font-style: italic;
+    color: #6a533e;
+    line-height: 1.35;
+  }
+  .polaroid-caption {
+    margin: 9px 0 0;
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: 13.5px;
+    font-style: italic;
+    color: #6a533e;
+  }
+  .memory-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed #dacbb1;
+    font-size: 12px;
+    color: #7c6047;
+  }
+  .memory-date {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--accent-crimson);
+  }
+  .memory-headline {
+    margin: 8px 0 6px;
+    font-family: var(--font-serif);
+    font-size: 19px;
+    color: #261910;
+  }
+  .memory-body {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.78;
+    color: #3d2d20;
+  }
+
+  /* 2. Stamp-Redeemable Coupon Voucher (coupon) */
+  .card-coupon {
+    position: relative;
+    background:
+      radial-gradient(circle at 0% 50%, var(--dialog-bg) 11px, transparent 11.5px),
+      radial-gradient(circle at 100% 50%, var(--dialog-bg) 11px, transparent 11.5px),
+      linear-gradient(155deg, #fffaf0 0%, #f7ebd2 100%);
+    color: #2f1f12;
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 12px 28px rgb(0 0 0 / 0.3);
+    overflow: hidden;
+  }
+  .coupon-inner-border {
+    position: relative;
+    border: 2px double #c8953d;
+    border-radius: 10px;
+    padding: 16px 18px 18px;
+  }
+  .coupon-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 11.5px;
+    color: #88612b;
+  }
+  .coupon-code {
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+    font-weight: 700;
+  }
+  .coupon-badge-pill {
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #8e1f27;
+    color: #fff4df;
+    font-weight: 600;
+  }
+  .coupon-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 700;
+    color: #5d181e;
+    line-height: 1.3;
+  }
+  .coupon-subtitle {
+    margin: 4px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #9b6c26;
+  }
+  .coupon-desc {
+    margin: 12px 0 14px;
+    font-size: 14px;
+    line-height: 1.72;
+    color: #3d2a1b;
+  }
+  .coupon-ledger {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 14px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgb(200 149 61 / 0.12);
+    border: 1px dashed rgb(184 130 46 / 0.55);
+    font-size: 13px;
+  }
+  .coupon-ledger span strong {
+    color: #6f1c22;
+  }
+  .coupon-validity {
+    grid-column: 1 / -1;
+    font-size: 12px;
+    color: #7c5c33;
+    padding-top: 4px;
+    border-top: 1px dotted rgb(160 116 48 / 0.35);
+  }
+  .coupon-actions {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff8ed;
+    background: linear-gradient(135deg, #b82931 0%, #861820 100%);
+    border: 1.5px solid #f0be6a;
+    box-shadow: 0 6px 16px rgb(134 24 32 / 0.36);
+  }
+  .btn-stamp:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 8px 20px rgb(134 24 32 / 0.45);
+  }
+  .btn-stamp:disabled {
+    opacity: 0.65;
+    cursor: default;
+    filter: none;
+  }
+  .btn-unstamp {
+    font-size: 12px;
+    color: #886544;
+    text-decoration: underline;
+    padding: 4px 6px;
+  }
+  .btn-unstamp:hover {
+    color: #5d181e;
+  }
+
+  /* Crimson Rubber Ink Stamp with Physics-Based linear() Spring Slam */
+  .coupon-stamp {
+    position: absolute;
+    right: 16px;
+    bottom: 18px;
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    border: 3.5px solid #b51f29;
+    box-shadow: inset 0 0 0 3px #fdf5e4, inset 0 0 0 5px #b51f29;
+    color: #b51f29;
+    background: rgb(253 245 228 / 0.72);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+    transform: rotate(-12deg) scale(1);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .coupon-stamp.is-stamped {
+    opacity: 0.92;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .coupon-stamp.is-slamming {
+      animation: stampSlam 0.56s cubic-bezier(0.22, 1.5, 0.36, 1) forwards;
+      animation-timing-function: linear(0, 0.25 12%, 0.92 26%, 1.14 38%, 0.95 54%, 1.03 72%, 0.99 88%, 1);
+    }
+  }
+  @keyframes stampSlam {
+    0%   { opacity: 0; transform: rotate(-22deg) scale(2.15); }
+    24%  { opacity: 0.95; }
+    100% { opacity: 0.92; transform: rotate(-12deg) scale(1); }
+  }
+  .stamp-star {
+    font-size: 16px;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .stamp-label {
+    font-family: var(--font-serif);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: 0.04em;
+  }
+  .stamp-date {
+    margin-top: 3px;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    opacity: 0.9;
+  }
+
+  /* 3. Interactive Cozy Winter Riddle (riddle) */
+  .card-riddle {
+    background: linear-gradient(160deg, #fcf8ee 0%, #f3e8d2 100%);
+    color: #2d2015;
+    border-radius: 14px;
+    padding: 20px 22px;
+    border: 1.5px solid #d9b468;
+    box-shadow: 0 12px 26px rgb(0 0 0 / 0.26);
+  }
+  .riddle-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent-pine);
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .riddle-title {
+    margin: 0 0 10px;
+    font-family: var(--font-serif);
+    font-size: 20px;
+    color: #24180f;
+  }
+  .riddle-q {
+    margin: 0 0 16px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    background: rgb(255 255 255 / 0.72);
+    border-left: 3.5px solid #c99239;
+    font-size: 15px;
+    line-height: 1.72;
+    color: #362516;
+  }
+  .riddle-options {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .riddle-opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: #fffdf8;
+    border: 1.5px solid #dcc8a4;
+    color: #312217;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .riddle-opt:hover:not(:disabled) {
+    border-color: #c68e32;
+    background: #fff8e6;
+    box-shadow: 0 3px 10px rgb(160 112 36 / 0.16);
+  }
+  .riddle-opt-key {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    background: #efe2c8;
+    color: #6b481b;
+  }
+  .riddle-opt.is-correct {
+    background: #e7f6ee;
+    border-color: #247252;
+    color: #164833;
+    font-weight: 700;
+  }
+  .riddle-opt.is-correct .riddle-opt-key {
+    background: #247252;
+    color: #fff;
+  }
+  .riddle-opt.is-wrong {
+    background: #fcebe9;
+    border-color: #c2423d;
+    color: #7c1f1c;
+  }
+  .riddle-feedback {
+    margin-top: 14px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    display: none;
+  }
+  .riddle-feedback.is-shown { display: block; }
+  .riddle-feedback.is-win {
+    background: #e8f5ee;
+    border: 1px solid #4d9a77;
+    color: #164733;
+  }
+  .riddle-feedback.is-try {
+    background: #fff3dc;
+    border: 1px solid #d9a74f;
+    color: #75490f;
+  }
+
+  /* 4. Embossed Letterpress Whisper (whisper) */
+  .card-whisper {
+    position: relative;
+    background: linear-gradient(155deg, #fffdf7 0%, #f6ecd9 100%);
+    color: #2b1d13;
+    border-radius: 14px;
+    padding: 26px 26px 24px;
+    border: 2px solid #d4a64e;
+    box-shadow: 0 12px 28px rgb(0 0 0 / 0.28), inset 0 0 0 6px #fffdf7, inset 0 0 0 7px rgb(212 166 78 / 0.52);
+    text-align: center;
+  }
+  .whisper-crest {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: #7d1e25;
+    border: 1.5px solid #c9973c;
+    background: radial-gradient(circle, #fff9ea 0%, #f2dfb8 100%);
+  }
+  .whisper-title {
+    margin: 0 0 14px;
+    font-family: var(--font-serif);
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    color: #845922;
+  }
+  .whisper-quote {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 18px;
+    line-height: 1.88;
+    color: #291b12;
+  }
+  .whisper-divider {
+    width: 68px;
+    height: 1px;
+    margin: 18px auto 14px;
+    background: linear-gradient(90deg, transparent, #c9973c, transparent);
+  }
+  .whisper-ps {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #6b4c30;
+  }
+
+  /* Dialog Footer (Next / Finale prompt) */
+  .dialog-foot {
+    padding: 12px 18px 15px;
+    border-top: 1px solid rgb(255 224 150 / 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    color: #e6d8c1;
+    font-size: 13px;
+  }
+  .dialog-foot:empty { display: none; }
+
+  /* =========================================================================
+     GRAND FINALE LETTER DIALOG
+     ========================================================================= */
+  .finale-paper {
+    background: linear-gradient(160deg, #fffdf7 0%, #f5e8ce 100%);
+    color: #2c1d13;
+    border-radius: 14px;
+    padding: 24px 24px 22px;
+    border: 2px solid #cfa049;
+    box-shadow: inset 0 0 0 5px #fffcf5, inset 0 0 0 6px rgb(207 160 73 / 0.45);
+  }
+  .finale-ribbon {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #8d1d26;
+    color: #ffeec7;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+  }
+  .finale-salutation {
+    margin: 0 0 10px;
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: #5c191f;
+  }
+  .finale-paragraphs p {
+    margin: 0 0 11px;
+    font-size: 14.5px;
+    line-height: 1.82;
+    color: #3a291c;
+  }
+  .finale-closing {
+    margin: 16px 0 0;
+    text-align: right;
+    font-family: var(--font-serif);
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.7;
+    color: #5c191f;
+    white-space: pre-line;
+  }
+  .finale-ps {
+    margin: 14px 0 0;
+    padding-top: 11px;
+    border-top: 1px dashed #d3b47a;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #775938;
+  }
+
+  /* =========================================================================
+     IN-PAGE PHOTO UPLOAD STUDIO & PRISTINE SELF-CLONING EXPORT DIALOG
+     ========================================================================= */
+  dialog.studio-dialog {
+    width: min(840px, calc(100vw - 24px));
+    max-height: min(93dvh, 860px);
+  }
+  .studio-dialog .dialog-shell {
+    max-height: min(93dvh, 860px);
+  }
+  .studio-section {
+    background: rgb(255 250 240 / 0.06);
+    border: 1px solid rgb(255 224 150 / 0.22);
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin-bottom: 13px;
+    color: #f8efdf;
+  }
+  .studio-section-title {
+    margin: 0 0 10px;
+    font-family: var(--font-serif);
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--gold-bright);
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .studio-fields-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 11px;
+  }
+  .studio-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    color: #dfd2bc;
+  }
+  .studio-input {
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid rgb(255 224 150 / 0.34);
+    background: rgb(0 0 0 / 0.28);
+    color: #fff8eb;
+    font: inherit;
+    font-size: 13px;
+  }
+  .studio-input:focus {
+    border-color: var(--gold-bright);
+    background: rgb(0 0 0 / 0.4);
+  }
+  .studio-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+  }
+  .studio-filter-label {
+    font-size: 12.5px;
+    color: #dfd2bc;
+  }
+  .studio-filter-pills {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .studio-filter-btn {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgb(255 255 255 / 0.08);
+    border: 1px solid rgb(255 224 150 / 0.28);
+    color: #eadcc4;
+  }
+  .studio-filter-btn:hover {
+    border-color: var(--gold-bright);
+    color: #fff;
+  }
+  .studio-filter-btn.is-active {
+    background: linear-gradient(135deg, var(--gold) 0%, #c69135 100%);
+    border-color: #ffe8a3;
+    color: #241305;
+  }
+
+  /* Batch Multi-Photo Dropzone */
+  .studio-batch-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 15px 16px;
+    border-radius: 14px;
+    border: 1.5px dashed rgb(245 199 107 / 0.58);
+    background: linear-gradient(135deg, rgb(245 199 107 / 0.1) 0%, rgb(168 40 50 / 0.14) 100%);
+    text-align: center;
+    margin-bottom: 13px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .studio-batch-zone.is-dragover {
+    border-color: var(--gold-bright);
+    background: linear-gradient(135deg, rgb(245 199 107 / 0.22) 0%, rgb(168 40 50 / 0.24) 100%);
+  }
+  .studio-batch-hint {
+    margin: 0;
+    font-size: 12px;
+    color: #dfd2bc;
+    line-height: 1.5;
+  }
+
+  /* Per-Door Photo Grid */
+  .studio-door-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(228px, 1fr));
+    gap: 11px;
+  }
+  .studio-door-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 12px;
+    background: rgb(255 250 240 / 0.08);
+    border: 1px solid rgb(255 224 150 / 0.2);
+    color: #f8efdf;
+  }
+  .studio-door-card.has-photo {
+    border-color: rgb(245 199 107 / 0.52);
+    background: rgb(255 248 232 / 0.11);
+  }
+  .studio-door-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11px;
+  }
+  .studio-door-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+  }
+  .studio-day-chip {
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    background: rgb(255 224 140 / 0.2);
+    color: var(--gold-bright);
+  }
+  .studio-type-chip {
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.1);
+    color: #e7dbc7;
+  }
+  .studio-type-chip.is-memory {
+    background: rgb(184 50 44 / 0.55);
+    color: #fff2dc;
+  }
+  .studio-kb-chip {
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    background: rgb(46 130 92 / 0.45);
+    border: 1px solid rgb(132 224 176 / 0.45);
+    color: #d6fce8;
+    white-space: nowrap;
+  }
+  .studio-door-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff7e6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .studio-thumb-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 8px;
+    overflow: hidden;
+    background: rgb(0 0 0 / 0.34);
+    border: 1px solid rgb(255 224 150 / 0.22);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #c8bba6;
+    font-size: 11.5px;
+    text-align: center;
+    padding: 8px;
+  }
+  .studio-thumb-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--photo-pos, 50% 22%);
+    filter: var(--photo-developed-filter);
+  }
+  .studio-caption-input {
+    width: 100%;
+    padding: 5px 8px;
+    border-radius: 7px;
+    border: 1px solid rgb(255 224 150 / 0.26);
+    background: rgb(0 0 0 / 0.26);
+    color: #fff6e5;
+    font: inherit;
+    font-size: 11.5px;
+  }
+  .studio-crop-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .studio-crop-btn {
+    padding: 4px 4px;
+    border-radius: 6px;
+    font-size: 11px;
+    background: rgb(255 255 255 / 0.07);
+    border: 1px solid rgb(255 224 150 / 0.22);
+    color: #dcd0ba;
+    white-space: nowrap;
+  }
+  .studio-crop-btn.is-active {
+    background: rgb(245 199 107 / 0.26);
+    border-color: var(--gold-bright);
+    color: var(--gold-bright);
+    font-weight: 700;
+  }
+  .studio-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+  }
+  .studio-btn-sm {
+    flex: 1;
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgb(255 224 140 / 0.16);
+    border: 1px solid rgb(245 199 107 / 0.48);
+    color: #fff4d8;
+    text-align: center;
+  }
+  .studio-btn-sm:hover {
+    background: rgb(255 224 140 / 0.28);
+  }
+  .studio-btn-remove {
+    flex: 0 0 auto;
+    padding: 6px 9px;
+    border-radius: 8px;
+    font-size: 12px;
+    background: rgb(184 50 44 / 0.22);
+    border: 1px solid rgb(235 120 112 / 0.45);
+    color: #ffd5d1;
+  }
+  .studio-btn-remove:hover:not(:disabled) {
+    background: rgb(184 50 44 / 0.48);
+  }
+  .studio-btn-remove:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .studio-foot {
+    padding: 12px 18px 14px;
+    border-top: 1px solid rgb(255 224 150 / 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    flex-wrap: wrap;
+    color: #e6d8c1;
+    font-size: 12.5px;
+  }
+  .studio-export-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-studio-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    background: rgb(255 255 255 / 0.1);
+    border: 1px solid var(--gold);
+    color: #fff6e0;
+  }
+  .btn-studio-secondary:hover {
+    background: rgb(255 255 255 / 0.2);
+  }
+
+  /* =========================================================================
+     RESPONSIVE ADJUSTMENTS
+     ========================================================================= */
+  @media (max-width: 820px) {
+    .house-body { margin: 0 8px; padding: 16px 18px 22px; }
+    .house-plinth { margin: 0 2px; }
+    .doors-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; padding: 2px 4px; }
+    .doors-grid[data-count="24"] { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .doors-grid[data-count="7"] .door-slot { flex: 0 1 calc(33.333% - 12px); min-width: 130px; }
+  }
+  @media (max-width: 560px) {
+    .top-bar { padding: 8px 12px; }
+    .stage { padding: 12px 10px 44px; }
+    .house-body {
+      margin: 0 2px;
+      padding: 14px 12px 18px;
+      box-shadow: 0 18px 40px var(--house-shadow), inset 6px 0 0 var(--house-pilaster), inset -6px 0 0 var(--house-pilaster);
+    }
+    .house-nameplate { padding: 12px 16px; margin-bottom: 16px; }
+    .doors-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+    .doors-grid[data-count="24"] { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .doors-grid[data-count="7"] .door-slot { flex: 0 1 calc(50% - 9px); min-width: 120px; }
+    .coupon-ledger { grid-template-columns: 1fr; }
+    .coupon-stamp { width: 96px; height: 96px; right: 10px; bottom: 12px; }
+    .stamp-label { font-size: 10.5px; }
+    .dialog-body { padding: 14px; }
+    .studio-fields-row { grid-template-columns: 1fr; }
+    .studio-door-grid { grid-template-columns: 1fr; }
+    .studio-foot { flex-direction: column; align-items: stretch; }
+    .studio-export-actions { justify-content: stretch; }
+    .studio-export-actions > button { flex: 1; }
+  }
+</style>
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Winter snow hills horizon silhouette -->
+  <svg class="horizon-hills" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 110 Q 260 40 540 96 T 1080 80 T 1440 104 L 1440 170 L 0 170 Z" fill="var(--hill-back)"/>
+    <path d="M0 132 Q 340 82 720 124 T 1440 112 L 1440 170 L 0 170 Z" fill="var(--hill-front)" opacity="0.72"/>
+  </svg>
+
+  <!-- Sleek Control Header -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-cluster">
+        <div class="crest-mini" title="专属徽章"><span data-slot="monogram">{{MONOGRAM}}</span></div>
+        <div class="progress-pill" aria-live="polite">
+          <span>已拆盲盒</span>
+          <strong id="progress-count">0</strong><span>/</span><strong id="progress-total">{{DOOR_COUNT}}</strong>
+        </div>
+      </div>
+
+      <div class="controls-cluster">
+        <div class="mode-switch" role="group" aria-label="解锁模式切换">
+          <button type="button" class="mode-btn is-active" id="mode-free">畅拆体验模式</button>
+          <button type="button" class="mode-btn" id="mode-date">按日期解锁模式</button>
+        </div>
+        <button type="button" class="tool-btn tool-btn-photo" id="btn-photo-studio">📷 上传照片</button>
+        <button type="button" class="tool-btn" id="btn-snow">飘雪暂停</button>
+        <button type="button" class="tool-btn" id="btn-sound">静音</button>
+        <button type="button" class="tool-btn" id="btn-reset">重新封装盲盒</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="advent-house" id="advent-house" aria-label="圣诞倒数盲盒建筑立面">
+
+      <!-- Illustrated Architectural Snowy Gable Roof + Chimney + Attic Star + Garland -->
+      <div class="house-roof-wrap">
+        <svg class="house-roof-svg" viewBox="0 0 960 272" role="img" aria-label="落雪欧式圣诞屋屋顶与灯串花环">
+          <defs>
+            <radialGradient id="starHaloGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff7cc" stop-opacity="0.98"/>
+              <stop offset="45%" stop-color="#f5c76b" stop-opacity="0.48"/>
+              <stop offset="100%" stop-color="#f5c76b" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="bulbGlowGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff3b0" stop-opacity="0.95"/>
+              <stop offset="55%" stop-color="#f5c76b" stop-opacity="0.4"/>
+              <stop offset="100%" stop-color="#f5c76b" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="goldStarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff8d4"/>
+              <stop offset="50%" stop-color="#f4c762"/>
+              <stop offset="100%" stop-color="#c98e27"/>
+            </linearGradient>
+            <linearGradient id="snowSlopeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="var(--snow-tint)"/>
+              <stop offset="100%" stop-color="var(--snow-shadow)"/>
+            </linearGradient>
+            <radialGradient id="roseWinGrad" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#ffe7a6"/>
+              <stop offset="65%" stop-color="#c98732"/>
+              <stop offset="100%" stop-color="#693e14"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Rising chimney smoke puffs -->
+          <g fill="var(--snow-tint)">
+            <circle class="smoke-puff s1" cx="755" cy="54" r="13"/>
+            <circle class="smoke-puff s2" cx="764" cy="46" r="16"/>
+            <circle class="smoke-puff s3" cx="758" cy="50" r="11"/>
+          </g>
+
+          <!-- Warm Brick/Timber Chimney -->
+          <g>
+            <rect x="720" y="64" width="62" height="106" rx="3" fill="var(--chimney-fill)" stroke="var(--chimney-dark)" stroke-width="2"/>
+            <line x1="720" y1="88" x2="782" y2="88" stroke="var(--chimney-dark)" stroke-width="1.5" opacity="0.5"/>
+            <line x1="720" y1="112" x2="782" y2="112" stroke="var(--chimney-dark)" stroke-width="1.5" opacity="0.5"/>
+            <line x1="751" y1="64" x2="751" y2="88" stroke="var(--chimney-dark)" stroke-width="1.5" opacity="0.5"/>
+            <line x1="736" y1="88" x2="736" y2="112" stroke="var(--chimney-dark)" stroke-width="1.5" opacity="0.5"/>
+            <line x1="766" y1="88" x2="766" y2="112" stroke="var(--chimney-dark)" stroke-width="1.5" opacity="0.5"/>
+            <rect x="713" y="56" width="76" height="14" rx="4" fill="var(--chimney-dark)"/>
+            <!-- Snow cap on chimney -->
+            <path d="M712 58 Q 730 44 751 50 Q 770 43 790 58 Q 788 66 774 63 Q 758 68 742 63 Q 724 68 712 58 Z" fill="url(#snowSlopeGrad)"/>
+          </g>
+
+          <!-- Main Pitched Roof Silhouette -->
+          <polygon points="14,234 480,26 946,234" fill="var(--roof-fill)" stroke="var(--roof-dark)" stroke-width="4" stroke-linejoin="round"/>
+          <!-- Inner Roof Timber Gable Frame -->
+          <polygon points="74,230 480,50 886,230" fill="var(--roof-dark)" opacity="0.34"/>
+          <polyline points="54,232 480,42 906,232" fill="none" stroke="var(--roof-trim)" stroke-width="3.5" opacity="0.82"/>
+
+          <!-- Architectural Gable Cornice Shingles Hints -->
+          <g stroke="var(--roof-trim)" stroke-width="1" opacity="0.16">
+            <line x1="255" y1="145" x2="705" y2="145"/>
+            <line x1="188" y1="178" x2="772" y2="178"/>
+            <line x1="120" y1="210" x2="840" y2="210"/>
+          </g>
+
+          <!-- Sculpted Snowdrifts Draped Over Left & Right Slopes -->
+          <path d="M480,18 L954,228 Q 936,246 912,232 Q 890,248 866,228 Q 842,240 820,214 L480,58 L140,214 Q 118,240 94,228 Q 70,248 48,232 Q 24,246 6,228 Z" fill="url(#snowSlopeGrad)"/>
+
+          <!-- Delicate Icicles Under Eaves -->
+          <g fill="var(--snow-tint)" opacity="0.72">
+            <polygon points="48,234 55,234 51.5,254"/>
+            <polygon points="84,235 90,235 87,249"/>
+            <polygon points="146,235 151,235 148.5,247"/>
+            <polygon points="810,235 815,235 812.5,248"/>
+            <polygon points="870,235 876,235 873,252"/>
+            <polygon points="908,234 915,234 911.5,256"/>
+          </g>
+
+          <!-- Central Glowing Attic Window + 8-Pointed Christmas Star -->
+          <g id="attic-star-group">
+            <circle class="star-aura" cx="480" cy="126" r="76" fill="url(#starHaloGrad)"/>
+            <circle cx="480" cy="126" r="42" fill="#2a1e13" stroke="var(--roof-trim)" stroke-width="3.5"/>
+            <circle cx="480" cy="126" r="35" fill="url(#roseWinGrad)" opacity="0.94"/>
+            <circle cx="480" cy="126" r="35" fill="#f5c76b" opacity="0.22"/>
+            <!-- Rose window mullions -->
+            <line x1="480" y1="91" x2="480" y2="161" stroke="#3c2614" stroke-width="2" opacity="0.55"/>
+            <line x1="445" y1="126" x2="515" y2="126" stroke="#3c2614" stroke-width="2" opacity="0.55"/>
+            <!-- 8-pointed golden star -->
+            <path d="M480,96 L486,118 L508,126 L486,134 L480,156 L474,134 L452,126 L474,118 Z" fill="url(#goldStarGrad)" stroke="#fff7d6" stroke-width="1.2"/>
+            <path d="M480,108 L483,122 L497,126 L483,130 L480,144 L477,130 L463,126 L477,122 Z" fill="#fffbe8" opacity="0.8"/>
+          </g>
+
+          <!-- Roof Eave Beam -->
+          <rect x="20" y="226" width="920" height="18" rx="4" fill="var(--roof-dark)" stroke="var(--roof-trim)" stroke-width="2"/>
+
+          <!-- Festive Pine Garland Draped Across the Eaves -->
+          <path d="M42,238 Q 160,262 276,240 Q 378,266 480,244 Q 582,266 684,240 Q 800,262 918,238" fill="none" stroke="#1b4d3a" stroke-width="14" stroke-linecap="round"/>
+          <path d="M42,238 Q 160,262 276,240 Q 378,266 480,244 Q 582,266 684,240 Q 800,262 918,238" fill="none" stroke="#2d6e54" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 8"/>
+          <!-- Red holly berries along garland -->
+          <g fill="#c93138">
+            <circle cx="158" cy="252" r="4"/><circle cx="166" cy="255" r="3.5"/>
+            <circle cx="376" cy="255" r="4"/><circle cx="384" cy="252" r="3.5"/>
+            <circle cx="576" cy="252" r="4"/><circle cx="584" cy="255" r="3.5"/>
+            <circle cx="794" cy="255" r="4"/><circle cx="802" cy="252" r="3.5"/>
+          </g>
+          <!-- Center Holly Bow Ribbon -->
+          <g transform="translate(480, 245)">
+            <path d="M0,0 C-18,-14 -30,2 -14,12 Z" fill="#b82931" stroke="#f0c56e" stroke-width="1"/>
+            <path d="M0,0 C18,-14 30,2 14,12 Z" fill="#b82931" stroke="#f0c56e" stroke-width="1"/>
+            <circle cx="0" cy="2" r="6" fill="#d93840" stroke="#ffe196" stroke-width="1.2"/>
+          </g>
+
+          <!-- Dynamic Progress Fairylight Bulbs (populated via JS for 7/12/24 doors) -->
+          <g id="roof-garland-lights"></g>
+        </svg>
+      </div>
+
+      <!-- House Facade Wall & Numbered Doors -->
+      <div class="house-body">
+        <div class="house-nameplate">
+          <span class="plate-rivet tl" aria-hidden="true"></span>
+          <span class="plate-rivet tr" aria-hidden="true"></span>
+          <span class="plate-rivet bl" aria-hidden="true"></span>
+          <span class="plate-rivet br" aria-hidden="true"></span>
+          <h1 class="nameplate-title">致 <span data-slot="recipient">{{RECIPIENT}}</span> · <span id="calendar-title-text">{{CALENDAR_TITLE}}</span></h1>
+          <p class="nameplate-sub" id="calendar-subtitle-text">{{CALENDAR_SUBTITLE}}</p>
+        </div>
+
+        <div class="doors-grid" id="doors-grid" data-count="{{DOOR_COUNT}}" role="list" aria-label="圣诞盲盒门窗列表"></div>
+      </div>
+
+      <!-- Architectural Plinth + Collection Stats + Grand Finale Banner -->
+      <div class="house-plinth">
+        <div class="plinth-stats">
+          <span class="stat-chip"><span class="stat-dot" aria-hidden="true"></span><span>已点亮 <strong id="lights-lit-count">0</strong>/<span id="lights-total-count">{{DOOR_COUNT}}</span> 盏屋檐暖灯</span></span>
+          <span class="stat-chip" id="coupon-wallet-stat">🎟️ 专属兑换券：0/0 张已核销</span>
+        </div>
+
+        <div class="finale-banner" id="finale-banner" aria-live="polite">
+          <div class="finale-banner-copy">
+            <strong>✨ 已收集全部惊喜 · 屋顶圣诞星已点亮！</strong>
+            <span>来自 <span data-slot="sender">{{SENDER}}</span> 给 <span data-slot="recipient">{{RECIPIENT}}</span> 的平安夜终极回信已解锁</span>
+          </div>
+          <button type="button" class="btn-gold" id="btn-open-finale">拆开终极回信</button>
+        </div>
+      </div>
+
+      <p class="house-credit">Made with xmas-advent-calendar-maker</p>
+    </section>
+  </main>
+
+  <!-- Polite Live Toast -->
+  <div class="status-toast" id="status-toast" role="status" aria-live="polite"></div>
+
+  <!-- Native Modal Dialog 1: Door Unwrap & Content Reveal -->
+  <dialog id="door-dialog" closedby="any" aria-labelledby="door-dialog-title">
+    <div class="dialog-shell">
+      <header class="dialog-head">
+        <div class="dialog-head-left">
+          <div class="dialog-meta">
+            <span class="meta-pill" id="dialog-day-pill">DAY 01</span>
+            <span class="meta-pill" id="dialog-date-pill">12月13日</span>
+            <span class="meta-pill" id="dialog-mech-pill">沿虚线撕开</span>
+          </div>
+          <h1 id="door-dialog-title" class="dialog-title">圣诞倒数盲盒</h1>
+        </div>
+        <button type="button" class="dialog-close" id="door-dialog-close" aria-label="关闭窗口">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="dialog-body">
+        <div class="unwrap-stage" id="unwrap-stage">
+          <div class="card-reveal-slot" id="card-reveal-slot"></div>
+          <div class="mechanic-layer" id="mechanic-layer"></div>
+        </div>
+        <div class="mechanic-a11y-bar" id="mechanic-a11y-bar"></div>
+      </div>
+      <footer class="dialog-foot" id="dialog-foot"></footer>
+    </div>
+  </dialog>
+
+  <!-- Native Modal Dialog 2: Grand Finale Gift Letter -->
+  <dialog id="finale-dialog" closedby="any" aria-labelledby="finale-dialog-title">
+    <div class="dialog-shell">
+      <header class="dialog-head">
+        <div class="dialog-head-left">
+          <div class="dialog-meta">
+            <span class="meta-pill" id="finale-badge-pill">全收集纪念</span>
+          </div>
+          <h1 id="finale-dialog-title" class="dialog-title">平安夜终极回信</h1>
+        </div>
+        <button type="button" class="dialog-close" id="finale-dialog-close" aria-label="关闭终极回信">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="dialog-body">
+        <article class="finale-paper" id="finale-paper"></article>
+      </div>
+      <footer class="dialog-foot">
+        <span>✨ 圣诞快乐，<span data-slot="recipient">{{RECIPIENT}}</span></span>
+        <button type="button" class="btn-gold" id="finale-celebrate-btn">再放一次雪夜烟火</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Native Modal Dialog 3: In-Page Photo Upload Studio & Pristine Self-Cloning Export -->
+  <dialog id="photo-studio-dialog" class="studio-dialog" closedby="any" aria-labelledby="studio-dialog-title">
+    <div class="dialog-shell">
+      <header class="dialog-head">
+        <div class="dialog-head-left">
+          <div class="dialog-meta">
+            <span class="meta-pill">📷 离线照片暗房</span>
+            <span class="meta-pill" id="studio-count-pill">已放入 0/{{DOOR_COUNT}} 张</span>
+          </div>
+          <h1 id="studio-dialog-title" class="dialog-title">上传朋友照片与定制送礼版</h1>
+        </div>
+        <button type="button" class="dialog-close" id="studio-dialog-close" aria-label="关闭照片工作台">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <div class="dialog-body">
+        <!-- Quick Personalization & Photo Filter -->
+        <section class="studio-section" aria-label="快速个性化与照片滤镜">
+          <h2 class="studio-section-title">
+            <span>✦ 署名与照片氛围</span>
+          </h2>
+          <div class="studio-fields-row">
+            <label class="studio-field">
+              <span>送给</span>
+              <input type="text" class="studio-input" id="studio-to" maxlength="24" autocomplete="off" placeholder="收礼人称呼">
+            </label>
+            <label class="studio-field">
+              <span>落款</span>
+              <input type="text" class="studio-input" id="studio-from" maxlength="24" autocomplete="off" placeholder="你的名字">
+            </label>
+            <label class="studio-field">
+              <span>徽章印记</span>
+              <input type="text" class="studio-input" id="studio-monogram" maxlength="2" autocomplete="off" placeholder="1-2字符">
+            </label>
+          </div>
+          <div class="studio-filter-row">
+            <span class="studio-filter-label">照片氛围滤镜</span>
+            <div class="studio-filter-pills" id="studio-filter-pills" role="group" aria-label="照片氛围滤镜">
+              <button type="button" class="studio-filter-btn" data-filter="polaroid">复古拍立得</button>
+              <button type="button" class="studio-filter-btn" data-filter="warm-film">暖冬胶片</button>
+              <button type="button" class="studio-filter-btn" data-filter="original">原色通透</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- One-Click Batch Multi-Photo Upload -->
+        <div class="studio-batch-zone" id="studio-batch-zone">
+          <input type="file" id="studio-batch-input" accept="image/*" multiple hidden>
+          <input type="file" id="studio-single-input" accept="image/*" hidden>
+          <button type="button" class="btn-gold" id="btn-batch-upload">📂 批量选择多张朋友照片自动填入盲盒</button>
+          <p class="studio-batch-hint">支持多选或拖拽图片到此处 · 优先自动填入「年度回忆」拍立得窗口，再依次填入其余盲盒 · 本地 Canvas 压缩（≤960px JPEG，自动清除 EXIF 隐私信息）</p>
+        </div>
+
+        <!-- Per-Door Photo Grid -->
+        <section class="studio-section" aria-label="逐窗照片管理">
+          <h2 class="studio-section-title">
+            <span>🪟 盲盒照片排布（拆封后将触发 2.4 秒拍立得暗房显影）</span>
+          </h2>
+          <div class="studio-door-grid" id="studio-door-grid"></div>
+        </section>
+      </div>
+
+      <footer class="studio-foot">
+        <span id="studio-size-summary">未上传照片 · 可直接导出或上传朋友合照</span>
+        <div class="studio-export-actions">
+          <button type="button" class="btn-studio-secondary" id="btn-export-editable">🛠️ 导出可继续编辑 HTML</button>
+          <button type="button" class="btn-gold" id="btn-export-gift">🎁 导出纯净送礼 HTML</button>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+
+  <script id="calendar-config" type="application/json">{{CALENDAR_DATA_JSON}}</script>
+  <script>
+  (() => {
+    'use strict';
+
+    /* Capture pristine unopened HTML BEFORE any runtime DOM mutation for self-cloning export */
+    const PRISTINE_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+    /* =========================================================================
+       1. DATA & STATE INITIALIZATION
+       ========================================================================= */
+    const CONFIG = JSON.parse(document.getElementById('calendar-config').textContent);
+    const VALID_THEMES = new Set(['manor', 'mahogany', 'nordic-wood']);
+    const VALID_PHOTO_FILTERS = new Set(['polaroid', 'warm-film', 'original']);
+    const DEFAULT_PHOTO_POS = '50% 22%';
+    const STORAGE_KEY = 'xmas_advent_v1_' + String(CONFIG.id || 'default').replace(/[^a-zA-Z0-9_-]/g, '_');
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const urlEditMode = (() => {
+      try {
+        return new URLSearchParams(window.location.search).get('edit') === '1';
+      } catch (_err) {
+        return false;
+      }
+    })();
+
+    const profile = {
+      recipient: String(CONFIG.recipient || '你'),
+      sender: String(CONFIG.sender || '挚友'),
+      monogram: String(CONFIG.monogram || '★'),
+      theme: VALID_THEMES.has(CONFIG.theme) ? CONFIG.theme : 'manor',
+      photoFilter: VALID_PHOTO_FILTERS.has(CONFIG.photoFilter) ? CONFIG.photoFilter : 'polaroid'
+    };
+
+    const state = {
+      unlockAll: CONFIG.unlockAllByDefault !== false,
+      snowPaused: prefersReducedMotion.matches,
+      muted: false,
+      opened: {},      // { [day]: true }
+      redeemed: {},    // { [day]: "2026.12.24" }
+      solved: {},      // { [day]: true }
+      finaleShown: false,
+      activeDay: null,
+      resetArmedUntil: 0
+    };
+
+    function loadPersistedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          if (parsed.opened && typeof parsed.opened === 'object') state.opened = parsed.opened;
+          if (parsed.redeemed && typeof parsed.redeemed === 'object') state.redeemed = parsed.redeemed;
+          if (parsed.solved && typeof parsed.solved === 'object') state.solved = parsed.solved;
+          if (typeof parsed.finaleShown === 'boolean') state.finaleShown = parsed.finaleShown;
+        }
+      } catch (_err) {
+        /* localStorage may be restricted in sandboxed iframes */
+      }
+    }
+
+    function savePersistedState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          opened: state.opened,
+          redeemed: state.redeemed,
+          solved: state.solved,
+          finaleShown: state.finaleShown
+        }));
+      } catch (_err) {
+        /* graceful no-op */
+      }
+    }
+
+    /* =========================================================================
+       2. SAFE PERSONALIZATION ENGINE (URL Params + postMessage + Live Slots)
+       ========================================================================= */
+    function sanitizeText(val, maxLen) {
+      if (typeof val !== 'string') return null;
+      const clean = val.replace(/[\u0000-\u001F\u007F]/g, '').trim();
+      if (!clean) return null;
+      return clean.slice(0, maxLen);
+    }
+
+    function deriveMonogram(name, explicit) {
+      const m = sanitizeText(explicit, 4);
+      if (m) return /^[\x20-\x7E]+$/.test(m) ? m.toUpperCase() : Array.from(m).slice(0, 2).join('');
+      const n = sanitizeText(name, 24);
+      if (!n) return '★';
+      const first = Array.from(n)[0];
+      return /^[\x20-\x7E]$/.test(first) ? first.toUpperCase() : first;
+    }
+
+    /** Safely render a string containing {recipient}/{sender}/{monogram} tokens into live DOM spans */
+    function appendTokenizedText(container, text) {
+      const str = String(text || '');
+      const re = /\{(recipient|sender|monogram)\}/g;
+      let lastIdx = 0;
+      let match;
+      while ((match = re.exec(str)) !== null) {
+        if (match.index > lastIdx) {
+          container.appendChild(document.createTextNode(str.slice(lastIdx, match.index)));
+        }
+        const slotName = match[1];
+        const span = document.createElement('span');
+        span.dataset.slot = slotName;
+        span.textContent = profile[slotName];
+        container.appendChild(span);
+        lastIdx = re.lastIndex;
+      }
+      if (lastIdx < str.length) {
+        container.appendChild(document.createTextNode(str.slice(lastIdx)));
+      }
+    }
+
+    function applyPersonalization(patch) {
+      if (!patch || typeof patch !== 'object') return;
+      const nextRec = sanitizeText(patch.recipient, 24);
+      const nextSend = sanitizeText(patch.sender, 24);
+      const nextMono = sanitizeText(patch.monogram, 4);
+      const nextTheme = typeof patch.theme === 'string' ? patch.theme.trim() : null;
+      const nextFilter = typeof patch.photoFilter === 'string' ? patch.photoFilter.trim() : null;
+
+      if (nextRec) {
+        profile.recipient = nextRec;
+        if (!nextMono && patch.monogram === undefined) {
+          profile.monogram = deriveMonogram(nextRec, null);
+        }
+      }
+      if (nextSend) profile.sender = nextSend;
+      if (nextMono) profile.monogram = deriveMonogram(profile.recipient, nextMono);
+      if (nextTheme && VALID_THEMES.has(nextTheme)) {
+        profile.theme = nextTheme;
+        document.documentElement.dataset.theme = nextTheme;
+      }
+      if (nextFilter && VALID_PHOTO_FILTERS.has(nextFilter)) {
+        profile.photoFilter = nextFilter;
+        document.documentElement.dataset.photoFilter = nextFilter;
+      }
+
+      CONFIG.recipient = profile.recipient;
+      CONFIG.sender = profile.sender;
+      CONFIG.monogram = profile.monogram;
+      CONFIG.theme = profile.theme;
+      CONFIG.photoFilter = profile.photoFilter;
+
+      document.querySelectorAll('[data-slot="recipient"]').forEach((el) => {
+        el.textContent = profile.recipient;
+      });
+      document.querySelectorAll('[data-slot="sender"]').forEach((el) => {
+        el.textContent = profile.sender;
+      });
+      document.querySelectorAll('[data-slot="monogram"]').forEach((el) => {
+        el.textContent = profile.monogram;
+      });
+      document.title = '致 ' + profile.recipient + ' · ' + CONFIG.title;
+    }
+
+    function initFromUrlParams() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const to = params.get('to') || params.get('recipient');
+        const from = params.get('from') || params.get('sender');
+        const monogram = params.get('monogram');
+        const theme = params.get('theme') || params.get('style');
+        const photoFilter = params.get('photoFilter') || params.get('filter');
+        if (to || from || monogram || theme || photoFilter) {
+          applyPersonalization({
+            recipient: to || undefined,
+            sender: from || undefined,
+            monogram: monogram || undefined,
+            theme: theme || undefined,
+            photoFilter: photoFilter || undefined
+          });
+        }
+      } catch (_err) { /* ignore */ }
+    }
+
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'xmas-personalize') {
+        applyPersonalization({
+          recipient: e.data.recipient !== undefined ? e.data.recipient : e.data.to,
+          sender: e.data.sender !== undefined ? e.data.sender : e.data.from,
+          monogram: e.data.monogram,
+          theme: e.data.theme !== undefined ? e.data.theme : e.data.style,
+          photoFilter: e.data.photoFilter
+        });
+      }
+    });
+
+    /* =========================================================================
+       3. WEBAUDIO TACTILE SOUNDSCAPE (100% Synthesized, Zero External Files)
+       ========================================================================= */
+    const Sound = (() => {
+      let ctx = null;
+      let lastScratchTime = 0;
+
+      function ensureCtx() {
+        if (state.muted) return null;
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          ctx = new AC();
+        }
+        if (ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function tone(freq, duration, type = 'sine', gainPeak = 0.08, delay = 0, freqEnd = null) {
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (freqEnd) osc.frequency.exponentialRampToValueAtTime(freqEnd, now + duration);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(gainPeak, now + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(g);
+        g.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      function noiseBurst(duration, filterFreq, qVal, gainPeak = 0.09) {
+        const c = ensureCtx();
+        if (!c) return;
+        const len = Math.max(1, Math.floor(c.sampleRate * duration));
+        const buf = c.createBuffer(1, len, c.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.65));
+        }
+        const src = c.createBufferSource();
+        src.buffer = buf;
+        const filter = c.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = filterFreq;
+        filter.Q.value = qVal;
+        const g = c.createGain();
+        g.gain.value = gainPeak;
+        src.connect(filter);
+        filter.connect(g);
+        g.connect(c.destination);
+        src.start();
+      }
+
+      return {
+        doorCreak() {
+          tone(210, 0.22, 'triangle', 0.05, 0, 145);
+          tone(523.25, 0.28, 'sine', 0.05, 0.08);
+          tone(659.25, 0.34, 'sine', 0.045, 0.14);
+        },
+        paperRip(intensity = 0.8) {
+          noiseBurst(0.09, 1500 + intensity * 900, 1.4, Math.min(0.14, 0.07 * intensity));
+        },
+        scratchTick() {
+          const now = performance.now();
+          if (now - lastScratchTime < 75) return;
+          lastScratchTime = now;
+          noiseBurst(0.045, 3600, 2.5, 0.038);
+        },
+        shutterOpen() {
+          tone(180, 0.09, 'triangle', 0.08, 0, 95);
+          tone(240, 0.09, 'triangle', 0.07, 0.07, 130);
+          tone(587.33, 0.35, 'sine', 0.055, 0.12);
+          tone(880.0, 0.45, 'sine', 0.05, 0.2);
+        },
+        revealChime() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+            tone(f, 0.42, 'sine', 0.055, idx * 0.07);
+          });
+        },
+        stampThud() {
+          tone(125, 0.16, 'sine', 0.18, 0, 42);
+          noiseBurst(0.05, 650, 1.0, 0.08);
+          tone(440, 0.22, 'triangle', 0.035, 0.08);
+        },
+        riddleRight() {
+          [587.33, 739.99, 880, 1174.66].forEach((f, i) => tone(f, 0.36, 'sine', 0.06, i * 0.065));
+        },
+        riddleWrong() {
+          tone(310, 0.14, 'triangle', 0.06, 0, 260);
+          tone(250, 0.18, 'triangle', 0.055, 0.12, 210);
+        },
+        lockedKnock() {
+          tone(170, 0.07, 'triangle', 0.09, 0, 88);
+          tone(162, 0.07, 'triangle', 0.085, 0.11, 82);
+        },
+        finaleFanfare() {
+          const notes = [523.25, 659.25, 783.99, 987.77, 1046.5, 783.99, 1046.5];
+          const delays = [0, 0.1, 0.2, 0.32, 0.44, 0.62, 0.78];
+          notes.forEach((f, i) => tone(f, 0.58, 'sine', 0.065, delays[i]));
+        }
+      };
+    })();
+
+    /* =========================================================================
+       4. INLINE SVG FESTIVE MOTIFS (12 Door Designs) & POLAROID SCENES (7)
+       ========================================================================= */
+    const MOTIF_SVG = {
+      holly: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 34 C22 22 10 24 8 36 C16 36 20 42 18 50 C28 46 31 40 32 34 Z" fill="#2f855a" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M32 34 C42 22 54 24 56 36 C48 36 44 42 46 50 C36 46 33 40 32 34 Z" fill="#276749" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M32 34 C28 18 32 10 40 8 C40 16 44 20 50 20 C42 28 36 31 32 34 Z" fill="#38a169" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="32" cy="34" r="5" fill="#d93840" stroke="#ffe5a3" stroke-width="1.3"/>
+        <circle cx="25" cy="39" r="4.2" fill="#b8252d" stroke="#ffe5a3" stroke-width="1.2"/>
+        <circle cx="38" cy="39" r="4.2" fill="#c92e36" stroke="#ffe5a3" stroke-width="1.2"/>
+      </svg>`,
+      cocoa: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M23 16 Q21 11 25 8 M32 15 Q30 10 34 7 M41 16 Q39 11 43 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+        <path d="M16 24 H44 V44 C44 50 39 54 30 54 C21 54 16 50 16 44 Z" fill="#c94a3f" stroke="currentColor" stroke-width="2"/>
+        <path d="M44 28 H49 C53 28 55 31 55 35 C55 39 53 42 49 42 H44" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="30" cy="24" rx="14" ry="4" fill="#6b3e26" stroke="currentColor" stroke-width="1.6"/>
+        <rect x="22" y="20" width="6" height="5" rx="2" fill="#fff7ec"/>
+        <rect x="31" y="19" width="6" height="5" rx="2" fill="#fff7ec"/>
+        <path d="M21 36 H39" stroke="#ffe29a" stroke-width="2" stroke-dasharray="3 3"/>
+      </svg>`,
+      sleigh: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M12 46 H50 C54 46 57 42 56 38" stroke="#f4c762" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="22" y1="46" x2="24" y2="39" stroke="#f4c762" stroke-width="2.4"/>
+        <line x1="42" y1="46" x2="40" y2="39" stroke="#f4c762" stroke-width="2.4"/>
+        <path d="M14 26 H24 L28 32 H48 C48 37 44 40 38 40 H20 C15 40 12 34 14 26 Z" fill="#c53035" stroke="currentColor" stroke-width="1.8"/>
+        <rect x="24" y="19" width="11" height="10" rx="1.5" fill="#2f855a" stroke="#ffe29a" stroke-width="1.4"/>
+        <rect x="35" y="22" width="9" height="8" rx="1.5" fill="#e5b34b" stroke="currentColor" stroke-width="1.3"/>
+      </svg>`,
+      mitten: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M24 14 C16 14 14 22 14 30 V43 H44 V32 L50 28 C53 26 53 22 50 20 C47 18 44 20 42 23 V22 C42 16 36 14 24 14 Z" fill="#c8373e" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="12" y="42" width="34" height="10" rx="4" fill="#fbf3e4" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M22 26 L28 22 L34 26 L28 30 Z" fill="#ffe29a"/>
+        <circle cx="28" cy="35" r="2" fill="#ffe29a"/>
+      </svg>`,
+      star: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 8 L38 24 L55 25 L42 35 L46 52 L32 42 L18 52 L22 35 L9 25 L26 24 Z" fill="#f3c55f" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="32" cy="31" r="5" fill="#fff7da"/>
+      </svg>`,
+      deer: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M24 22 L18 11 M21 16 L14 16 M40 22 L46 11 M43 16 L50 16" stroke="#f0c56e" stroke-width="2.2" stroke-linecap="round"/>
+        <ellipse cx="32" cy="37" rx="13" ry="15" fill="#b77a47" stroke="currentColor" stroke-width="1.8"/>
+        <ellipse cx="18" cy="27" rx="5" ry="3" transform="rotate(-24 18 27)" fill="#9c6334" stroke="currentColor" stroke-width="1.5"/>
+        <ellipse cx="46" cy="27" rx="5" ry="3" transform="rotate(24 46 27)" fill="#9c6334" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="27" cy="34" r="2" fill="#23140b"/>
+        <circle cx="37" cy="34" r="2" fill="#23140b"/>
+        <circle cx="32" cy="42" r="4.2" fill="#d93036" stroke="#ffe29a" stroke-width="1.2"/>
+      </svg>`,
+      wreath: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="33" r="18" stroke="#2c7a57" stroke-width="9"/>
+        <circle cx="32" cy="33" r="18" stroke="#48a87b" stroke-width="3" stroke-dasharray="6 7"/>
+        <circle cx="20" cy="24" r="2.6" fill="#e53e3e"/>
+        <circle cx="44" cy="25" r="2.6" fill="#e53e3e"/>
+        <circle cx="23" cy="45" r="2.6" fill="#f6c75d"/>
+        <circle cx="42" cy="44" r="2.6" fill="#f6c75d"/>
+        <path d="M32 16 L24 11 L26 20 Z M32 16 L40 11 L38 20 Z" fill="#c92e36" stroke="#ffe196" stroke-width="1"/>
+        <circle cx="32" cy="16" r="3.4" fill="#d93840"/>
+      </svg>`,
+      bell: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 12 C21 12 18 23 16 36 L12 44 H52 L48 36 C46 23 43 12 32 12 Z" fill="#e8b853" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="32" cy="49" r="4.5" fill="#b87e22" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M26 14 C28 9 36 9 38 14" stroke="#c92e36" stroke-width="3" stroke-linecap="round"/>
+        <path d="M22 36 H42" stroke="#fff4cc" stroke-width="1.8" opacity="0.7"/>
+      </svg>`,
+      candle: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 9 C36 15 37 20 32 23 C27 20 28 15 32 9 Z" fill="#ffd966" stroke="#ff9f2e" stroke-width="1.4"/>
+        <rect x="23" y="25" width="18" height="25" rx="3" fill="#fbf2df" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M23 28 Q27 33 30 28 Q34 34 38 28 H41 V25 H23 Z" fill="#e6cfa0"/>
+        <ellipse cx="32" cy="52" rx="17" ry="4" fill="#d9a848" stroke="currentColor" stroke-width="1.6"/>
+      </svg>`,
+      snowflake: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="32" y1="10" x2="32" y2="54"/>
+          <line x1="13" y1="21" x2="51" y2="43"/>
+          <line x1="51" y1="21" x2="13" y2="43"/>
+          <polyline points="27,15 32,20 37,15"/>
+          <polyline points="27,49 32,44 37,49"/>
+          <polyline points="16,28 22,26 20,20"/>
+          <polyline points="48,36 42,38 44,44"/>
+          <polyline points="44,20 42,26 48,28"/>
+          <polyline points="20,44 22,38 16,36"/>
+        </g>
+        <circle cx="32" cy="32" r="4" fill="#ffe28f"/>
+      </svg>`,
+      tree: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <polygon points="32,12 19,29 45,29" fill="#2f855a" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <polygon points="32,22 15,40 49,40" fill="#276e4b" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <polygon points="32,33 12,50 52,50" fill="#1e593c" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <rect x="28" y="50" width="8" height="7" rx="1" fill="#8b5a2b"/>
+        <circle cx="32" cy="11" r="3.4" fill="#ffe28a"/>
+        <circle cx="26" cy="35" r="2.2" fill="#e53e3e"/>
+        <circle cx="38" cy="43" r="2.2" fill="#f6c75d"/>
+        <circle cx="24" cy="45" r="2.2" fill="#f6c75d"/>
+      </svg>`,
+      gift: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="14" y="26" width="36" height="27" rx="3" fill="#c42e35" stroke="currentColor" stroke-width="1.8"/>
+        <rect x="11" y="20" width="42" height="8" rx="2" fill="#da3e45" stroke="currentColor" stroke-width="1.8"/>
+        <rect x="29" y="20" width="6" height="33" fill="#f3c55f"/>
+        <path d="M32 20 C24 10 17 14 23 20 Z M32 20 C40 10 47 14 41 20 Z" fill="#f3c55f" stroke="currentColor" stroke-width="1.4"/>
+      </svg>`
+    };
+
+    const SCENE_SVG = {
+      'snow-walk': `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="雪夜胡同街灯插画">
+        <defs>
+          <linearGradient id="swSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#111d33"/><stop offset="100%" stop-color="#2a3e5e"/></linearGradient>
+          <radialGradient id="swLamp" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffe799" stop-opacity="0.95"/><stop offset="100%" stop-color="#f5b841" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="320" height="190" fill="url(#swSky)"/>
+        <path d="M0 142 Q90 128 180 140 T320 135 L320 190 L0 190 Z" fill="#e6eef7"/>
+        <rect x="26" y="76" width="64" height="68" fill="#233248"/><polygon points="20,78 58,52 96,78" fill="#d9e4f0"/>
+        <rect x="38" y="94" width="16" height="20" rx="2" fill="#ffd97d"/><rect x="62" y="94" width="16" height="20" rx="2" fill="#ffd97d" opacity="0.7"/>
+        <rect x="228" y="68" width="70" height="76" fill="#27364c"/><polygon points="222,70 263,46 304,70" fill="#e3ecf6"/>
+        <rect x="242" y="88" width="18" height="22" rx="2" fill="#ffcf66"/>
+        <circle cx="158" cy="70" r="48" fill="url(#swLamp)"/>
+        <rect x="155" y="72" width="6" height="74" fill="#182334"/>
+        <rect x="148" y="60" width="20" height="15" rx="3" fill="#fff0b5" stroke="#182334" stroke-width="2"/>
+        <circle cx="122" cy="126" r="8" fill="#3a2824"/><path d="M112 154 C112 137 132 137 132 154 Z" fill="#a82c34"/>
+        <circle cx="141" cy="129" r="7.5" fill="#2e211e"/><path d="M132 154 C132 139 150 139 150 154 Z" fill="#234e41"/>
+        <g fill="#ffffff" opacity="0.85">
+          <circle cx="48" cy="28" r="2"/><circle cx="110" cy="40" r="1.8"/><circle cx="196" cy="30" r="2.2"/>
+          <circle cx="268" cy="24" r="1.6"/><circle cx="92" cy="86" r="1.5"/><circle cx="204" cy="96" r="2"/>
+        </g>
+      </svg>`,
+      'hotpot-night': `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="深夜暖灯火锅插画">
+        <defs>
+          <linearGradient id="hpBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c1712"/><stop offset="100%" stop-color="#4d261a"/></linearGradient>
+          <radialGradient id="hpGlow" cx="50%" cy="45%" r="50%"><stop offset="0%" stop-color="#ffb85c" stop-opacity="0.55"/><stop offset="100%" stop-color="#ffb85c" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="320" height="190" fill="url(#hpBg)"/>
+        <rect x="28" y="18" width="264" height="86" rx="6" fill="#18253b" stroke="#7a4c2d" stroke-width="4"/>
+        <line x1="160" y1="18" x2="160" y2="104" stroke="#7a4c2d" stroke-width="3"/>
+        <circle cx="160" cy="118" r="90" fill="url(#hpGlow)"/>
+        <rect x="0" y="132" width="320" height="58" fill="#6b3b24"/>
+        <ellipse cx="160" cy="144" rx="58" ry="18" fill="#b86b2b" stroke="#f0c56e" stroke-width="2.5"/>
+        <ellipse cx="160" cy="138" rx="50" ry="13" fill="#c9362b"/>
+        <path d="M160 125 C172 132 148 144 160 151" stroke="#f6e3ba" stroke-width="2.5" fill="none"/>
+        <path d="M142 122 C136 105 148 94 140 76 M162 118 C156 98 172 86 164 68 M182 122 C176 104 190 96 184 78" stroke="#fff4e0" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.65"/>
+        <ellipse cx="76" cy="154" rx="22" ry="8" fill="#f7eedc" stroke="#c9a56e" stroke-width="1.5"/>
+        <ellipse cx="244" cy="154" rx="22" ry="8" fill="#f7eedc" stroke="#c9a56e" stroke-width="1.5"/>
+      </svg>`,
+      'midnight-train': `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="晚班列车海边晨光插画">
+        <defs>
+          <linearGradient id="mtSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#192542"/><stop offset="58%" stop-color="#6b4464"/><stop offset="100%" stop-color="#f2a272"/></linearGradient>
+        </defs>
+        <rect width="320" height="190" fill="#231c24"/>
+        <rect x="26" y="20" width="268" height="126" rx="14" fill="url(#mtSky)" stroke="#c9a165" stroke-width="4"/>
+        <rect x="26" y="108" width="268" height="38" rx="4" fill="#274060" opacity="0.88"/>
+        <circle cx="222" cy="96" r="18" fill="#ffd799" opacity="0.92"/>
+        <path d="M26 112 Q110 96 196 110 T294 106" fill="none" stroke="#ffcb94" stroke-width="2" opacity="0.6"/>
+        <g fill="#fff6d6" opacity="0.85">
+          <circle cx="62" cy="40" r="1.5"/><circle cx="114" cy="34" r="1.8"/><circle cx="152" cy="48" r="1.3"/>
+        </g>
+        <rect x="0" y="146" width="320" height="44" fill="#3a2924"/>
+        <path d="M84 166 C84 152 104 152 104 166" stroke="#f4d599" stroke-width="2.4" fill="none"/>
+        <circle cx="84" cy="167" r="4" fill="#f4d599"/><circle cx="104" cy="167" r="4" fill="#f4d599"/>
+        <rect x="206" y="152" width="24" height="22" rx="4" fill="#fbf3e4" stroke="#b58d52" stroke-width="1.5"/>
+      </svg>`,
+      'cocoa-cafe': `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="冬日咖啡馆插画">
+        <rect width="320" height="190" fill="#281a14"/>
+        <rect x="34" y="20" width="252" height="100" rx="8" fill="#182b42" stroke="#b88848" stroke-width="3"/>
+        <circle cx="94" cy="60" r="3.5" fill="#fff"/><circle cx="164" cy="44" r="2.5" fill="#fff"/><circle cx="232" cy="70" r="3" fill="#fff"/>
+        <rect x="0" y="122" width="320" height="68" fill="#5e3a22"/>
+        <rect x="108" y="128" width="38" height="34" rx="6" fill="#d94e43" stroke="#fff3db" stroke-width="2"/>
+        <rect x="174" y="128" width="38" height="34" rx="6" fill="#2d6e54" stroke="#fff3db" stroke-width="2"/>
+        <path d="M126 122 Q122 106 130 96 M192 122 Q188 106 196 96" stroke="#fff0d4" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.72"/>
+      </svg>`,
+      'christmas-market': `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="圣诞市集木屋插画">
+        <rect width="320" height="190" fill="#132238"/>
+        <polygon points="48,96 160,34 272,96" fill="#8f242c" stroke="#f5c76b" stroke-width="2.5"/>
+        <rect x="66" y="96" width="188" height="72" fill="#4f2d1b"/>
+        <rect x="92" y="112" width="136" height="40" rx="4" fill="#ffe18c"/>
+        <path d="M56 98 Q160 118 264 98" stroke="#28664b" stroke-width="6" fill="none"/>
+        <circle cx="104" cy="105" r="4" fill="#fff2a8"/><circle cx="160" cy="109" r="4" fill="#fff2a8"/><circle cx="216" cy="105" r="4" fill="#fff2a8"/>
+      </svg>`,
+      'fireplace-cat': `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="壁炉与暖橘猫插画">
+        <rect width="320" height="190" fill="#2c1610"/>
+        <rect x="74" y="34" width="172" height="132" rx="6" fill="#5d2d20" stroke="#c99a54" stroke-width="3"/>
+        <path d="M110 166 V98 C110 72 210 72 210 98 V166 Z" fill="#1c0d09"/>
+        <path d="M160 98 C178 122 184 146 160 156 C136 146 142 122 160 98 Z" fill="#ff942e"/>
+        <path d="M160 116 C170 132 172 146 160 154 C148 146 150 132 160 116 Z" fill="#ffe27a"/>
+        <ellipse cx="242" cy="154" rx="22" ry="13" fill="#e59b52"/>
+        <circle cx="230" cy="144" r="9" fill="#e59b52"/>
+      </svg>`,
+      'starry-roof': `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="屋顶星空插画">
+        <rect width="320" height="190" fill="#0d182b"/>
+        <circle cx="244" cy="48" r="20" fill="#ffe9a6"/>
+        <circle cx="252" cy="44" r="18" fill="#0d182b"/>
+        <g fill="#fff4c4">
+          <circle cx="54" cy="36" r="2"/><circle cx="112" cy="54" r="2.2"/><circle cx="168" cy="28" r="2.5"/>
+          <circle cx="192" cy="72" r="1.8"/><circle cx="78" cy="84" r="1.6"/>
+        </g>
+        <polygon points="0,190 124,116 320,190" fill="#233752"/>
+      </svg>`
+    };
+
+    const TYPE_META = {
+      memory:  { label: '年度回忆', badge: '拍立得回忆卡', icon: 'candle' },
+      coupon:  { label: '专属兑换券', badge: '可盖章核销', icon: 'gift' },
+      riddle:  { label: '冬日猜谜', badge: '互动趣味谜题', icon: 'star' },
+      whisper: { label: '圣诞密语', badge: '烫金信笺', icon: 'holly' }
+    };
+
+    const MECH_META = {
+      tear:    { tag: '撕封', label: '沿虚线撕开牛皮纸封口' },
+      scratch: { tag: '刮金', label: '刮刮乐金粉涂层' },
+      shutter: { tag: '推窗', label: '推开欧式双扇木百叶窗' }
+    };
+
+    /* =========================================================================
+       5. DOM REFERENCES & TOAST
+       ========================================================================= */
+    const $house = document.getElementById('advent-house');
+    const $grid = document.getElementById('doors-grid');
+    const $garland = document.getElementById('roof-garland-lights');
+    const $progressCount = document.getElementById('progress-count');
+    const $progressTotal = document.getElementById('progress-total');
+    const $lightsLit = document.getElementById('lights-lit-count');
+    const $lightsTotal = document.getElementById('lights-total-count');
+    const $couponStat = document.getElementById('coupon-wallet-stat');
+    const $finaleBanner = document.getElementById('finale-banner');
+    const $toast = document.getElementById('status-toast');
+
+    const $modeFree = document.getElementById('mode-free');
+    const $modeDate = document.getElementById('mode-date');
+    const $btnPhotoStudio = document.getElementById('btn-photo-studio');
+    const $btnSnow = document.getElementById('btn-snow');
+    const $btnSound = document.getElementById('btn-sound');
+    const $btnReset = document.getElementById('btn-reset');
+    const $btnOpenFinale = document.getElementById('btn-open-finale');
+
+    const $studioDialog = document.getElementById('photo-studio-dialog');
+    const $studioDialogClose = document.getElementById('studio-dialog-close');
+    const $studioCountPill = document.getElementById('studio-count-pill');
+    const $studioTo = document.getElementById('studio-to');
+    const $studioFrom = document.getElementById('studio-from');
+    const $studioMonogram = document.getElementById('studio-monogram');
+    const $studioFilterPills = document.getElementById('studio-filter-pills');
+    const $studioBatchZone = document.getElementById('studio-batch-zone');
+    const $studioBatchInput = document.getElementById('studio-batch-input');
+    const $studioSingleInput = document.getElementById('studio-single-input');
+    const $btnBatchUpload = document.getElementById('btn-batch-upload');
+    const $studioDoorGrid = document.getElementById('studio-door-grid');
+    const $studioSizeSummary = document.getElementById('studio-size-summary');
+    const $btnExportEditable = document.getElementById('btn-export-editable');
+    const $btnExportGift = document.getElementById('btn-export-gift');
+
+    const $doorDialog = document.getElementById('door-dialog');
+    const $doorDialogTitle = document.getElementById('door-dialog-title');
+    const $dialogDayPill = document.getElementById('dialog-day-pill');
+    const $dialogDatePill = document.getElementById('dialog-date-pill');
+    const $dialogMechPill = document.getElementById('dialog-mech-pill');
+    const $cardRevealSlot = document.getElementById('card-reveal-slot');
+    const $mechanicLayer = document.getElementById('mechanic-layer');
+    const $a11yBar = document.getElementById('mechanic-a11y-bar');
+    const $dialogFoot = document.getElementById('dialog-foot');
+    const $doorDialogClose = document.getElementById('door-dialog-close');
+
+    const $finaleDialog = document.getElementById('finale-dialog');
+    const $finalePaper = document.getElementById('finale-paper');
+    const $finaleBadgePill = document.getElementById('finale-badge-pill');
+    const $finaleDialogTitle = document.getElementById('finale-dialog-title');
+    const $finaleDialogClose = document.getElementById('finale-dialog-close');
+    const $finaleCelebrateBtn = document.getElementById('finale-celebrate-btn');
+
+    let toastTimer = null;
+    function showToast(msg) {
+      $toast.textContent = msg;
+      $toast.classList.add('is-shown');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => $toast.classList.remove('is-shown'), 3200);
+    }
+
+    /* =========================================================================
+       6. MODERN WEB GUIDANCE: TOP-LAYER DIALOG EXIT & LIGHT-DISMISS FALLBACKS
+       ========================================================================= */
+    let supportsDisplayTransition;
+    function canTransitionDisplay() {
+      if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+      if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+        return false;
+      }
+      const probe = document.createElement('div');
+      probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+      document.body.appendChild(probe);
+      getComputedStyle(probe).display;
+      probe.style.display = 'none';
+      supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+      probe.remove();
+      return supportsDisplayTransition;
+    }
+
+    function supportsTopLayerExit() {
+      return window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
+    }
+
+    async function closeTopLayer(dialog) {
+      if (!dialog.open) return;
+      if (!supportsTopLayerExit()) {
+        dialog.setAttribute('data-closing', '');
+        const anims = dialog.getAnimations({ subtree: true });
+        if (anims.length > 0) {
+          await Promise.race([
+            Promise.allSettled(anims.map((a) => a.finished)),
+            new Promise((r) => setTimeout(r, 420))
+          ]);
+        }
+        if (!dialog.hasAttribute('data-closing')) return;
+        dialog.removeAttribute('data-closing');
+      }
+      dialog.close();
+    }
+
+    function setupDialogCompliance(dialog, closeBtn) {
+      closeBtn.addEventListener('click', () => closeTopLayer(dialog));
+
+      dialog.addEventListener('cancel', (ev) => {
+        if (!supportsTopLayerExit()) {
+          ev.preventDefault();
+          closeTopLayer(dialog);
+        }
+      });
+
+      dialog.addEventListener('close', () => {
+        dialog.removeAttribute('data-closing');
+        dialog.returnValue = '';
+        if (dialog === $doorDialog) {
+          if (activeScratchCleanup) {
+            activeScratchCleanup();
+            activeScratchCleanup = null;
+          }
+          if (state.activeDay !== null) {
+            const activeDoor = CONFIG.doors.find((d) => d.day === state.activeDay);
+            if (activeDoor && !state.opened[activeDoor.day]) {
+              updateSingleDoorVisual(activeDoor);
+            }
+            state.activeDay = null;
+          }
+        }
+      });
+
+      // Fallback for browsers without native closedby="any" (e.g. Safari)
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const isOutside = (ev) => {
+          const r = dialog.getBoundingClientRect();
+          return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', (ev) => { pressedOutside = isOutside(ev); });
+        dialog.addEventListener('pointerup', (ev) => {
+          if (pressedOutside && isOutside(ev)) closeTopLayer(dialog);
+          pressedOutside = false;
+        });
+      }
+    }
+
+    setupDialogCompliance($doorDialog, $doorDialogClose);
+    setupDialogCompliance($finaleDialog, $finaleDialogClose);
+    setupDialogCompliance($studioDialog, $studioDialogClose);
+
+    /* =========================================================================
+       7. DATE UNLOCK LOGIC
+       ========================================================================= */
+    function isDoorLocked(door) {
+      if (state.unlockAll) return false;
+      if (state.opened[door.day]) return false;
+      const now = new Date();
+      const month = now.getMonth() + 1; // 1-12
+      const dayOfMonth = now.getDate();
+      // Outside December (e.g. Jan-Nov), treat December 1..24 as locked future dates unless Dec has passed in target year
+      const targetYear = Number(CONFIG.year || 2026);
+      if (now.getFullYear() > targetYear) return false;
+      if (now.getFullYear() < targetYear) return true;
+      if (month < 12) return true;
+      return dayOfMonth < Number(door.decemberDay || door.day);
+    }
+
+    /* =========================================================================
+       8. RENDER ROOF FAIRYLIGHTS, FACADE DOORS & PROGRESS STATS
+       ========================================================================= */
+    function renderGarlandLights() {
+      const count = CONFIG.doors.length;
+      const svgNS = 'http://www.w3.org/2000/svg';
+      $garland.innerHTML = '';
+
+      CONFIG.doors.forEach((door, i) => {
+        const t = count === 1 ? 0.5 : i / (count - 1);
+        const x = 66 + t * 828;
+        // Subtle 4-swag catenary curve matching the pine garland
+        const swag = Math.abs(Math.sin(t * Math.PI * 4));
+        const y = 240 + swag * 15;
+
+        const g = document.createElementNS(svgNS, 'g');
+        g.setAttribute('class', 'garland-bulb-wrap' + (state.opened[door.day] ? ' is-lit' : ''));
+        g.dataset.bulbDay = String(door.day);
+
+        const halo = document.createElementNS(svgNS, 'circle');
+        halo.setAttribute('class', 'garland-bulb-halo');
+        halo.setAttribute('cx', x.toFixed(1));
+        halo.setAttribute('cy', y.toFixed(1));
+        halo.setAttribute('r', count === 24 ? '13' : '18');
+        halo.setAttribute('fill', 'url(#bulbGlowGrad)');
+
+        const bulb = document.createElementNS(svgNS, 'circle');
+        bulb.setAttribute('class', 'garland-bulb');
+        bulb.setAttribute('cx', x.toFixed(1));
+        bulb.setAttribute('cy', y.toFixed(1));
+        bulb.setAttribute('r', count === 24 ? '4.2' : '5.5');
+
+        g.appendChild(halo);
+        g.appendChild(bulb);
+        $garland.appendChild(g);
+      });
+    }
+
+    const PHOTO_HINT_SVG = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="4.2" width="12" height="8.8" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 4.2L6.6 2.6h2.8l1.1 1.6" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="8" cy="8.6" r="2.2" fill="currentColor"/></svg>`;
+
+    function safePhotoPosition(pos) {
+      if (typeof pos !== 'string') return DEFAULT_PHOTO_POS;
+      const clean = pos.trim();
+      if (!clean || /[;{}<>]/.test(clean)) return DEFAULT_PHOTO_POS;
+      return clean;
+    }
+
+    function renderDoors() {
+      const tones = ['a', 'b', 'c'];
+      $grid.innerHTML = '';
+      $grid.dataset.count = String(CONFIG.doors.length);
+
+      CONFIG.doors.forEach((door, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'door-slot';
+        btn.setAttribute('role', 'listitem');
+        btn.dataset.day = String(door.day);
+        btn.dataset.tone = tones[(idx + Math.floor(idx / 4)) % 3];
+
+        const opened = Boolean(state.opened[door.day]);
+        const locked = isDoorLocked(door);
+        const hasPhoto = Boolean(door.photo && typeof door.photo === 'string' && door.photo.trim());
+        if (opened) btn.classList.add('is-opened');
+        if (locked) btn.classList.add('is-locked');
+        if (hasPhoto) btn.classList.add('has-photo');
+
+        const typeInfo = TYPE_META[door.type] || TYPE_META.whisper;
+        const mechInfo = MECH_META[door.mechanic] || MECH_META.tear;
+        const dayStr = String(door.day).padStart(2, '0');
+        const isRedeemed = door.type === 'coupon' && Boolean(state.redeemed[door.day]);
+
+        btn.setAttribute(
+          'aria-label',
+          `第 ${door.day} 扇门，${door.dateLabel}${hasPhoto ? '，内藏照片回忆' : ''}，${opened ? '已拆开，点击重温：' + door.content.title : (locked ? '尚未到解锁日期' : '点击拆封盲盒')}`
+        );
+
+        // Build Cubby (Interior behind the swinging door)
+        const cubby = document.createElement('span');
+        cubby.className = 'door-cubby';
+        cubby.innerHTML = `
+          <span class="cubby-glow-halo" aria-hidden="true"></span>
+          ${hasPhoto ? '<span class="cubby-photo-mini" aria-hidden="true"><img alt=""></span>' : `<span class="cubby-icon">${MOTIF_SVG[door.motif] || MOTIF_SVG.star}</span>`}
+          <span class="cubby-type">${typeInfo.label}</span>
+          <span class="cubby-title"></span>
+          <span class="cubby-badge ${isRedeemed ? 'is-redeemed' : ''}">${isRedeemed ? '已核销 ✓' : '已拆开'}</span>
+        `;
+        if (hasPhoto) {
+          const miniImg = cubby.querySelector('.cubby-photo-mini img');
+          miniImg.src = door.photo;
+          miniImg.style.setProperty('--photo-pos', safePhotoPosition(door.photoPosition));
+        }
+        cubby.querySelector('.cubby-title').textContent = door.content.title;
+
+        // Build Swinging Front Door Leaf
+        const leaf = document.createElement('span');
+        leaf.className = 'door-leaf';
+        leaf.innerHTML = `
+          <span class="door-hinge h-top" aria-hidden="true"></span>
+          <span class="door-hinge h-bot" aria-hidden="true"></span>
+          <span class="door-knob" aria-hidden="true"></span>
+          <span class="door-top-row">
+            <span class="door-date"></span>
+            <span class="door-top-right">
+              ${hasPhoto ? `<span class="door-photo-hint" title="内藏专属照片回忆" aria-hidden="true">${PHOTO_HINT_SVG}</span>` : ''}
+              <span class="door-mech-tag">${mechInfo.tag}</span>
+            </span>
+          </span>
+          <span class="door-motif">${MOTIF_SVG[door.motif] || MOTIF_SVG.star}</span>
+          <span class="door-num-row">
+            <span class="door-num">${dayStr}</span>
+            <span class="door-day-hint">DAY ${door.day}</span>
+          </span>
+          <span class="door-lock-veil">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="2"/>
+              <path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="lock-date-txt"></span>
+          </span>
+        `;
+        leaf.querySelector('.door-date').textContent = door.dateLabel;
+        leaf.querySelector('.lock-date-txt').textContent = door.dateLabel + '解锁';
+
+        btn.appendChild(cubby);
+        btn.appendChild(leaf);
+        btn.addEventListener('click', () => handleDoorClick(door, btn));
+        $grid.appendChild(btn);
+      });
+    }
+
+    function syncProgressUI(triggerCelebrationIfJustCompleted = false) {
+      const total = CONFIG.doors.length;
+      const openedCount = CONFIG.doors.filter((d) => state.opened[d.day]).length;
+      const coupons = CONFIG.doors.filter((d) => d.type === 'coupon');
+      const collectedCoupons = coupons.filter((d) => state.opened[d.day]).length;
+      const redeemedCoupons = coupons.filter((d) => state.redeemed[d.day]).length;
+
+      $progressCount.textContent = String(openedCount);
+      $progressTotal.textContent = String(total);
+      $lightsLit.textContent = String(openedCount);
+      $lightsTotal.textContent = String(total);
+
+      if (coupons.length > 0) {
+        $couponStat.textContent = `🎟️ 专属兑换券：已拆出 ${collectedCoupons}/${coupons.length} 张 · 已核销 ${redeemedCoupons} 张`;
+      } else {
+        $couponStat.textContent = `✨ 已收藏 ${openedCount} 份冬日惊喜`;
+      }
+
+      // Scale attic star luminance with progress
+      const ratio = total > 0 ? openedCount / total : 0;
+      document.documentElement.style.setProperty('--star-power', ratio.toFixed(2));
+
+      // Update garland lights
+      CONFIG.doors.forEach((d) => {
+        const bulbWrap = $garland.querySelector(`[data-bulb-day="${d.day}"]`);
+        if (bulbWrap) bulbWrap.classList.toggle('is-lit', Boolean(state.opened[d.day]));
+      });
+
+      const allComplete = openedCount === total && total > 0;
+      $house.classList.toggle('is-complete', allComplete);
+      $finaleBanner.classList.toggle('is-visible', allComplete);
+
+      if (allComplete && triggerCelebrationIfJustCompleted) {
+        Sound.finaleFanfare();
+        SnowEngine.launchFireworks(5);
+        showToast('✨ 全部盲盒已集齐！屋顶圣诞星已点亮，终极回信等你拆开！');
+      }
+    }
+
+    function updateSingleDoorVisual(door) {
+      const btn = $grid.querySelector(`.door-slot[data-day="${door.day}"]`);
+      if (!btn) return;
+      const opened = Boolean(state.opened[door.day]);
+      const locked = isDoorLocked(door);
+      btn.classList.toggle('is-opened', opened);
+      btn.classList.toggle('is-locked', locked);
+      const badge = btn.querySelector('.cubby-badge');
+      if (badge) {
+        const isRedeemed = door.type === 'coupon' && Boolean(state.redeemed[door.day]);
+        badge.classList.toggle('is-redeemed', isRedeemed);
+        badge.textContent = isRedeemed ? '已核销 ✓' : '已拆开';
+      }
+      btn.setAttribute(
+        'aria-label',
+        `第 ${door.day} 扇门，${door.dateLabel}，${opened ? '已拆开，点击重温：' + door.content.title : (locked ? '尚未到解锁日期' : '点击拆封盲盒')}`
+      );
+    }
+
+    /* =========================================================================
+       9. DOOR CLICK -> 3D SWING -> NATIVE <dialog> WITH 3 UNWRAP MECHANICS
+       ========================================================================= */
+    function handleDoorClick(door, btnEl) {
+      if (isDoorLocked(door)) {
+        Sound.lockedKnock();
+        btnEl.classList.remove('is-shaking');
+        void btnEl.offsetWidth;
+        btnEl.classList.add('is-shaking');
+        showToast(`还没到 ${door.dateLabel} 哦～ 切换到「畅拆体验模式」可立即提前拆封`);
+        return;
+      }
+
+      const alreadyOpened = Boolean(state.opened[door.day]);
+      if (!alreadyOpened) {
+        // Swing the door briefly on the house facade for juicy physical anticipation
+        Sound.doorCreak();
+        btnEl.classList.add('is-opened');
+        const delay = prefersReducedMotion.matches ? 20 : 250;
+        setTimeout(() => openDoorDialog(door, false), delay);
+      } else {
+        openDoorDialog(door, true);
+      }
+    }
+
+    function openDoorDialog(door, alreadyRevealed) {
+      state.activeDay = door.day;
+      const mechInfo = MECH_META[door.mechanic] || MECH_META.tear;
+      const typeInfo = TYPE_META[door.type] || TYPE_META.whisper;
+
+      $dialogDayPill.textContent = 'DAY ' + String(door.day).padStart(2, '0');
+      $dialogDatePill.textContent = door.dateLabel;
+      $dialogMechPill.textContent = alreadyRevealed ? typeInfo.badge : mechInfo.label;
+      $doorDialogTitle.textContent = alreadyRevealed
+        ? door.content.title
+        : `第 ${door.day} 扇圣诞盲盒`;
+
+      // Render hidden card underneath (hold photos unexposed until unwrap completes)
+      $cardRevealSlot.innerHTML = '';
+      $cardRevealSlot.appendChild(buildContentCard(door, { waitToDevelop: !alreadyRevealed }));
+      $mechanicLayer.innerHTML = '';
+      $a11yBar.innerHTML = '';
+      $dialogFoot.innerHTML = '';
+
+      if (alreadyRevealed) {
+        $cardRevealSlot.className = 'card-reveal-slot is-revealed';
+        $cardRevealSlot.removeAttribute('inert');
+        $mechanicLayer.className = 'mechanic-layer is-done';
+        $mechanicLayer.style.display = 'none';
+        renderDialogFooter(door);
+      } else {
+        $cardRevealSlot.className = 'card-reveal-slot is-veiled';
+        $cardRevealSlot.setAttribute('inert', '');
+        $mechanicLayer.className = 'mechanic-layer';
+        $mechanicLayer.style.display = 'flex';
+        mountUnwrapMechanic(door);
+      }
+
+      if (!$doorDialog.open) {
+        $doorDialog.showModal();
+      }
+
+      if (!alreadyRevealed) {
+        const primaryControl =
+          $mechanicLayer.querySelector('#tear-handle, #shutter-latch-btn') ||
+          $a11yBar.querySelector('.btn-a11y-reveal');
+        if (primaryControl) primaryControl.focus({ preventScroll: true });
+      }
+
+      // If scratch mechanic, initialize canvas after top-layer layout settles
+      if (!alreadyRevealed && door.mechanic === 'scratch') {
+        requestAnimationFrame(() => requestAnimationFrame(() => initScratchCanvas(door)));
+      }
+    }
+
+    function completeUnwrap(door) {
+      if (state.opened[door.day]) return;
+      const wasAllDone = CONFIG.doors.every((d) => state.opened[d.day]);
+      state.opened[door.day] = true;
+      savePersistedState();
+
+      Sound.revealChime();
+      $doorDialogTitle.textContent = door.content.title;
+      $dialogMechPill.textContent = (TYPE_META[door.type] || TYPE_META.whisper).badge;
+
+      $cardRevealSlot.className = 'card-reveal-slot is-revealed is-just-revealed';
+      $cardRevealSlot.removeAttribute('inert');
+      $mechanicLayer.classList.add('is-done');
+      $a11yBar.innerHTML = '';
+      triggerPolaroidDevelop($cardRevealSlot);
+      setTimeout(() => {
+        if ($mechanicLayer.classList.contains('is-done')) {
+          $mechanicLayer.style.display = 'none';
+        }
+      }, 440);
+
+      updateSingleDoorVisual(door);
+      const nowAllDone = CONFIG.doors.every((d) => state.opened[d.day]);
+      syncProgressUI(!wasAllDone && nowAllDone);
+      renderDialogFooter(door);
+    }
+
+    function renderDialogFooter(door) {
+      $dialogFoot.innerHTML = '';
+      const allDone = CONFIG.doors.every((d) => state.opened[d.day]);
+      const nextUnopened = CONFIG.doors.find((d) => !state.opened[d.day] && !isDoorLocked(d));
+
+      const leftInfo = document.createElement('span');
+      const openedCount = CONFIG.doors.filter((d) => state.opened[d.day]).length;
+      leftInfo.textContent = `已收集 ${openedCount}/${CONFIG.doors.length} 份惊喜`;
+      $dialogFoot.appendChild(leftInfo);
+
+      if (allDone) {
+        const finaleBtn = document.createElement('button');
+        finaleBtn.type = 'button';
+        finaleBtn.className = 'btn-gold';
+        finaleBtn.textContent = '✨ 开启平安夜终极回信';
+        finaleBtn.addEventListener('click', async () => {
+          await closeTopLayer($doorDialog);
+          openFinaleDialog();
+        });
+        $dialogFoot.appendChild(finaleBtn);
+      } else if (nextUnopened) {
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'btn-a11y-reveal';
+        nextBtn.textContent = `继续拆第 ${nextUnopened.day} 扇盲盒 →`;
+        nextBtn.addEventListener('click', () => {
+          const doorBtn = $grid.querySelector(`.door-slot[data-day="${nextUnopened.day}"]`);
+          if (doorBtn) doorBtn.classList.add('is-opened');
+          Sound.doorCreak();
+          openDoorDialog(nextUnopened, false);
+        });
+        $dialogFoot.appendChild(nextBtn);
+      }
+    }
+
+    /* =========================================================================
+       10. MOUNTING THE 3 PHYSICAL UNWRAPPING MECHANICS
+       ========================================================================= */
+    function mountUnwrapMechanic(door) {
+      if (door.mechanic === 'tear') {
+        mountTearMechanic(door);
+      } else if (door.mechanic === 'scratch') {
+        mountScratchMechanic(door);
+      } else {
+        mountShutterMechanic(door);
+      }
+    }
+
+    /* --- Mechanic A: Perforated Kraft Paper Tear Strip --- */
+    function mountTearMechanic(door) {
+      const wrap = document.createElement('div');
+      wrap.className = 'tear-wrap';
+      wrap.innerHTML = `
+        <div class="kraft-half kraft-top">
+          <div class="kraft-wax"><span data-slot="monogram"></span></div>
+          <div class="kraft-stamp-title">圣诞专属牛皮纸信封</div>
+          <div class="kraft-stamp-sub">致 <span data-slot="recipient"></span> · 第 ${door.day} 份冬日盲盒</div>
+        </div>
+        <div class="tear-channel" id="tear-channel">
+          <div class="tear-reveal-gap" id="tear-reveal-gap"></div>
+          <div class="tear-perforation" aria-hidden="true"></div>
+          <button type="button" class="tear-handle" id="tear-handle" aria-label="向右拖拽撕开牛皮纸封口">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+              <circle cx="6" cy="7" r="2.5" stroke="currentColor" stroke-width="2"/>
+              <circle cx="6" cy="17" r="2.5" stroke="currentColor" stroke-width="2"/>
+              <path d="M8.5 8.5L20 16M8.5 15.5L20 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>拉动撕开 ▸</span>
+          </button>
+          <span class="tear-track-hint">沿虚线向右拉</span>
+        </div>
+        <div class="kraft-half kraft-bot">
+          <div class="kraft-stamp-sub">来自 <span data-slot="sender"></span> 的圣诞封缄 · NORTH POLE POST</div>
+        </div>
+      `;
+      wrap.querySelector('[data-slot="monogram"]').textContent = profile.monogram;
+      wrap.querySelector('[data-slot="recipient"]').textContent = profile.recipient;
+      wrap.querySelector('[data-slot="sender"]').textContent = profile.sender;
+      $mechanicLayer.appendChild(wrap);
+
+      const channel = wrap.querySelector('#tear-channel');
+      const handle = wrap.querySelector('#tear-handle');
+      const gap = wrap.querySelector('#tear-reveal-gap');
+
+      let dragging = false;
+      let torn = false;
+      let startX = 0;
+      let maxDrag = 1;
+      let lastRipProgress = 0;
+
+      function setTearProgress(p) {
+        const clamped = Math.max(0, Math.min(1, p));
+        handle.style.transform = `translateX(${(clamped * maxDrag).toFixed(1)}px)`;
+        gap.style.width = `${(clamped * 100).toFixed(1)}%`;
+        if (clamped - lastRipProgress > 0.09) {
+          Sound.paperRip(0.6 + clamped * 0.5);
+          lastRipProgress = clamped;
+        }
+      }
+
+      function finishTear() {
+        if (torn) return;
+        torn = true;
+        dragging = false;
+        Sound.paperRip(1.25);
+        setTearProgress(1);
+        wrap.classList.add('is-torn');
+        setTimeout(() => completeUnwrap(door), prefersReducedMotion.matches ? 40 : 340);
+      }
+
+      handle.addEventListener('pointerdown', (e) => {
+        if (torn) return;
+        dragging = true;
+        handle.setPointerCapture(e.pointerId);
+        const rect = channel.getBoundingClientRect();
+        maxDrag = Math.max(40, rect.width - handle.offsetWidth - 16);
+        startX = e.clientX;
+        lastRipProgress = 0;
+      });
+
+      handle.addEventListener('pointermove', (e) => {
+        if (!dragging || torn) return;
+        const dx = e.clientX - startX;
+        const p = dx / maxDrag;
+        setTearProgress(p);
+        if (p >= 0.72) finishTear();
+      });
+
+      const endDrag = () => {
+        if (!dragging || torn) return;
+        dragging = false;
+        handle.style.transition = 'transform 0.25s ease';
+        gap.style.transition = 'width 0.25s ease';
+        setTearProgress(0);
+        setTimeout(() => {
+          handle.style.transition = '';
+          gap.style.transition = '';
+        }, 260);
+      };
+      handle.addEventListener('pointerup', endDrag);
+      handle.addEventListener('pointercancel', endDrag);
+
+      // Keyboard enter/space on handle tears cleanly
+      handle.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          animateAutoTear();
+        }
+      });
+
+      function animateAutoTear() {
+        if (torn) return;
+        const rect = channel.getBoundingClientRect();
+        maxDrag = Math.max(40, rect.width - handle.offsetWidth - 16);
+        if (prefersReducedMotion.matches) {
+          finishTear();
+          return;
+        }
+        let p = 0;
+        const step = () => {
+          p += 0.08;
+          setTearProgress(p);
+          if (p >= 0.96) {
+            finishTear();
+          } else {
+            requestAnimationFrame(step);
+          }
+        };
+        requestAnimationFrame(step);
+      }
+
+      $a11yBar.innerHTML = `<span>✂️ 按住红色拉条向右撕开牛皮纸封口</span>`;
+      const quickBtn = document.createElement('button');
+      quickBtn.type = 'button';
+      quickBtn.className = 'btn-a11y-reveal';
+      quickBtn.textContent = '一键撕开封口';
+      quickBtn.addEventListener('click', animateAutoTear);
+      $a11yBar.appendChild(quickBtn);
+    }
+
+    /* --- Mechanic B: HTML5 Canvas Gold-Foil Scratch-Off --- */
+    let activeScratchCleanup = null;
+
+    function mountScratchMechanic(door) {
+      const wrap = document.createElement('div');
+      wrap.className = 'scratch-wrap';
+      wrap.innerHTML = `
+        <canvas class="scratch-canvas" id="scratch-canvas" aria-label="刮刮乐金粉涂层，使用鼠标或手指涂抹刮开"></canvas>
+        <div class="scratch-sparkles" id="scratch-sparkles" aria-hidden="true"></div>
+        <div class="scratch-hud">
+          <span class="scratch-pct" id="scratch-pct">已刮开 0%（满 45% 自动揭晓）</span>
+        </div>
+      `;
+      $mechanicLayer.appendChild(wrap);
+
+      $a11yBar.innerHTML = `<span>✨ 用鼠标或手指来回刮开金粉涂层</span>`;
+      const blowBtn = document.createElement('button');
+      blowBtn.type = 'button';
+      blowBtn.className = 'btn-a11y-reveal';
+      blowBtn.textContent = '轻轻吹散金粉';
+      blowBtn.addEventListener('click', () => {
+        Sound.scratchTick();
+        completeUnwrap(door);
+      });
+      $a11yBar.appendChild(blowBtn);
+    }
+
+    function initScratchCanvas(door) {
+      if (activeScratchCleanup) {
+        activeScratchCleanup();
+        activeScratchCleanup = null;
+      }
+      const canvas = $mechanicLayer.querySelector('#scratch-canvas');
+      const sparkles = $mechanicLayer.querySelector('#scratch-sparkles');
+      const pctEl = $mechanicLayer.querySelector('#scratch-pct');
+      if (!canvas) return;
+
+      const wrap = canvas.parentElement;
+      const rect = wrap.getBoundingClientRect();
+      const width = Math.max(260, Math.round(rect.width));
+      const height = Math.max(300, Math.round(rect.height));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.scale(dpr, dpr);
+
+      // Paint luxurious metallic gold-foil layer
+      const grad = ctx.createLinearGradient(0, 0, width, height);
+      grad.addColorStop(0, '#b98224');
+      grad.addColorStop(0.22, '#eccb74');
+      grad.addColorStop(0.45, '#fff0b2');
+      grad.addColorStop(0.68, '#d49f3a');
+      grad.addColorStop(1, '#a9721b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+
+      // Brushed foil sheen diagonal bands
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 250, 224, 0.24)';
+      ctx.lineWidth = 1.5;
+      for (let i = -height; i < width + height; i += 14) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i - height * 0.45, height);
+        ctx.stroke();
+      }
+      // Micro metallic shimmer dots
+      for (let i = 0; i < 180; i++) {
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,235,0.34)' : 'rgba(120,76,12,0.16)';
+        ctx.fillRect((i * 73) % width, (i * 137) % height, 2, 2);
+      }
+
+      // Decorative double frame & embossed prompt
+      ctx.strokeStyle = 'rgba(112, 68, 12, 0.48)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(14, 14, width - 28, height - 28);
+      ctx.strokeStyle = 'rgba(255, 250, 224, 0.55)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(19, 19, width - 38, height - 38);
+
+      ctx.fillStyle = '#5a3609';
+      ctx.textAlign = 'center';
+      ctx.font = '700 22px "Songti SC", Georgia, serif';
+      ctx.fillText('✦ 圣诞金粉刮刮卡 ✦', width / 2, height * 0.43);
+      ctx.font = '600 14px "PingFang SC", sans-serif';
+      ctx.fillText('用手指或鼠标涂抹刮开惊喜', width / 2, height * 0.53);
+      ctx.font = '500 12px "PingFang SC", sans-serif';
+      ctx.fillStyle = 'rgba(90, 54, 9, 0.78)';
+      ctx.fillText(`致 ${profile.recipient} · DAY ${String(door.day).padStart(2, '0')}`, width / 2, height * 0.62);
+      ctx.restore();
+
+      let drawing = false;
+      let finished = false;
+      let lastPt = null;
+      let lastCheckTime = 0;
+
+      function getPt(e) {
+        const r = canvas.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top };
+      }
+
+      function emitSpark(x, y) {
+        if (prefersReducedMotion.matches || !sparkles) return;
+        const sp = document.createElement('span');
+        sp.className = 'gold-spark';
+        sp.style.left = x + 'px';
+        sp.style.top = y + 'px';
+        sp.style.setProperty('--dx', ((Math.random() - 0.5) * 44).toFixed(0) + 'px');
+        sp.style.setProperty('--dy', ((Math.random() - 0.5) * 44 - 10).toFixed(0) + 'px');
+        sparkles.appendChild(sp);
+        setTimeout(() => sp.remove(), 560);
+      }
+
+      function scratchAt(pt) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 54;
+        ctx.beginPath();
+        if (lastPt) {
+          ctx.moveTo(lastPt.x, lastPt.y);
+          ctx.lineTo(pt.x, pt.y);
+          ctx.stroke();
+        } else {
+          ctx.arc(pt.x, pt.y, 27, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+        lastPt = pt;
+        Sound.scratchTick();
+        if (Math.random() < 0.45) emitSpark(pt.x, pt.y);
+      }
+
+      function measureProgress(force) {
+        if (finished) return;
+        const now = performance.now();
+        if (!force && now - lastCheckTime < 120) return;
+        lastCheckTime = now;
+
+        const img = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        const stride = Math.max(4, Math.round(8 * dpr)) * 4;
+        let totalSamples = 0;
+        let clearSamples = 0;
+        for (let i = 3; i < img.length; i += stride) {
+          totalSamples++;
+          if (img[i] < 40) clearSamples++;
+        }
+        const ratio = totalSamples > 0 ? clearSamples / totalSamples : 0;
+        const pct = Math.min(100, Math.round(ratio * 100));
+        if (pctEl) pctEl.textContent = `已刮开 ${pct}%（满 45% 自动揭晓）`;
+        if (ratio >= 0.45) {
+          finished = true;
+          completeUnwrap(door);
+        }
+      }
+
+      const onDown = (e) => {
+        if (finished) return;
+        drawing = true;
+        canvas.setPointerCapture(e.pointerId);
+        lastPt = null;
+        scratchAt(getPt(e));
+      };
+      const onMove = (e) => {
+        if (!drawing || finished) return;
+        scratchAt(getPt(e));
+        measureProgress(false);
+      };
+      const onUp = () => {
+        if (!drawing) return;
+        drawing = false;
+        lastPt = null;
+        measureProgress(true);
+      };
+
+      canvas.addEventListener('pointerdown', onDown);
+      canvas.addEventListener('pointermove', onMove);
+      canvas.addEventListener('pointerup', onUp);
+      canvas.addEventListener('pointercancel', onUp);
+
+      activeScratchCleanup = () => {
+        canvas.removeEventListener('pointerdown', onDown);
+        canvas.removeEventListener('pointermove', onMove);
+        canvas.removeEventListener('pointerup', onUp);
+        canvas.removeEventListener('pointercancel', onUp);
+      };
+    }
+
+    /* --- Mechanic C: Twin European Wooden Shutters --- */
+    function mountShutterMechanic(door) {
+      const slatsHtml = Array.from({ length: 10 }, () => '<span class="shutter-slat" aria-hidden="true"></span>').join('');
+      const wrap = document.createElement('div');
+      wrap.className = 'shutter-wrap';
+      wrap.innerHTML = `
+        <div class="shutter-seam-glow" aria-hidden="true"></div>
+        <div class="shutter-leaf is-left">${slatsHtml}</div>
+        <div class="shutter-leaf is-right">${slatsHtml}</div>
+        <button type="button" class="shutter-latch-btn" id="shutter-latch-btn">
+          <span>🪟 推开欧式双扇木窗</span>
+        </button>
+      `;
+      $mechanicLayer.appendChild(wrap);
+
+      const leftLeaf = wrap.querySelector('.shutter-leaf.is-left');
+      const rightLeaf = wrap.querySelector('.shutter-leaf.is-right');
+      const latchBtn = wrap.querySelector('#shutter-latch-btn');
+
+      let opened = false;
+      let dragStartX = null;
+
+      function swingOpen() {
+        if (opened) return;
+        opened = true;
+        leftLeaf.style.transform = '';
+        rightLeaf.style.transform = '';
+        Sound.shutterOpen();
+        wrap.classList.add('is-open');
+        setTimeout(() => completeUnwrap(door), prefersReducedMotion.matches ? 40 : 480);
+      }
+
+      latchBtn.addEventListener('click', swingOpen);
+
+      // Allow dragging either shutter outward or simply clicking it
+      wrap.addEventListener('pointerdown', (e) => {
+        if (opened || e.target.closest('button')) return;
+        dragStartX = e.clientX;
+        wrap.setPointerCapture(e.pointerId);
+      });
+      wrap.addEventListener('pointermove', (e) => {
+        if (opened || dragStartX === null) return;
+        const dist = Math.min(1, Math.abs(e.clientX - dragStartX) / 110);
+        if (!prefersReducedMotion.matches) {
+          leftLeaf.style.transition = 'none';
+          rightLeaf.style.transition = 'none';
+          leftLeaf.style.transform = `rotateY(${(-dist * 105).toFixed(1)}deg)`;
+          rightLeaf.style.transform = `rotateY(${(dist * 105).toFixed(1)}deg)`;
+        }
+        if (dist >= 0.45) {
+          dragStartX = null;
+          leftLeaf.style.transition = '';
+          rightLeaf.style.transition = '';
+          swingOpen();
+        }
+      });
+      wrap.addEventListener('pointerup', (e) => {
+        if (opened || dragStartX === null) return;
+        const moved = Math.abs(e.clientX - dragStartX);
+        dragStartX = null;
+        leftLeaf.style.transition = '';
+        rightLeaf.style.transition = '';
+        if (moved < 12) {
+          swingOpen(); // Simple tap/click on shutter opens it!
+        } else {
+          leftLeaf.style.transform = '';
+          rightLeaf.style.transform = '';
+        }
+      });
+
+      $a11yBar.innerHTML = `<span>🪟 点击黄铜窗扣或向两侧推开木百叶窗</span>`;
+      const quickBtn = document.createElement('button');
+      quickBtn.type = 'button';
+      quickBtn.className = 'btn-a11y-reveal';
+      quickBtn.textContent = '推开双扇木窗';
+      quickBtn.addEventListener('click', swingOpen);
+      $a11yBar.appendChild(quickBtn);
+    }
+
+    /* =========================================================================
+       11. BUILD THE 4 CONTENT CARD TYPES + POLAROID DARKROOM DEVELOPING
+       ========================================================================= */
+    function formatTodayStamp() {
+      const d = new Date();
+      return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function createPolaroidPhotoFrame(door, waitToDevelop) {
+      const frame = document.createElement('div');
+      frame.className = 'polaroid-frame has-photo';
+      const img = document.createElement('img');
+      img.className = 'polaroid-photo';
+      img.src = door.photo;
+      img.alt = (door.photoCaption || door.content.title || ('第 ' + door.day + ' 扇盲盒照片'));
+      img.decoding = 'async';
+      img.style.setProperty('--photo-pos', safePhotoPosition(door.photoPosition));
+
+      const emulsion = document.createElement('span');
+      emulsion.className = 'polaroid-emulsion';
+      emulsion.setAttribute('aria-hidden', 'true');
+
+      if (waitToDevelop && !prefersReducedMotion.matches) {
+        frame.classList.add('is-unexposed');
+        img.classList.add('is-unexposed');
+      }
+
+      frame.appendChild(img);
+      frame.appendChild(emulsion);
+      return frame;
+    }
+
+    function buildMiniPhotoTuck(door, waitToDevelop) {
+      if (!door.photo || typeof door.photo !== 'string' || !door.photo.trim()) return null;
+      const tuck = document.createElement('figure');
+      tuck.className = 'mini-polaroid-tuck';
+
+      const tape = document.createElement('span');
+      tape.className = 'mini-polaroid-tape';
+      tape.setAttribute('aria-hidden', 'true');
+      tuck.appendChild(tape);
+
+      tuck.appendChild(createPolaroidPhotoFrame(door, waitToDevelop));
+
+      if (door.photoCaption && door.photoCaption.trim()) {
+        const cap = document.createElement('figcaption');
+        cap.className = 'mini-polaroid-caption';
+        appendTokenizedText(cap, door.photoCaption.trim());
+        tuck.appendChild(cap);
+      }
+      return tuck;
+    }
+
+    function triggerPolaroidDevelop(rootEl) {
+      const unexposedFrames = rootEl.querySelectorAll('.polaroid-frame.is-unexposed');
+      const unexposedImgs = rootEl.querySelectorAll('.polaroid-photo.is-unexposed');
+      if (!unexposedImgs.length) return;
+      if (prefersReducedMotion.matches) {
+        unexposedFrames.forEach((f) => f.classList.remove('is-unexposed'));
+        unexposedImgs.forEach((img) => img.classList.remove('is-unexposed'));
+        return;
+      }
+      requestAnimationFrame(() => {
+        unexposedFrames.forEach((f) => {
+          f.classList.remove('is-unexposed');
+          void f.offsetWidth;
+          f.classList.add('is-developing');
+        });
+        unexposedImgs.forEach((img) => {
+          img.classList.remove('is-unexposed');
+          void img.offsetWidth;
+          img.classList.add('is-developing');
+          const finish = () => {
+            img.classList.remove('is-developing');
+            const parentFrame = img.closest('.polaroid-frame');
+            if (parentFrame) parentFrame.classList.remove('is-developing');
+          };
+          img.addEventListener('animationend', finish, { once: true });
+          setTimeout(finish, 2600);
+        });
+      });
+    }
+
+    function buildContentCard(door, opts = {}) {
+      const waitToDevelop = Boolean(opts.waitToDevelop);
+      if (door.type === 'memory') return buildMemoryCard(door, waitToDevelop);
+      if (door.type === 'coupon') return buildCouponCard(door, waitToDevelop);
+      if (door.type === 'riddle') return buildRiddleCard(door, waitToDevelop);
+      return buildWhisperCard(door, waitToDevelop);
+    }
+
+    function buildMemoryCard(door, waitToDevelop) {
+      const c = door.content;
+      const art = document.createElement('article');
+      art.className = 'card-memory';
+
+      const tape = document.createElement('div');
+      tape.className = 'polaroid-tape';
+      tape.setAttribute('aria-hidden', 'true');
+      art.appendChild(tape);
+
+      const hasPhoto = Boolean(door.photo && typeof door.photo === 'string' && door.photo.trim());
+      if (hasPhoto) {
+        art.appendChild(createPolaroidPhotoFrame(door, waitToDevelop));
+      } else {
+        const frame = document.createElement('div');
+        frame.className = 'polaroid-frame';
+        frame.innerHTML = c.svg || SCENE_SVG[c.scene] || SCENE_SVG['snow-walk'];
+        art.appendChild(frame);
+      }
+
+      const captionText = (hasPhoto && door.photoCaption && door.photoCaption.trim())
+        ? door.photoCaption.trim()
+        : c.caption;
+      if (captionText) {
+        const cap = document.createElement('p');
+        cap.className = 'polaroid-caption';
+        appendTokenizedText(cap, captionText);
+        art.appendChild(cap);
+      }
+
+      const meta = document.createElement('div');
+      meta.className = 'memory-meta';
+      const dateEl = document.createElement('span');
+      dateEl.className = 'memory-date';
+      dateEl.textContent = c.date;
+      const locEl = document.createElement('span');
+      locEl.textContent = '📍 ' + c.location;
+      meta.appendChild(dateEl);
+      meta.appendChild(locEl);
+      art.appendChild(meta);
+
+      const h2 = document.createElement('h2');
+      h2.className = 'memory-headline';
+      appendTokenizedText(h2, c.title);
+      art.appendChild(h2);
+
+      const body = document.createElement('p');
+      body.className = 'memory-body';
+      appendTokenizedText(body, c.body);
+      art.appendChild(body);
+
+      return art;
+    }
+
+    function buildCouponCard(door, waitToDevelop) {
+      const c = door.content;
+      const redeemedDate = state.redeemed[door.day] || null;
+
+      const art = document.createElement('article');
+      art.className = 'card-coupon';
+
+      const inner = document.createElement('div');
+      inner.className = 'coupon-inner-border';
+
+      const top = document.createElement('div');
+      top.className = 'coupon-top';
+      top.innerHTML = `<span class="coupon-code">NO. ${c.code || ('XMAS-' + door.day)}</span><span class="coupon-badge-pill">圣诞专属兑换券</span>`;
+      inner.appendChild(top);
+
+      const h2 = document.createElement('h2');
+      h2.className = 'coupon-title';
+      appendTokenizedText(h2, c.title);
+      inner.appendChild(h2);
+
+      if (c.subtitle) {
+        const sub = document.createElement('p');
+        sub.className = 'coupon-subtitle';
+        appendTokenizedText(sub, c.subtitle);
+        inner.appendChild(sub);
+      }
+
+      const miniPhoto = buildMiniPhotoTuck(door, waitToDevelop);
+      if (miniPhoto) inner.appendChild(miniPhoto);
+
+      const desc = document.createElement('p');
+      desc.className = 'coupon-desc';
+      appendTokenizedText(desc, c.description);
+      inner.appendChild(desc);
+
+      const ledger = document.createElement('div');
+      ledger.className = 'coupon-ledger';
+      const bearer = document.createElement('span');
+      bearer.innerHTML = '持券人：<strong><span data-slot="recipient"></span></strong>';
+      bearer.querySelector('[data-slot="recipient"]').textContent = profile.recipient;
+      const issuer = document.createElement('span');
+      issuer.innerHTML = '签发人：<strong><span data-slot="sender"></span></strong>';
+      issuer.querySelector('[data-slot="sender"]').textContent = profile.sender;
+      const valid = document.createElement('span');
+      valid.className = 'coupon-validity';
+      valid.textContent = '⏳ 有效期：' + c.validity;
+      ledger.appendChild(bearer);
+      ledger.appendChild(issuer);
+      ledger.appendChild(valid);
+      inner.appendChild(ledger);
+
+      const actions = document.createElement('div');
+      actions.className = 'coupon-actions';
+
+      const stampBtn = document.createElement('button');
+      stampBtn.type = 'button';
+      stampBtn.className = 'btn-stamp';
+      stampBtn.textContent = redeemedDate ? '✓ 已盖章核销' : '💮 立即盖章核销';
+      stampBtn.disabled = Boolean(redeemedDate);
+
+      const unstampBtn = document.createElement('button');
+      unstampBtn.type = 'button';
+      unstampBtn.className = 'btn-unstamp';
+      unstampBtn.textContent = '撤销核销';
+      unstampBtn.style.display = redeemedDate ? 'inline-block' : 'none';
+
+      const stampEl = document.createElement('div');
+      stampEl.className = 'coupon-stamp' + (redeemedDate ? ' is-stamped' : '');
+      stampEl.setAttribute('aria-hidden', redeemedDate ? 'false' : 'true');
+      stampEl.innerHTML = `
+        <span class="stamp-star">★</span>
+        <span class="stamp-label"></span>
+        <span class="stamp-date"></span>
+      `;
+      stampEl.querySelector('.stamp-label').textContent = c.stampText || '已核销 · 永久有效';
+      stampEl.querySelector('.stamp-date').textContent = redeemedDate || '';
+
+      stampBtn.addEventListener('click', () => {
+        const today = formatTodayStamp();
+        state.redeemed[door.day] = today;
+        savePersistedState();
+        Sound.stampThud();
+        stampEl.querySelector('.stamp-date').textContent = today;
+        stampEl.classList.remove('is-slamming');
+        void stampEl.offsetWidth;
+        stampEl.classList.add('is-stamped', 'is-slamming');
+        stampEl.setAttribute('aria-hidden', 'false');
+        stampBtn.textContent = '✓ 已盖章核销';
+        stampBtn.disabled = true;
+        unstampBtn.style.display = 'inline-block';
+        updateSingleDoorVisual(door);
+        syncProgressUI(false);
+        showToast(`💮 「${c.title}」已盖章核销！`);
+      });
+
+      unstampBtn.addEventListener('click', () => {
+        delete state.redeemed[door.day];
+        savePersistedState();
+        stampEl.classList.remove('is-stamped', 'is-slamming');
+        stampEl.setAttribute('aria-hidden', 'true');
+        stampBtn.textContent = '💮 立即盖章核销';
+        stampBtn.disabled = false;
+        unstampBtn.style.display = 'none';
+        updateSingleDoorVisual(door);
+        syncProgressUI(false);
+      });
+
+      actions.appendChild(stampBtn);
+      actions.appendChild(unstampBtn);
+      inner.appendChild(actions);
+      inner.appendChild(stampEl);
+      art.appendChild(inner);
+      return art;
+    }
+
+    function buildRiddleCard(door, waitToDevelop) {
+      const c = door.content;
+      const alreadySolved = Boolean(state.solved[door.day]);
+      const keys = ['A', 'B', 'C'];
+
+      const art = document.createElement('article');
+      art.className = 'card-riddle';
+
+      const kicker = document.createElement('div');
+      kicker.className = 'riddle-kicker';
+      kicker.textContent = '🕯️ 冬日趣味小猜谜';
+      art.appendChild(kicker);
+
+      const h2 = document.createElement('h2');
+      h2.className = 'riddle-title';
+      appendTokenizedText(h2, c.title);
+      art.appendChild(h2);
+
+      const miniPhoto = buildMiniPhotoTuck(door, waitToDevelop);
+      if (miniPhoto) art.appendChild(miniPhoto);
+
+      const q = document.createElement('p');
+      q.className = 'riddle-q';
+      appendTokenizedText(q, c.question);
+      art.appendChild(q);
+
+      const list = document.createElement('div');
+      list.className = 'riddle-options';
+
+      const feedback = document.createElement('div');
+      feedback.className = 'riddle-feedback';
+      feedback.setAttribute('aria-live', 'polite');
+
+      const optionBtns = [];
+      c.options.forEach((optText, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'riddle-opt';
+        const k = document.createElement('span');
+        k.className = 'riddle-opt-key';
+        k.textContent = keys[idx] || String(idx + 1);
+        const label = document.createElement('span');
+        appendTokenizedText(label, optText);
+        b.appendChild(k);
+        b.appendChild(label);
+
+        if (alreadySolved) {
+          b.disabled = true;
+          if (idx === c.answerIndex) b.classList.add('is-correct');
+        }
+
+        b.addEventListener('click', () => {
+          if (state.solved[door.day]) return;
+          if (idx === c.answerIndex) {
+            state.solved[door.day] = true;
+            savePersistedState();
+            Sound.riddleRight();
+            b.classList.add('is-correct');
+            optionBtns.forEach((ob) => { ob.disabled = true; });
+            feedback.className = 'riddle-feedback is-shown is-win';
+            feedback.innerHTML = '🎉 ';
+            appendTokenizedText(feedback, c.explanation);
+            SnowEngine.launchFireworks(2);
+          } else {
+            Sound.riddleWrong();
+            b.classList.add('is-wrong');
+            feedback.className = 'riddle-feedback is-shown is-try';
+            feedback.textContent = '❄️ 差一点点哦，再猜猜看～ ' + (c.hint || '');
+          }
+        });
+
+        optionBtns.push(b);
+        list.appendChild(b);
+      });
+
+      if (alreadySolved) {
+        feedback.className = 'riddle-feedback is-shown is-win';
+        feedback.innerHTML = '🎉 ';
+        appendTokenizedText(feedback, c.explanation);
+      }
+
+      art.appendChild(list);
+      art.appendChild(feedback);
+      return art;
+    }
+
+    function buildWhisperCard(door, waitToDevelop) {
+      const c = door.content;
+      const art = document.createElement('article');
+      art.className = 'card-whisper';
+
+      const crest = document.createElement('div');
+      crest.className = 'whisper-crest';
+      const mono = document.createElement('span');
+      mono.dataset.slot = 'monogram';
+      mono.textContent = profile.monogram;
+      crest.appendChild(mono);
+      art.appendChild(crest);
+
+      const h2 = document.createElement('h2');
+      h2.className = 'whisper-title';
+      appendTokenizedText(h2, c.title);
+      art.appendChild(h2);
+
+      const miniPhoto = buildMiniPhotoTuck(door, waitToDevelop);
+      if (miniPhoto) art.appendChild(miniPhoto);
+
+      const quote = document.createElement('blockquote');
+      quote.className = 'whisper-quote';
+      quote.appendChild(document.createTextNode('“'));
+      appendTokenizedText(quote, c.quote);
+      quote.appendChild(document.createTextNode('”'));
+      art.appendChild(quote);
+
+      const div = document.createElement('div');
+      div.className = 'whisper-divider';
+      div.setAttribute('aria-hidden', 'true');
+      art.appendChild(div);
+
+      const ps = document.createElement('p');
+      ps.className = 'whisper-ps';
+      appendTokenizedText(ps, c.postscript);
+      art.appendChild(ps);
+
+      return art;
+    }
+
+    /* =========================================================================
+       12. GRAND FINALE GIFT LETTER DIALOG
+       ========================================================================= */
+    function openFinaleDialog() {
+      const f = CONFIG.finale || {};
+      $finaleBadgePill.textContent = f.badge || '圣诞全收集纪念';
+      $finaleDialogTitle.innerHTML = '';
+      appendTokenizedText($finaleDialogTitle, f.title || '平安夜终极回信');
+
+      $finalePaper.innerHTML = '';
+
+      const ribbon = document.createElement('span');
+      ribbon.className = 'finale-ribbon';
+      ribbon.textContent = f.badge || '2026 圣诞全收集纪念';
+      $finalePaper.appendChild(ribbon);
+
+      const sal = document.createElement('h2');
+      sal.className = 'finale-salutation';
+      appendTokenizedText(sal, f.salutation || '亲爱的 {recipient}：');
+      $finalePaper.appendChild(sal);
+
+      const paras = document.createElement('div');
+      paras.className = 'finale-paragraphs';
+      String(f.body || '').split(/\n+/).filter(Boolean).forEach((line) => {
+        const p = document.createElement('p');
+        appendTokenizedText(p, line);
+        paras.appendChild(p);
+      });
+      $finalePaper.appendChild(paras);
+
+      const closing = document.createElement('p');
+      closing.className = 'finale-closing';
+      appendTokenizedText(closing, f.closing || '圣诞快乐。\n{sender}');
+      $finalePaper.appendChild(closing);
+
+      if (f.ps) {
+        const ps = document.createElement('p');
+        ps.className = 'finale-ps';
+        appendTokenizedText(ps, f.ps);
+        $finalePaper.appendChild(ps);
+      }
+
+      state.finaleShown = true;
+      savePersistedState();
+      SnowEngine.launchFireworks(5);
+      Sound.finaleFanfare();
+
+      if (!$finaleDialog.open) {
+        $finaleDialog.showModal();
+      }
+    }
+
+    /* =========================================================================
+       13. HEADER CONTROLS (Mode Toggle, Snow Pause, Mute, Reset)
+       ========================================================================= */
+    function syncHeaderButtons() {
+      $modeFree.classList.toggle('is-active', state.unlockAll);
+      $modeDate.classList.toggle('is-active', !state.unlockAll);
+      $modeFree.setAttribute('aria-current', state.unlockAll ? 'true' : 'false');
+      $modeDate.setAttribute('aria-current', !state.unlockAll ? 'true' : 'false');
+
+      $btnSnow.textContent = state.snowPaused ? '开启飘雪' : '飘雪暂停';
+      document.body.classList.toggle('motion-paused', state.snowPaused);
+
+      $btnSound.textContent = state.muted ? '开启音效' : '静音';
+    }
+
+    $modeFree.addEventListener('click', () => {
+      if (state.unlockAll) return;
+      state.unlockAll = true;
+      syncHeaderButtons();
+      CONFIG.doors.forEach(updateSingleDoorVisual);
+      showToast('🎁 已切换至「畅拆体验模式」，全部门窗均可立即体验');
+    });
+
+    $modeDate.addEventListener('click', () => {
+      if (!state.unlockAll) return;
+      state.unlockAll = false;
+      syncHeaderButtons();
+      CONFIG.doors.forEach(updateSingleDoorVisual);
+      showToast('📅 已切换至「按日期解锁模式」，未到日期的小窗会轻轻上锁');
+    });
+
+    $btnSnow.addEventListener('click', () => {
+      state.snowPaused = !state.snowPaused;
+      syncHeaderButtons();
+      SnowEngine.setPaused(state.snowPaused);
+    });
+
+    $btnSound.addEventListener('click', () => {
+      state.muted = !state.muted;
+      syncHeaderButtons();
+      showToast(state.muted ? '🔇 已静音' : '🔔 已开启冬日拟真音效');
+    });
+
+    let resetTimeout = null;
+    $btnReset.addEventListener('click', () => {
+      const now = Date.now();
+      if (now > state.resetArmedUntil) {
+        state.resetArmedUntil = now + 4500;
+        $btnReset.classList.add('is-warn');
+        $btnReset.textContent = '确认重新封装？';
+        clearTimeout(resetTimeout);
+        resetTimeout = setTimeout(() => {
+          $btnReset.classList.remove('is-warn');
+          $btnReset.textContent = '重新封装盲盒';
+          state.resetArmedUntil = 0;
+        }, 4500);
+        return;
+      }
+      clearTimeout(resetTimeout);
+      state.resetArmedUntil = 0;
+      $btnReset.classList.remove('is-warn');
+      $btnReset.textContent = '重新封装盲盒';
+
+      state.opened = {};
+      state.redeemed = {};
+      state.solved = {};
+      state.finaleShown = false;
+      savePersistedState();
+      renderDoors();
+      renderGarlandLights();
+      syncProgressUI(false);
+      showToast('🎀 所有盲盒已重新封装，随时可以再次拆开惊喜！');
+    });
+
+    $btnOpenFinale.addEventListener('click', openFinaleDialog);
+    $finaleCelebrateBtn.addEventListener('click', () => {
+      SnowEngine.launchFireworks(6);
+      Sound.finaleFanfare();
+    });
+
+    /* =========================================================================
+       14. ATMOSPHERIC SNOWFALL + GOLDEN FIREWORK CANVAS ENGINE
+       ========================================================================= */
+    const SnowEngine = (() => {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, dpr = 1;
+      let flakes = [];
+      let sparks = [];
+      let rafId = null;
+      let paused = state.snowPaused;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const targetCount = Math.min(95, Math.max(42, Math.floor((w * h) / 14000)));
+        if (flakes.length < targetCount) {
+          for (let i = flakes.length; i < targetCount; i++) {
+            flakes.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              r: 1.2 + Math.random() * 2.8,
+              vy: 0.35 + Math.random() * 0.85,
+              vx: (Math.random() - 0.5) * 0.45,
+              sway: Math.random() * Math.PI * 2,
+              alpha: 0.25 + Math.random() * 0.6
+            });
+          }
+        }
+      }
+
+      function launchFireworks(bursts = 4) {
+        if (prefersReducedMotion.matches || paused) return;
+        const colors = ['#fff5cc', '#ffd66b', '#f5b041', '#ff8e72', '#ffeaa7'];
+        for (let b = 0; b < bursts; b++) {
+          setTimeout(() => {
+            if (paused) return;
+            const cx = w * (0.25 + Math.random() * 0.5);
+            const cy = h * (0.12 + Math.random() * 0.26);
+            for (let i = 0; i < 34; i++) {
+              const angle = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.2;
+              const speed = 1.4 + Math.random() * 3.4;
+              sparks.push({
+                x: cx,
+                y: cy,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed - 0.4,
+                life: 1,
+                decay: 0.013 + Math.random() * 0.012,
+                size: 1.6 + Math.random() * 2.4,
+                color: colors[i % colors.length]
+              });
+            }
+          }, b * 240);
+        }
+      }
+
+      function frame() {
+        ctx.clearRect(0, 0, w, h);
+
+        // Draw snow
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.sway += 0.012;
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.sway) * 0.35;
+          if (f.y > h + 8) { f.y = -8; f.x = Math.random() * w; }
+          if (f.x > w + 8) f.x = -8;
+          if (f.x < -8) f.x = w + 8;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 250, 244, ${f.alpha.toFixed(2)})`;
+          ctx.fill();
+        }
+
+        // Draw celebratory golden fireworks
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vy += 0.045;
+          s.vx *= 0.985;
+          s.life -= s.decay;
+          if (s.life <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = Math.max(0, s.life);
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        if (!paused) {
+          rafId = requestAnimationFrame(frame);
+        }
+      }
+
+      function setPaused(nextPaused) {
+        paused = Boolean(nextPaused);
+        if (paused) {
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = null;
+          ctx.clearRect(0, 0, w, h);
+        } else if (!rafId) {
+          rafId = requestAnimationFrame(frame);
+        }
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      if (!paused) rafId = requestAnimationFrame(frame);
+
+      return { setPaused, launchFireworks };
+    })();
+
+    /* =========================================================================
+       14B. IN-PAGE PHOTO UPLOAD STUDIO & PRISTINE SELF-CLONING HTML EXPORT
+       ========================================================================= */
+    const CROP_PRESETS = [
+      { label: '偏上保人脸', value: '50% 22%' },
+      { label: '居中', value: '50% 50%' },
+      { label: '偏下', value: '50% 78%' }
+    ];
+
+    function escapeInlineJson(obj) {
+      return JSON.stringify(obj)
+        .replace(/<\//g, '<\\/')
+        .replace(/<!--/g, '<\\!--')
+        .replace(/\u2028/g, '\\u2028')
+        .replace(/\u2029/g, '\\u2029');
+    }
+
+    function escapeHtmlText(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function estimateDataUrlKb(dataUrl) {
+      if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:')) return 0;
+      const comma = dataUrl.indexOf(',');
+      if (comma < 0) return 0;
+      const b64Len = dataUrl.length - comma - 1;
+      const pad = dataUrl.endsWith('==') ? 2 : (dataUrl.endsWith('=') ? 1 : 0);
+      const bytes = Math.max(0, Math.floor((b64Len * 3) / 4) - pad);
+      return Math.max(1, Math.round(bytes / 1024));
+    }
+
+    async function compressImageFile(file, maxDim = 960, quality = 0.82) {
+      const renderToCanvas = (src, srcW, srcH) => {
+        const longest = Math.max(srcW, srcH, 1);
+        const scale = Math.min(1, maxDim / longest);
+        const dstW = Math.max(1, Math.round(srcW * scale));
+        const dstH = Math.max(1, Math.round(srcH * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = dstW;
+        canvas.height = dstH;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#faf6ee';
+        ctx.fillRect(0, 0, dstW, dstH);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(src, 0, 0, dstW, dstH);
+        return canvas.toDataURL('image/jpeg', quality);
+      };
+
+      if (typeof createImageBitmap === 'function') {
+        try {
+          const bitmap = await createImageBitmap(file);
+          try {
+            return renderToCanvas(bitmap, bitmap.width, bitmap.height);
+          } finally {
+            if (typeof bitmap.close === 'function') bitmap.close();
+          }
+        } catch (_err) {
+          /* fall through to HTMLImageElement loader */
+        }
+      }
+
+      return new Promise((resolve, reject) => {
+        const objUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const dataUrl = renderToCanvas(img, img.naturalWidth || img.width, img.naturalHeight || img.height);
+            URL.revokeObjectURL(objUrl);
+            resolve(dataUrl);
+          } catch (e) {
+            URL.revokeObjectURL(objUrl);
+            reject(e);
+          }
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(objUrl);
+          reject(new Error('无法解析该图片文件'));
+        };
+        img.src = objUrl;
+      });
+    }
+
+    function syncStudioSummary() {
+      const totalDoors = CONFIG.doors.length;
+      let photoCount = 0;
+      let totalKb = 0;
+      CONFIG.doors.forEach((d) => {
+        if (d.photo && typeof d.photo === 'string' && d.photo.trim()) {
+          photoCount++;
+          totalKb += estimateDataUrlKb(d.photo);
+        }
+      });
+
+      $studioCountPill.textContent = `已放入 ${photoCount}/${totalDoors} 张`;
+      $btnPhotoStudio.textContent = photoCount > 0 ? `📷 上传照片 (${photoCount})` : '📷 上传照片';
+      if (photoCount > 0) {
+        $studioSizeSummary.textContent = `已内嵌 ${photoCount}/${totalDoors} 张离线照片 · 约 ${totalKb} KB（已清除 EXIF）`;
+      } else {
+        $studioSizeSummary.textContent = '暂未上传照片 · 可直接导出或上传朋友合照';
+      }
+    }
+
+    function syncStudioFilterButtons() {
+      $studioFilterPills.querySelectorAll('.studio-filter-btn').forEach((btn) => {
+        const active = btn.dataset.filter === profile.photoFilter;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    let pendingSingleDoorDay = null;
+
+    function renderStudioGrid() {
+      $studioDoorGrid.innerHTML = '';
+      CONFIG.doors.forEach((door) => {
+        const hasPhoto = Boolean(door.photo && typeof door.photo === 'string' && door.photo.trim());
+        const kb = hasPhoto ? estimateDataUrlKb(door.photo) : 0;
+        const typeInfo = TYPE_META[door.type] || TYPE_META.whisper;
+        const pos = safePhotoPosition(door.photoPosition);
+
+        const card = document.createElement('div');
+        card.className = 'studio-door-card' + (hasPhoto ? ' has-photo' : '');
+
+        const head = document.createElement('div');
+        head.className = 'studio-door-head';
+        const badges = document.createElement('span');
+        badges.className = 'studio-door-badges';
+        const dayChip = document.createElement('span');
+        dayChip.className = 'studio-day-chip';
+        dayChip.textContent = 'DAY ' + String(door.day).padStart(2, '0');
+        const typeChip = document.createElement('span');
+        typeChip.className = 'studio-type-chip' + (door.type === 'memory' ? ' is-memory' : '');
+        typeChip.textContent = typeInfo.label;
+        badges.appendChild(dayChip);
+        badges.appendChild(typeChip);
+        head.appendChild(badges);
+
+        if (hasPhoto) {
+          const kbChip = document.createElement('span');
+          kbChip.className = 'studio-kb-chip';
+          kbChip.textContent = `${kb} KB`;
+          head.appendChild(kbChip);
+        }
+        card.appendChild(head);
+
+        const titleEl = document.createElement('h3');
+        titleEl.className = 'studio-door-title';
+        titleEl.textContent = door.content.title;
+        titleEl.title = door.content.title;
+        card.appendChild(titleEl);
+
+        const thumb = document.createElement('div');
+        thumb.className = 'studio-thumb-box';
+        if (hasPhoto) {
+          const img = document.createElement('img');
+          img.className = 'studio-thumb-img';
+          img.src = door.photo;
+          img.alt = door.content.title;
+          img.style.setProperty('--photo-pos', pos);
+          thumb.appendChild(img);
+        } else {
+          const emptyTxt = document.createElement('span');
+          emptyTxt.textContent = door.type === 'memory'
+            ? '暂未配图 · 默认展示冬日矢量插画'
+            : '可选附加拍立得迷你合照';
+          thumb.appendChild(emptyTxt);
+        }
+        card.appendChild(thumb);
+
+        if (hasPhoto) {
+          const capInput = document.createElement('input');
+          capInput.type = 'text';
+          capInput.className = 'studio-caption-input';
+          capInput.maxLength = 48;
+          capInput.placeholder = '拍立得手写短句（可选）';
+          capInput.value = door.photoCaption || '';
+          capInput.addEventListener('input', () => {
+            door.photoCaption = capInput.value;
+          });
+          card.appendChild(capInput);
+
+          const cropRow = document.createElement('div');
+          cropRow.className = 'studio-crop-row';
+          CROP_PRESETS.forEach((preset) => {
+            const cBtn = document.createElement('button');
+            cBtn.type = 'button';
+            cBtn.className = 'studio-crop-btn' + (pos === preset.value ? ' is-active' : '');
+            cBtn.textContent = preset.label;
+            cBtn.addEventListener('click', () => {
+              door.photoPosition = preset.value;
+              const imgEl = thumb.querySelector('.studio-thumb-img');
+              if (imgEl) imgEl.style.setProperty('--photo-pos', preset.value);
+              cropRow.querySelectorAll('.studio-crop-btn').forEach((b) => {
+                b.classList.toggle('is-active', b === cBtn);
+              });
+              renderDoors();
+            });
+            cropRow.appendChild(cBtn);
+          });
+          card.appendChild(cropRow);
+        }
+
+        const actions = document.createElement('div');
+        actions.className = 'studio-card-actions';
+
+        const uploadBtn = document.createElement('button');
+        uploadBtn.type = 'button';
+        uploadBtn.className = 'studio-btn-sm';
+        uploadBtn.textContent = hasPhoto ? '更换照片' : '上传照片';
+        uploadBtn.addEventListener('click', () => {
+          pendingSingleDoorDay = door.day;
+          $studioSingleInput.value = '';
+          $studioSingleInput.click();
+        });
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'studio-btn-remove';
+        removeBtn.textContent = '移除';
+        removeBtn.disabled = !hasPhoto;
+        removeBtn.addEventListener('click', () => {
+          delete door.photo;
+          delete door.photoPosition;
+          delete door.photoCaption;
+          renderStudioGrid();
+          syncStudioSummary();
+          renderDoors();
+          showToast(`已移除第 ${door.day} 扇盲盒照片`);
+        });
+
+        actions.appendChild(uploadBtn);
+        actions.appendChild(removeBtn);
+        card.appendChild(actions);
+        $studioDoorGrid.appendChild(card);
+      });
+    }
+
+    function openPhotoStudio() {
+      $studioTo.value = profile.recipient;
+      $studioFrom.value = profile.sender;
+      $studioMonogram.value = profile.monogram;
+      syncStudioFilterButtons();
+      syncStudioSummary();
+      renderStudioGrid();
+      if (!$studioDialog.open) {
+        $studioDialog.showModal();
+      }
+    }
+
+    async function handleBatchFiles(fileList) {
+      const files = Array.from(fileList || [])
+        .filter((f) => f && (f.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|heic|heif|bmp|tiff?)$/i.test(f.name)))
+        .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+
+      if (!files.length) {
+        showToast('未检测到可用的图片文件，请选择 JPG / PNG / WebP 照片');
+        return;
+      }
+
+      const memEmpty = CONFIG.doors.filter((d) => d.type === 'memory' && !d.photo);
+      const otherEmpty = CONFIG.doors.filter((d) => d.type !== 'memory' && !d.photo);
+      let targets = memEmpty.concat(otherEmpty);
+      if (targets.length === 0) {
+        // All doors already have photos -> refill memory doors first, then remaining doors
+        targets = CONFIG.doors.filter((d) => d.type === 'memory')
+          .concat(CONFIG.doors.filter((d) => d.type !== 'memory'));
+      }
+
+      const count = Math.min(files.length, targets.length);
+      let filled = 0;
+      let batchKb = 0;
+      $btnBatchUpload.disabled = true;
+
+      try {
+        for (let i = 0; i < count; i++) {
+          showToast(`📷 正在离线压缩并填入照片 (${i + 1}/${count})...`);
+          try {
+            const dataUrl = await compressImageFile(files[i], 960, 0.82);
+            targets[i].photo = dataUrl;
+            targets[i].photoPosition = targets[i].photoPosition || DEFAULT_PHOTO_POS;
+            filled++;
+            batchKb += estimateDataUrlKb(dataUrl);
+          } catch (_imgErr) {
+            /* skip unreadable image cleanly */
+          }
+        }
+      } finally {
+        $btnBatchUpload.disabled = false;
+      }
+
+      renderStudioGrid();
+      syncStudioSummary();
+      renderDoors();
+      if (filled > 0) {
+        const extraHint = files.length > targets.length ? `（已填满全部 ${targets.length} 扇可填窗口）` : '';
+        showToast(`✨ 已自动填入 ${filled} 张照片（约 ${batchKb} KB）${extraHint}！`);
+      } else {
+        showToast('所选图片无法解码，建议转换为 JPG 或 PNG 后重试');
+      }
+    }
+
+    function buildExportHtml(giftMode) {
+      const exportCfg = JSON.parse(JSON.stringify(CONFIG));
+      const baseId = String(exportCfg.id || 'xmas-advent').replace(/-[ge][a-z0-9]+$/i, '');
+      exportCfg.id = baseId + (giftMode ? '-g' : '-e') + Date.now().toString(36);
+      exportCfg.recipient = profile.recipient;
+      exportCfg.sender = profile.sender;
+      exportCfg.monogram = profile.monogram;
+      exportCfg.theme = profile.theme;
+      exportCfg.photoFilter = profile.photoFilter;
+      exportCfg.giftMode = Boolean(giftMode);
+      exportCfg.doors = exportCfg.doors.map((d) => {
+        const copy = Object.assign({}, d);
+        if (copy.photo && typeof copy.photo === 'string' && copy.photo.trim()) {
+          copy.photoPosition = safePhotoPosition(copy.photoPosition);
+          if (typeof copy.photoCaption === 'string') {
+            copy.photoCaption = copy.photoCaption.trim();
+            if (!copy.photoCaption) delete copy.photoCaption;
+          }
+        } else {
+          delete copy.photo;
+          delete copy.photoPosition;
+          delete copy.photoCaption;
+        }
+        return copy;
+      });
+
+      const safeJson = escapeInlineJson(exportCfg);
+      const configRe = /(<script\b[^>]*\bid=["']calendar-config["'][^>]*>)[\s\S]*?(<\/script>)/i;
+      if (!configRe.test(PRISTINE_HTML)) {
+        throw new Error('PRISTINE_HTML 缺少 #calendar-config 配置块');
+      }
+      let htmlOut = PRISTINE_HTML.replace(configRe, (_m, open, close) => open + safeJson + close);
+
+      // Sync top-level <html> attributes and <title> so exported HTML opens with zero flash
+      htmlOut = htmlOut.replace(/<html\b[^>]*>/i, (openTag) => {
+        let tag = openTag;
+        const setAttr = (name, val) => {
+          const attrRe = new RegExp(`\\b${name}=["'][^"']*["']`, 'i');
+          if (attrRe.test(tag)) {
+            tag = tag.replace(attrRe, () => `${name}="${val}"`);
+          } else {
+            tag = tag.replace(/>$/, () => ` ${name}="${val}">`);
+          }
+        };
+        setAttr('data-theme', escapeHtmlText(exportCfg.theme));
+        setAttr('data-photo-filter', escapeHtmlText(exportCfg.photoFilter));
+        setAttr('data-gift-mode', exportCfg.giftMode ? 'true' : 'false');
+        return tag;
+      });
+
+      const nextTitle = escapeHtmlText(`致 ${exportCfg.recipient} · ${exportCfg.title}`);
+      htmlOut = htmlOut.replace(/(<title>)[\s\S]*?(<\/title>)/i, (_m, o, c) => o + nextTitle + c);
+      return htmlOut;
+    }
+
+    function downloadExportHtml(giftMode) {
+      try {
+        const htmlOut = buildExportHtml(giftMode);
+        const blob = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const safeName = (profile.recipient || '好友').replace(/[\\/:*?"<>|\s]+/g, '-');
+        const suffix = giftMode ? '纯净送礼版' : '可编辑版';
+        a.href = url;
+        a.download = `致${safeName}-${CONFIG.year || 2026}圣诞倒数盲盒-${suffix}.html`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+        const photoCount = CONFIG.doors.filter((d) => d.photo).length;
+        const sizeKb = Math.round(blob.size / 1024);
+        showToast(
+          giftMode
+            ? `🎁 已导出纯净送礼版 HTML（未拆封全新状态 · ${photoCount} 张照片 · ${sizeKb} KB）`
+            : `🛠️ 已导出可继续编辑版 HTML（${photoCount} 张照片 · ${sizeKb} KB）`
+        );
+      } catch (err) {
+        showToast('导出失败：' + (err && err.message ? err.message : '未知错误'));
+      }
+    }
+
+    $btnPhotoStudio.addEventListener('click', openPhotoStudio);
+
+    $studioTo.addEventListener('input', () => {
+      const val = $studioTo.value.trim();
+      if (val) {
+        applyPersonalization({
+          recipient: val,
+          monogram: $studioMonogram.value.trim() || undefined
+        });
+        if (!$studioMonogram.value.trim()) {
+          $studioMonogram.value = profile.monogram;
+        }
+      }
+    });
+
+    $studioFrom.addEventListener('input', () => {
+      const val = $studioFrom.value.trim();
+      if (val) applyPersonalization({ sender: val });
+    });
+
+    $studioMonogram.addEventListener('input', () => {
+      const val = $studioMonogram.value.trim();
+      if (val) applyPersonalization({ monogram: val });
+    });
+
+    $studioFilterPills.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('.studio-filter-btn');
+      if (!btn || !btn.dataset.filter) return;
+      applyPersonalization({ photoFilter: btn.dataset.filter });
+      syncStudioFilterButtons();
+    });
+
+    $btnBatchUpload.addEventListener('click', () => {
+      $studioBatchInput.value = '';
+      $studioBatchInput.click();
+    });
+
+    $studioBatchInput.addEventListener('change', (ev) => {
+      if (ev.target.files && ev.target.files.length) {
+        handleBatchFiles(ev.target.files);
+      }
+    });
+
+    $studioBatchZone.addEventListener('dragover', (ev) => {
+      ev.preventDefault();
+      $studioBatchZone.classList.add('is-dragover');
+    });
+    $studioBatchZone.addEventListener('dragleave', () => {
+      $studioBatchZone.classList.remove('is-dragover');
+    });
+    $studioBatchZone.addEventListener('drop', (ev) => {
+      ev.preventDefault();
+      $studioBatchZone.classList.remove('is-dragover');
+      if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files.length) {
+        handleBatchFiles(ev.dataTransfer.files);
+      }
+    });
+
+    $studioSingleInput.addEventListener('change', async (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      const targetDay = pendingSingleDoorDay;
+      pendingSingleDoorDay = null;
+      if (!file || targetDay === null) return;
+      const door = CONFIG.doors.find((d) => d.day === targetDay);
+      if (!door) return;
+      try {
+        showToast(`📷 正在压缩第 ${door.day} 扇盲盒照片...`);
+        const dataUrl = await compressImageFile(file, 960, 0.82);
+        door.photo = dataUrl;
+        door.photoPosition = door.photoPosition || DEFAULT_PHOTO_POS;
+        renderStudioGrid();
+        syncStudioSummary();
+        renderDoors();
+        showToast(`✨ 第 ${door.day} 扇盲盒已放入照片（约 ${estimateDataUrlKb(dataUrl)} KB）！`);
+      } catch (_err) {
+        showToast('图片解析失败，请选择 JPG / PNG / WebP 格式照片');
+      }
+    });
+
+    $btnExportGift.addEventListener('click', () => downloadExportHtml(true));
+    $btnExportEditable.addEventListener('click', () => downloadExportHtml(false));
+
+    /* =========================================================================
+       15. BOOTSTRAP
+       ========================================================================= */
+    document.documentElement.dataset.giftMode = (CONFIG.giftMode && !urlEditMode) ? 'true' : 'false';
+    applyPersonalization(profile);
+    loadPersistedState();
+    initFromUrlParams();
+
+    // Hydrate subtitle with live {recipient}/{sender}/{monogram} slots
+    const $subEl = document.getElementById('calendar-subtitle-text');
+    $subEl.innerHTML = '';
+    appendTokenizedText($subEl, CONFIG.subtitle || '');
+
+    syncStudioSummary();
+    syncHeaderButtons();
+    renderGarlandLights();
+    renderDoors();
+    syncProgressUI(false);
+  })();
+  </script>
+</body>
+</html>

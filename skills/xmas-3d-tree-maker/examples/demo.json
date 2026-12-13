@@ -1,0 +1,38 @@
+{
+  "title": "致小鹿 · 2026 星光 3D 圣诞树",
+  "style": "starlight",
+  "shape": "tree",
+  "mascot": "chubby-star",
+  "spriteStyle": "cutout",
+  "spriteCount": 42,
+  "spriteScale": 1.05,
+  "bgTolerance": 52,
+  "stickerGlow": true,
+  "topperPhoto": "",
+  "year": "2026",
+  "recipient": "小鹿",
+  "sender": "阿林",
+  "monogram": "L&A",
+  "caption": "这一树星光与偏爱，全都只为你亮起",
+  "captions": [
+    "这一树星光与偏爱，全都只为你亮起",
+    "冬夜很冷，但这一整片银河都是暖的",
+    "愿新的一年，岁岁常欢愉，万事皆胜意"
+  ],
+  "subtitle": "拖拽 360° 旋转 · 滚轮缩放 · 双击画面放星光烟花 · 拖入任意图片一键换装",
+  "bloomEnabled": true,
+  "autoRotate": true,
+  "giftMode": false,
+  "heroSprites": [],
+  "memoryPhotos": [],
+  "letter": {
+    "title": "亲爱的小鹿：",
+    "date": "2026 年 12 月 24 日 · 星夜",
+    "paragraphs": [
+      "把这一年最闪亮的小欢喜，都缠进这棵会发光旋转的 Three.js 3D 星光圣诞树里送给你。",
+      "点一点底部的形态按钮，整棵树会瞬间化作 3D 立体爱心、银河星云、旋转木马星环或双螺旋星瀑；想换上我们的合照或者最搞笑的表情包，只要直接把图片拖进画面里就行。"
+    ],
+    "closing": "愿新的一年，岁岁有星光，事事皆偏爱。",
+    "signOff": "永远惦记你的"
+  }
+}

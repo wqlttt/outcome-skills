@@ -1,0 +1,194 @@
+/* =========================================================
+   Theme 3: 复古博物版画风 (atlas)
+   ========================================================= */
+body[data-theme="atlas"] {
+  --desk-bg: #1B2331;
+  --desk-accent-tint: rgba(200, 155, 60, 0.12);
+  --surface-bar: rgba(22, 30, 44, 0.92);
+  --surface-border: rgba(226, 200, 135, 0.18);
+  --ink-primary: #F3ECDD;
+  --ink-secondary: #C6BEAD;
+  --accent-primary: #D4A94A;
+  --accent-hover: #E5BC60;
+  --focus-ring: #F0CB72;
+}
+
+.page-atlas {
+  background-color: #F5EFE2;
+  color: #1D2430;
+  font-family: var(--font-serif);
+}
+
+.page-atlas-plate {
+  background-color: #142136;
+  color: #F3EAD6;
+  font-family: var(--font-serif);
+}
+
+.page-atlas-cover,
+.page-atlas-back {
+  background: radial-gradient(circle at 50% 44%, #1E3150 0%, #121D30 76%, #0D1524 100%);
+  color: #EBD8A7;
+  font-family: var(--font-serif);
+}
+
+.at-frame {
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid rgba(168, 128, 52, 0.55);
+  padding: 14px 16px 12px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.at-frame::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 0.75px solid rgba(168, 128, 52, 0.35);
+  pointer-events: none;
+}
+
+.at-cover-title {
+  margin: 0;
+  font-size: 2.3rem;
+  letter-spacing: 0.16em;
+  font-weight: 900;
+  color: #EED596;
+  text-align: center;
+}
+
+.at-cover-sub {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  color: #CBB98F;
+  text-align: center;
+}
+
+.at-plate-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8E6928;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.page-atlas-plate .at-plate-label { color: #D7B362; }
+
+.at-heading {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: center;
+  color: #162235;
+}
+
+.at-body {
+  margin: 0 0 9px;
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  line-height: 1.72;
+  color: #2D3440;
+}
+
+.at-rule {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(168, 128, 52, 0.65), transparent);
+  margin: 6px 0 10px;
+}
+
+.at-plate-toolbar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  position: relative;
+  z-index: 6;
+}
+
+.at-brass-btn {
+  appearance: none;
+  border: 1px solid rgba(215, 179, 98, 0.65);
+  background: rgba(20, 33, 54, 0.85);
+  color: #EBD8A7;
+  padding: 5px 11px;
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.at-brass-btn:hover { background: rgba(215, 179, 98, 0.22); }
+
+.at-brass-btn[aria-pressed="true"] {
+  background: #D4A94A;
+  color: #121D30;
+  border-color: #F2DC9B;
+}
+
+.at-constellation-lines,
+.at-polaris-guide {
+  opacity: 0;
+  transition: opacity 380ms ease;
+}
+
+.at-show-lines .at-constellation-lines { opacity: 1; }
+.at-show-polaris .at-polaris-guide { opacity: 1; }
+
+.at-moon-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.at-moon-chip {
+  appearance: none;
+  border: 1px solid rgba(168, 128, 52, 0.45);
+  background: #FAF5E8;
+  color: #1D2430;
+  border-radius: 5px;
+  padding: 5px 4px;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.at-moon-chip:hover { background: #EFE4CA; }
+
+.at-moon-chip.is-selected {
+  background: #162338;
+  color: #F2DC9B;
+  border-color: #C89B3C;
+}
+
+.at-moon-card {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid rgba(168, 128, 52, 0.45);
+  background: #FBF8F0;
+  border-radius: 5px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1.56;
+  color: #272E3B;
+}
+
+.at-moon-card strong {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  color: #162338;
+  display: block;
+  margin-bottom: 3px;
+}

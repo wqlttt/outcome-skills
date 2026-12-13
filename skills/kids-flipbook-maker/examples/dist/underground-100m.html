@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《地下 100 米的秘密》</title>
+  <!-- Optional online typography enhancement; fully legible offline via local CJK book font fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Long+Cang&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@500;700;900&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+  <style>
+/* =========================================================
+   Kids Flipbook Maker — Standalone Deliverable Core Styles
+   Reading desk + StPageFlip + CSS 3D Hardflip + Print PDF
+   ========================================================= */
+
+:root {
+  --desk-bg: #EFEAE0;
+  --desk-accent-tint: rgba(47, 143, 131, 0.08);
+  --surface-bar: rgba(252, 249, 243, 0.9);
+  --surface-border: rgba(42, 34, 24, 0.12);
+  --ink-primary: #221D17;
+  --ink-secondary: #5E554B;
+  --accent-primary: #2F8F83;
+  --accent-hover: #247369;
+  --focus-ring: #1F6F65;
+  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
+  --font-hand: 'Long Cang', 'ZCOOL XiaoWei', 'Kaiti SC', 'STKaiti', 'KaiTi', cursive;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background-color: var(--desk-bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent-primary) 26%, transparent);
+  color: var(--ink-primary);
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2.5px solid var(--focus-ring);
+  outline-offset: 2.5px;
+}
+
+.svg-defs-host {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Studio Shell */
+.reader-app {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background-image:
+    radial-gradient(circle at 50% 44%, var(--desk-accent-tint) 0%, transparent 64%),
+    radial-gradient(circle at 15% 85%, rgba(0, 0, 0, 0.04) 0%, transparent 50%);
+}
+
+/* Compact Book Header */
+.reader-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 18px;
+  background: var(--surface-bar);
+  border-bottom: 1px solid var(--surface-border);
+  backdrop-filter: blur(10px);
+  z-index: 30;
+  flex-wrap: wrap;
+}
+
+.book-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-mark {
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.book-header-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.book-age-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  white-space: nowrap;
+}
+
+.reader-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.engine-segmented {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--ink-primary) 6%, transparent);
+  border: 1px solid var(--surface-border);
+}
+
+.seg-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.seg-btn:hover { color: var(--ink-primary); }
+
+.seg-btn.is-active {
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+}
+
+body[data-theme="atlas"] .seg-btn.is-active {
+  color: #151F30;
+}
+
+.tool-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--surface-border);
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, scale 140ms ease;
+}
+
+.tool-pill * { pointer-events: none; }
+
+.tool-pill:hover {
+  background: color-mix(in srgb, var(--ink-primary) 7%, transparent);
+}
+
+.tool-pill:active { scale: 0.97; }
+
+.tool-pill[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent-primary) 16%, transparent);
+  border-color: color-mix(in srgb, var(--accent-primary) 50%, transparent);
+  color: var(--accent-primary);
+}
+
+/* Reading Desk Center Stage */
+.reading-desk {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.book-stage-wrap {
+  width: 100%;
+  max-width: 1480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  position: relative;
+}
+
+.book-stage {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 520px;
+  position: relative;
+}
+
+.side-nav-btn {
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface-bar);
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  transition: transform 160ms ease, background-color 160ms ease, opacity 160ms ease, box-shadow 160ms ease;
+  z-index: 15;
+}
+
+.side-nav-btn * { pointer-events: none; }
+
+.side-nav-btn:hover:not(:disabled) {
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+}
+
+body[data-theme="atlas"] .side-nav-btn:hover:not(:disabled) {
+  color: #162338;
+}
+
+.side-nav-btn:active:not(:disabled) { transform: scale(0.94); }
+
+.side-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Footer Pager */
+.reader-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 20px;
+  background: var(--surface-bar);
+  border-top: 1px solid var(--surface-border);
+  backdrop-filter: blur(10px);
+  flex-wrap: wrap;
+  z-index: 25;
+}
+
+.book-hint {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.pager-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pager-btn {
+  appearance: none;
+  border: 1px solid var(--surface-border);
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 160ms ease, scale 140ms ease, opacity 160ms ease;
+}
+
+.pager-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ink-primary) 8%, transparent);
+}
+
+.pager-btn:active:not(:disabled) { scale: 0.97; }
+
+.pager-btn:disabled {
+  opacity: 0.34;
+  cursor: not-allowed;
+}
+
+.page-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-dot {
+  appearance: none;
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink-secondary);
+  background: transparent;
+  cursor: pointer;
+  transition: width 200ms ease, background-color 200ms ease, border-color 200ms ease;
+}
+
+.page-dot:hover { border-color: var(--accent-primary); }
+
+.page-dot.is-current {
+  width: 22px;
+  border-color: var(--accent-primary);
+  background: var(--accent-primary);
+}
+
+.page-counter {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+  min-width: 96px;
+  text-align: center;
+}
+
+/* =========================================================
+   StPageFlip Base + Physical Book Pages + CSS 3D Hardflip
+   ========================================================= */
+.stf__parent {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  transform: translateZ(0);
+  touch-action: pan-y;
+}
+
+.sft__wrapper,
+.stf__wrapper {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.stf__parent canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+}
+
+.stf__block {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  perspective: 2200px;
+}
+
+.stf__item {
+  display: none;
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.stf__outerShadow,
+.stf__innerShadow,
+.stf__hardShadow,
+.stf__hardInnerShadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+.flipbook-host {
+  position: relative;
+  margin: 0 auto;
+  filter: drop-shadow(0 22px 34px rgba(18, 14, 10, 0.24));
+}
+
+body[data-theme="atlas"] .flipbook-host {
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.56));
+}
+
+.book-page {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  background-color: #FAF6EE;
+  box-shadow: inset 0 0 0 1px rgba(45, 35, 22, 0.08);
+}
+
+/* Crisp vector-resolution page scaler: authors always design at 470x610, scaled to fill viewport */
+.page-scaler {
+  width: 470px;
+  height: 610px;
+  position: relative;
+  zoom: var(--book-scale, 1);
+}
+
+@supports not (zoom: 1.1) {
+  .page-scaler {
+    transform: scale(var(--book-scale, 1));
+    transform-origin: top left;
+  }
+}
+
+.book-made-by {
+  margin-top: auto;
+  padding-top: 10px;
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  opacity: 0.62;
+  font-family: var(--font-sans);
+}
+
+.book-page.--left::after,
+.sheet-back .book-page::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 34px;
+  background: linear-gradient(to left, rgba(24, 18, 12, 0.2) 0%, rgba(24, 18, 12, 0.07) 40%, transparent 100%);
+  pointer-events: none;
+  z-index: 12;
+}
+
+.book-page.--right::after,
+.sheet-front .book-page::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 34px;
+  background: linear-gradient(to right, rgba(24, 18, 12, 0.2) 0%, rgba(24, 18, 12, 0.07) 40%, transparent 100%);
+  pointer-events: none;
+  z-index: 12;
+}
+
+.book-page.is-cover::after {
+  width: 20px;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.16) 0%, rgba(0, 0, 0, 0.22) 28%, rgba(255, 255, 255, 0.12) 45%, transparent 100%);
+  inset: 0 auto 0 0;
+}
+
+.book-page.is-back-cover::after {
+  width: 20px;
+  background: linear-gradient(to left, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.22) 28%, rgba(255, 255, 255, 0.1) 45%, transparent 100%);
+  inset: 0 0 0 auto;
+}
+
+.paper-grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.36;
+  background-image:
+    radial-gradient(rgba(82, 66, 44, 0.06) 1px, transparent 0),
+    radial-gradient(rgba(82, 66, 44, 0.04) 1px, transparent 0);
+  background-size: 24px 24px, 13px 13px;
+  background-position: 0 0, 6px 6px;
+  z-index: 10;
+}
+
+.page-canvas {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 26px 20px;
+}
+
+.page-canvas.is-fullbleed { padding: 0; }
+
+.page-folio {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.78;
+}
+
+.cover-turn-cue {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.colophon-box {
+  margin-top: auto;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+
+/* CSS 3D Hardcover Engine */
+.hard3d-book-wrap {
+  position: relative;
+  width: calc(940px * var(--book-scale, 1));
+  height: calc(610px * var(--book-scale, 1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 2600px;
+}
+
+.hard3d-book {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hard3d-book.is-front-closed { transform: translateX(-25%); }
+.hard3d-book.is-back-closed { transform: translateX(25%); }
+
+.hard3d-sheet {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 760ms cubic-bezier(0.25, 0.9, 0.32, 1);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hard3d-sheet,
+  .hard3d-book { transition-duration: 180ms; }
+}
+
+.hard3d-sheet.is-flipped { transform: rotateY(-180deg); }
+
+.sheet-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(18, 14, 10, 0.22);
+}
+
+.sheet-front { border-radius: 0 10px 10px 0; }
+.sheet-back { transform: rotateY(180deg); border-radius: 10px 0 0 10px; }
+.sheet-face .book-page { width: 100%; height: 100%; }
+
+.hard3d-book:not(.is-front-closed):not(.is-back-closed) .popup-elevate {
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), filter 520ms ease;
+  transform: translateZ(12px) translateY(-2px);
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.18));
+}
+
+/* Interactive Paper Mechanics */
+[data-interactive] { cursor: pointer; }
+[data-interactive] * { pointer-events: none; }
+
+.paper-flap-btn {
+  appearance: none;
+  border: none;
+  padding: 0;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  position: relative;
+  perspective: 900px;
+  cursor: pointer;
+}
+
+.flap-card {
+  position: relative;
+  border-radius: 10px;
+  overflow: visible;
+}
+
+.flap-under {
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.76rem;
+  line-height: 1.48;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.16);
+}
+
+.flap-cover {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform-origin: top center;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease, box-shadow 260ms ease;
+  z-index: 3;
+}
+
+.paper-flap-btn[aria-expanded="true"] .flap-cover {
+  transform: perspective(700px) rotateX(88deg) scaleY(0.12);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flap-close-hint {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #2F8F83;
+}
+
+/* Ambient Motion Opt-in & Pause */
+body[data-motion="paused"] * { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-float-slow { animation: float-slow 5.2s ease-in-out infinite; }
+  .anim-twinkle { animation: star-twinkle 3.8s ease-in-out infinite; }
+  .anim-metro { animation: metro-glide 7s ease-in-out infinite; }
+  .anim-pulse-pin { animation: pin-bob 2.6s ease-in-out infinite; }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes metro-glide {
+  0%, 100% { transform: translateX(-8px); }
+  50% { transform: translateX(10px); }
+}
+
+@keyframes pin-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* Pinyin ruby toggle */
+body[data-pinyin="off"] rt { display: none; }
+ruby { ruby-position: over; }
+rt {
+  font-size: 0.56em;
+  font-weight: 500;
+  color: #8C4A2F;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 980px) {
+  .side-nav-btn { display: none; }
+  .book-stage { min-height: 500px; }
+}
+
+@media (max-width: 680px) {
+  .reader-header { padding: 10px 14px; }
+  .reader-footer { justify-content: center; }
+  .book-hint { text-align: center; }
+}
+
+/* =========================================================
+   Print / Export PDF Layout (Clean Book Sheets, Zero Chrome)
+   ========================================================= */
+.print-export-container {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A5 portrait;
+    margin: 8mm;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .reader-app {
+    display: none !important;
+  }
+
+  .print-export-container {
+    display: block !important;
+  }
+
+  .print-export-container .book-page {
+    display: block !important;
+    position: relative !important;
+    width: 470px !important;
+    height: 610px !important;
+    margin: 0 auto 12mm !important;
+    transform: none !important;
+    page-break-after: always;
+    break-after: page;
+    box-shadow: none !important;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+  }
+
+  .print-export-container .page-scaler {
+    zoom: 1 !important;
+    transform: none !important;
+  }
+
+  .print-export-container .book-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .print-export-container .cover-turn-cue {
+    display: none !important;
+  }
+}
+
+/* =========================================================
+   Theme 1: 剪纸分层科普风 (papercut)
+   ========================================================= */
+body[data-theme="papercut"] {
+  --desk-bg: #ECE6DA;
+  --desk-accent-tint: rgba(47, 143, 131, 0.09);
+  --accent-primary: #2F8F83;
+  --accent-hover: #226D64;
+  --focus-ring: #1E6B62;
+}
+
+.page-papercut {
+  background-color: #FAF6EE;
+  color: #231F1A;
+  font-family: var(--font-sans);
+}
+
+.page-papercut-cover {
+  background: linear-gradient(180deg, #D9EFE9 0%, #C6E6DE 40%, #974F31 40%, #243042 100%);
+  color: #FAF6EE;
+}
+
+.page-papercut-back {
+  background: #243042;
+  color: #F4ECE0;
+}
+
+.pc-cover-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.pc-cover-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pc-cover-header {
+  position: relative;
+  z-index: 4;
+  padding: 28px 28px 0;
+  color: #1B3B3A;
+}
+
+.pc-cover-series {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #1F5B54;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+.pc-cover-title {
+  margin: 0;
+  font-size: 2.05rem;
+  line-height: 1.16;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #1C2E35;
+}
+
+.pc-cover-subtitle {
+  margin: 8px 0 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #2C5350;
+}
+
+.pc-cover-footer {
+  position: relative;
+  z-index: 4;
+  margin-top: auto;
+  padding: 0 28px 24px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.pc-cover-badge {
+  background: rgba(250, 246, 238, 0.14);
+  border: 1px solid rgba(250, 246, 238, 0.34);
+  backdrop-filter: blur(4px);
+  color: #F8F3E8;
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.pc-turn-cue {
+  background: #E5A93B;
+  color: #1F1B14;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.pc-depth-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #2F8F83;
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  align-self: flex-start;
+  margin-bottom: 10px;
+}
+
+.pc-depth-pill.is-deep { background: #2E3B4E; }
+
+.pc-heading {
+  margin: 0 0 10px;
+  font-size: 1.38rem;
+  font-weight: 900;
+  line-height: 1.25;
+  color: #1F262A;
+}
+
+.pc-body {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  line-height: 1.78;
+  color: #342F29;
+}
+
+.pc-highlight {
+  background: linear-gradient(transparent 58%, rgba(229, 169, 59, 0.42) 58%);
+  font-weight: 700;
+  padding: 0 2px;
+}
+
+.pc-scene-box {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(35, 31, 26, 0.1);
+  background: #F1E9DC;
+}
+
+.pc-scene-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pc-fact-strip {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #F2EBE0;
+  border: 1px solid rgba(151, 79, 49, 0.2);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.pc-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pc-stat-val {
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: #B4532E;
+  font-variant-numeric: tabular-nums;
+}
+
+.pc-stat-lbl {
+  font-size: 0.68rem;
+  color: #5C5147;
+  line-height: 1.3;
+}
+
+.pc-flaps-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.pc-flap-cover {
+  background: linear-gradient(155deg, #D2734A 0%, #B4532E 100%);
+  color: #FFF9F0;
+  border: 1.5px dashed rgba(255, 249, 240, 0.55);
+  box-shadow: 0 4px 10px rgba(74, 34, 18, 0.22);
+}
+
+.pc-flap-cover.is-teal {
+  background: linear-gradient(155deg, #359E91 0%, #247268 100%);
+}
+
+.pc-flap-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pc-flap-cue {
+  font-size: 0.68rem;
+  opacity: 0.88;
+  margin-top: 4px;
+}
+
+.pc-flap-under {
+  background: #FFFDF8;
+  color: #2A241E;
+  border: 1.5px solid #D9CBB6;
+  min-height: 82px;
+}
+
+.pc-flap-under strong {
+  color: #B4532E;
+  display: block;
+  margin-bottom: 3px;
+  font-size: 0.78rem;
+}
+
+.pc-lamp-bar {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #233042;
+  color: #F4EDE1;
+}
+
+.pc-lamp-btn {
+  appearance: none;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 13px;
+  background: #E5A93B;
+  color: #1D1912;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.pc-lamp-btn:hover { background: #F1BA51; }
+.pc-lamp-btn:active { transform: scale(0.96); }
+.pc-lamp-btn[aria-pressed="true"] { background: #53D2DC; color: #0E2731; }
+
+.pc-lamp-note {
+  margin: 0;
+  font-size: 0.73rem;
+  line-height: 1.45;
+  color: #D7E1EC;
+}
+
+.pc-fossil-reveal { opacity: 0.14; transition: opacity 420ms ease; }
+.pc-cave-lit .pc-fossil-reveal { opacity: 1; }
+.pc-beam-cone { opacity: 0; transition: opacity 360ms ease; }
+.pc-cave-lit .pc-beam-cone { opacity: 1; }
+
+
+  </style>
+</head>
+<body data-theme="papercut" data-motion="running" data-pinyin="on">
+  <!-- Shared SVG Filters & Gradients (Single Definition Host) -->
+  <svg width="0" height="0" class="svg-defs-host" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" stitchTiles="stitch" result="noise" />
+        <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.18  0 0 0 0.055 0" in="noise" result="tinted" />
+        <feComposite in="tinted" in2="SourceGraphic" operator="atop" />
+      </filter>
+      <filter id="cut-shadow-sm" x="-15%" y="-15%" width="135%" height="140%">
+        <feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#1A1510" flood-opacity="0.22" />
+      </filter>
+      <filter id="cut-shadow-md" x="-18%" y="-18%" width="140%" height="145%">
+        <feDropShadow dx="1" dy="5" stdDeviation="4.5" flood-color="#1A1510" flood-opacity="0.26" />
+      </filter>
+      <filter id="cut-shadow-lg" x="-20%" y="-20%" width="145%" height="150%">
+        <feDropShadow dx="2" dy="8" stdDeviation="7" flood-color="#14100B" flood-opacity="0.32" />
+      </filter>
+      <linearGradient id="gold-foil" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#E8C97A" />
+        <stop offset="45%" stop-color="#C89B3C" />
+        <stop offset="75%" stop-color="#F2DC9B" />
+        <stop offset="100%" stop-color="#9E7423" />
+      </linearGradient>
+      <linearGradient id="headlamp-beam" x1="0%" y1="50%" x2="100%" y2="50%">
+        <stop offset="0%" stop-color="#FFE885" stop-opacity="0.62" />
+        <stop offset="65%" stop-color="#FFE885" stop-opacity="0.22" />
+        <stop offset="100%" stop-color="#FFE885" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="cave-water" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#53D2DC" />
+        <stop offset="100%" stop-color="#165C75" />
+      </linearGradient>
+      
+    </defs>
+  </svg>
+
+  <div class="reader-app">
+    <header class="reader-header">
+      <div class="book-identity">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 28 28" aria-hidden="true">
+          <path d="M3 6.5C3 5.4 3.9 4.5 5 4.5H12.5C13.3 4.5 14 5.2 14 6V23.5C14 22.7 13.3 22 12.5 22H5C3.9 22 3 21.1 3 20V6.5Z" fill="currentColor" opacity="0.9"/>
+          <path d="M25 6.5C25 5.4 24.1 4.5 23 4.5H15.5C14.7 4.5 14 5.2 14 6V23.5C14 22.7 14.7 22 15.5 22H23C24.1 22 25 21.1 25 20V6.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <h1 class="book-header-title">《地下 100 米的秘密》</h1>
+        <span class="book-age-tag">6–10 岁 · 剪纸科普风</span>
+      </div>
+
+      <div class="reader-tools">
+        <div class="engine-segmented" role="group" aria-label="翻页手感切换"><button type="button" class="seg-btn is-active" data-engine="curl" aria-pressed="true">拟真卷页</button><button type="button" class="seg-btn" data-engine="hard3d" aria-pressed="false">立体硬翻</button></div>
+
+        <button type="button" class="tool-pill" id="btn-pinyin" aria-pressed="true" >
+          <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true">
+            <text x="3" y="8" font-size="7" font-weight="700" fill="currentColor">pīn</text>
+            <text x="4.5" y="17.5" font-size="10" font-weight="700" fill="currentColor">拼</text>
+          </svg>
+          <span>注音</span>
+        </button>
+
+        <button type="button" class="tool-pill" id="btn-motion-toggle" aria-label="暂停页内微动效">
+          <svg class="icon-pause" width="14" height="14" viewBox="0 0 20 20" aria-hidden="true">
+            <rect x="4" y="3.5" width="4" height="13" rx="1" fill="currentColor"/>
+            <rect x="12" y="3.5" width="4" height="13" rx="1" fill="currentColor"/>
+          </svg>
+          <svg class="icon-play" width="14" height="14" viewBox="0 0 20 20" aria-hidden="true" hidden>
+            <path d="M5 3.8L16.5 10L5 16.2Z" fill="currentColor"/>
+          </svg>
+          <span id="motion-label">暂停动效</span>
+        </button>
+
+        <button type="button" class="tool-pill" id="btn-print" aria-label="打印或导出 PDF 绘本">
+          <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M5 7V3H15V7M5 14H3.5C2.7 14 2 13.3 2 12.5V8.5C2 7.7 2.7 7 3.5 7H16.5C17.3 7 18 7.7 18 8.5V12.5C18 13.3 17.3 14 16.5 14H15M5 11H15V17H5V11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span>打印 / PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="reading-desk">
+      <div class="book-stage-wrap">
+        <button type="button" class="side-nav-btn" id="btn-side-prev" aria-label="翻到上一页">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 5L8 12L15 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="book-stage" id="book-stage" aria-live="polite"></div>
+
+        <button type="button" class="side-nav-btn" id="btn-side-next" aria-label="翻到下一页">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 5L16 12L9 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </main>
+
+    <footer class="reader-footer">
+      <div class="book-hint">拖拽书角或按 ← → 翻页 · 试试点开第 3 页翻翻页与第 5 页头灯探照</div>
+      <div class="pager-controls">
+        <button type="button" class="pager-btn" id="btn-prev">上一页</button>
+        <div class="page-dots" id="page-dots" role="group" aria-label="快速跳转书页"></div>
+        <span class="page-counter" id="page-counter">封面 · 1 / 6</span>
+        <button type="button" class="pager-btn" id="btn-next">下一页</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Populated cleanly only during print / Save-as-PDF -->
+  <div class="print-export-container" id="print-export-container" aria-hidden="true"></div>
+
+  <!-- Optional Offline Bundled Libraries -->
+  <script>
+!function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"function"==typeof define&&define.amd?define(["exports"],e):e((t=t||self).St={})}(this,(function(t){"use strict";class e{constructor(t,e){this.state={angle:0,area:[],position:{x:0,y:0},hardAngle:0,hardDrawingAngle:0},this.createdDensity=e,this.nowDrawingDensity=this.createdDensity,this.render=t}setDensity(t){this.createdDensity=t,this.nowDrawingDensity=t}setDrawingDensity(t){this.nowDrawingDensity=t}setPosition(t){this.state.position=t}setAngle(t){this.state.angle=t}setArea(t){this.state.area=t}setHardDrawingAngle(t){this.state.hardDrawingAngle=t}setHardAngle(t){this.state.hardAngle=t,this.state.hardDrawingAngle=t}setOrientation(t){this.orientation=t}getDrawingDensity(){return this.nowDrawingDensity}getDensity(){return this.createdDensity}getHardAngle(){return this.state.hardAngle}}class i extends e{constructor(t,e,i){super(t,i),this.image=null,this.isLoad=!1,this.loadingAngle=0,this.image=new Image,this.image.src=e}draw(t){const e=this.render.getContext(),i=this.render.convertToGlobal(this.state.position),s=this.render.getRect().pageWidth,n=this.render.getRect().height;e.save(),e.translate(i.x,i.y),e.beginPath();for(let t of this.state.area)null!==t&&(t=this.render.convertToGlobal(t),e.lineTo(t.x-i.x,t.y-i.y));e.rotate(this.state.angle),e.clip(),this.isLoad?e.drawImage(this.image,0,0,s,n):this.drawLoader(e,{x:0,y:0},s,n),e.restore()}simpleDraw(t){const e=this.render.getRect(),i=this.render.getContext(),s=e.pageWidth,n=e.height,h=1===t?e.left+e.pageWidth:e.left,r=e.top;this.isLoad?i.drawImage(this.image,h,r,s,n):this.drawLoader(i,{x:h,y:r},s,n)}drawLoader(t,e,i,s){t.beginPath(),t.strokeStyle="rgb(200, 200, 200)",t.fillStyle="rgb(255, 255, 255)",t.lineWidth=1,t.rect(e.x+1,e.y+1,i-1,s-1),t.stroke(),t.fill();const n={x:e.x+i/2,y:e.y+s/2};t.beginPath(),t.lineWidth=10,t.arc(n.x,n.y,20,this.loadingAngle,3*Math.PI/2+this.loadingAngle),t.stroke(),t.closePath(),this.loadingAngle+=.07,this.loadingAngle>=2*Math.PI&&(this.loadingAngle=0)}load(){this.isLoad||(this.image.onload=()=>{this.isLoad=!0})}newTemporaryCopy(){return this}getTemporaryCopy(){return this}hideTemporaryCopy(){}}class s{constructor(t,e){this.pages=[],this.currentPageIndex=0,this.currentSpreadIndex=0,this.landscapeSpread=[],this.portraitSpread=[],this.render=e,this.app=t,this.currentPageIndex=0,this.isShowCover=this.app.getSettings().showCover}destroy(){this.pages=[]}createSpread(){this.landscapeSpread=[],this.portraitSpread=[];for(let t=0;t<this.pages.length;t++)this.portraitSpread.push([t]);let t=0;this.isShowCover&&(this.pages[0].setDensity("hard"),this.landscapeSpread.push([t]),t++);for(let e=t;e<this.pages.length;e+=2)e<this.pages.length-1?this.landscapeSpread.push([e,e+1]):(this.landscapeSpread.push([e]),this.pages[e].setDensity("hard"))}getSpread(){return"landscape"===this.render.getOrientation()?this.landscapeSpread:this.portraitSpread}getSpreadIndexByPage(t){const e=this.getSpread();for(let i=0;i<e.length;i++)if(t===e[i][0]||t===e[i][1])return i;return null}getPageCount(){return this.pages.length}getPages(){return this.pages}getPage(t){if(t>=0&&t<this.pages.length)return this.pages[t];throw new Error("Invalid page number")}nextBy(t){const e=this.pages.indexOf(t);return e<this.pages.length-1?this.pages[e+1]:null}prevBy(t){const e=this.pages.indexOf(t);return e>0?this.pages[e-1]:null}getFlippingPage(t){const e=this.currentSpreadIndex;if("portrait"===this.render.getOrientation())return 0===t?this.pages[e].newTemporaryCopy():this.pages[e-1];{const i=0===t?this.getSpread()[e+1]:this.getSpread()[e-1];return 1===i.length||0===t?this.pages[i[0]]:this.pages[i[1]]}}getBottomPage(t){const e=this.currentSpreadIndex;if("portrait"===this.render.getOrientation())return 0===t?this.pages[e+1]:this.pages[e-1];{const i=0===t?this.getSpread()[e+1]:this.getSpread()[e-1];return 1===i.length?this.pages[i[0]]:0===t?this.pages[i[1]]:this.pages[i[0]]}}showNext(){this.currentSpreadIndex<this.getSpread().length&&(this.currentSpreadIndex++,this.showSpread())}showPrev(){this.currentSpreadIndex>0&&(this.currentSpreadIndex--,this.showSpread())}getCurrentPageIndex(){return this.currentPageIndex}show(t=null){if(null===t&&(t=this.currentPageIndex),t<0||t>=this.pages.length)return;const e=this.getSpreadIndexByPage(t);null!==e&&(this.currentSpreadIndex=e,this.showSpread())}getCurrentSpreadIndex(){return this.currentSpreadIndex}setCurrentSpreadIndex(t){if(!(t>=0&&t<this.getSpread().length))throw new Error("Invalid page");this.currentSpreadIndex=t}showSpread(){const t=this.getSpread()[this.currentSpreadIndex];2===t.length?(this.render.setLeftPage(this.pages[t[0]]),this.render.setRightPage(this.pages[t[1]])):"landscape"===this.render.getOrientation()&&t[0]===this.pages.length-1?(this.render.setLeftPage(this.pages[t[0]]),this.render.setRightPage(null)):(this.render.setLeftPage(null),this.render.setRightPage(this.pages[t[0]])),this.currentPageIndex=t[0],this.app.updatePageIndex(this.currentPageIndex)}}class n extends s{constructor(t,e,i){super(t,e),this.imagesHref=i}load(){for(const t of this.imagesHref){const e=new i(this.render,t,"soft");e.load(),this.pages.push(e)}this.createSpread()}}class h{static GetDistanceBetweenTwoPoint(t,e){return null===t||null===e?1/0:Math.sqrt(Math.pow(e.x-t.x,2)+Math.pow(e.y-t.y,2))}static GetSegmentLength(t){return h.GetDistanceBetweenTwoPoint(t[0],t[1])}static GetAngleBetweenTwoLine(t,e){const i=t[0].y-t[1].y,s=e[0].y-e[1].y,n=t[1].x-t[0].x,h=e[1].x-e[0].x;return Math.acos((i*s+n*h)/(Math.sqrt(i*i+n*n)*Math.sqrt(s*s+h*h)))}static PointInRect(t,e){return null===e?null:e.x>=t.left&&e.x<=t.width+t.left&&e.y>=t.top&&e.y<=t.top+t.height?e:null}static GetRotatedPoint(t,e,i){return{x:t.x*Math.cos(i)+t.y*Math.sin(i)+e.x,y:t.y*Math.cos(i)-t.x*Math.sin(i)+e.y}}static LimitPointToCircle(t,e,i){if(h.GetDistanceBetweenTwoPoint(t,i)<=e)return i;const s=t.x,n=t.y,r=i.x,o=i.y;let a=Math.sqrt(Math.pow(e,2)*Math.pow(s-r,2)/(Math.pow(s-r,2)+Math.pow(n-o,2)))+s;i.x<0&&(a*=-1);let g=(a-s)*(n-o)/(s-r)+n;return s-r+n===0&&(g=e),{x:a,y:g}}static GetIntersectBetweenTwoSegment(t,e,i){return h.PointInRect(t,h.GetIntersectBeetwenTwoLine(e,i))}static GetIntersectBeetwenTwoLine(t,e){const i=t[0].y-t[1].y,s=e[0].y-e[1].y,n=t[1].x-t[0].x,h=e[1].x-e[0].x,r=t[0].x*t[1].y-t[1].x*t[0].y,o=e[0].x*e[1].y-e[1].x*e[0].y,a=i*o-s*r,g=n*o-h*r,l=-(r*h-o*n)/(i*h-s*n),d=-(i*o-s*r)/(i*h-s*n);if(isFinite(l)&&isFinite(d))return{x:l,y:d};if(Math.abs(a-g)<.1)throw new Error("Segment included");return null}static GetCordsFromTwoPoint(t,e){const i=Math.abs(t.x-e.x),s=Math.abs(t.y-e.y),n=Math.max(i,s),h=[t];function r(t,e,i,s,n){return e>t?t+n*(i/s):e<t?t-n*(i/s):t}for(let o=1;o<=n;o+=1)h.push({x:r(t.x,e.x,i,n,o),y:r(t.y,e.y,s,n,o)});return h}}class r extends e{constructor(t,e,i){super(t,i),this.copiedElement=null,this.temporaryCopy=null,this.isLoad=!1,this.element=e,this.element.classList.add("stf__item"),this.element.classList.add("--"+i)}newTemporaryCopy(){return"hard"===this.nowDrawingDensity?this:(null===this.temporaryCopy&&(this.copiedElement=this.element.cloneNode(!0),this.element.parentElement.appendChild(this.copiedElement),this.temporaryCopy=new r(this.render,this.copiedElement,this.nowDrawingDensity)),this.getTemporaryCopy())}getTemporaryCopy(){return this.temporaryCopy}hideTemporaryCopy(){null!==this.temporaryCopy&&(this.copiedElement.remove(),this.copiedElement=null,this.temporaryCopy=null)}draw(t){const e=t||this.nowDrawingDensity,i=this.render.convertToGlobal(this.state.position),s=this.render.getRect().pageWidth,n=this.render.getRect().height;this.element.classList.remove("--simple");const h=`\n            display: block;\n            z-index: ${this.element.style.zIndex};\n            left: 0;\n            top: 0;\n            width: ${s}px;\n            height: ${n}px;\n        `;"hard"===e?this.drawHard(h):this.drawSoft(i,h)}drawHard(t=""){const e=this.render.getRect().left+this.render.getRect().width/2,i=this.state.hardDrawingAngle,s=t+"\n                backface-visibility: hidden;\n                -webkit-backface-visibility: hidden;\n                clip-path: none;\n                -webkit-clip-path: none;\n            "+(0===this.orientation?`transform-origin: ${this.render.getRect().pageWidth}px 0; \n                   transform: translate3d(0, 0, 0) rotateY(${i}deg);`:`transform-origin: 0 0; \n                   transform: translate3d(${e}px, 0, 0) rotateY(${i}deg);`);this.element.style.cssText=s}drawSoft(t,e=""){let i="polygon( ";for(const t of this.state.area)if(null!==t){let e=1===this.render.getDirection()?{x:-t.x+this.state.position.x,y:t.y-this.state.position.y}:{x:t.x-this.state.position.x,y:t.y-this.state.position.y};e=h.GetRotatedPoint(e,{x:0,y:0},this.state.angle),i+=e.x+"px "+e.y+"px, "}i=i.slice(0,-2),i+=")";const s=e+`transform-origin: 0 0; clip-path: ${i}; -webkit-clip-path: ${i};`+(this.render.isSafari()&&0===this.state.angle?`transform: translate(${t.x}px, ${t.y}px);`:`transform: translate3d(${t.x}px, ${t.y}px, 0) rotate(${this.state.angle}rad);`);this.element.style.cssText=s}simpleDraw(t){const e=this.render.getRect(),i=e.pageWidth,s=e.height,n=1===t?e.left+e.pageWidth:e.left,h=e.top;this.element.classList.add("--simple"),this.element.style.cssText=`\n            position: absolute; \n            display: block; \n            height: ${s}px; \n            left: ${n}px; \n            top: ${h}px; \n            width: ${i}px; \n            z-index: ${this.render.getSettings().startZIndex+1};`}getElement(){return this.element}load(){this.isLoad=!0}setOrientation(t){super.setOrientation(t),this.element.classList.remove("--left","--right"),this.element.classList.add(1===t?"--right":"--left")}setDrawingDensity(t){this.element.classList.remove("--soft","--hard"),this.element.classList.add("--"+t),super.setDrawingDensity(t)}}class o extends s{constructor(t,e,i,s){super(t,e),this.element=i,this.pagesElement=s}load(){for(const t of this.pagesElement){const e=new r(this.render,t,"hard"===t.dataset.density?"hard":"soft");e.load(),this.pages.push(e)}this.createSpread()}}class a{constructor(t,e,i,s){this.direction=t,this.corner=e,this.topIntersectPoint=null,this.sideIntersectPoint=null,this.bottomIntersectPoint=null,this.pageWidth=parseInt(i,10),this.pageHeight=parseInt(s,10)}calc(t){try{return this.position=this.calcAngleAndPosition(t),this.calculateIntersectPoint(this.position),!0}catch(t){return!1}}getFlippingClipArea(){const t=[];let e=!1;return t.push(this.rect.topLeft),t.push(this.topIntersectPoint),null===this.sideIntersectPoint?e=!0:(t.push(this.sideIntersectPoint),null===this.bottomIntersectPoint&&(e=!1)),t.push(this.bottomIntersectPoint),(e||"bottom"===this.corner)&&t.push(this.rect.bottomLeft),t}getBottomClipArea(){const t=[];return t.push(this.topIntersectPoint),"top"===this.corner?t.push({x:this.pageWidth,y:0}):(null!==this.topIntersectPoint&&t.push({x:this.pageWidth,y:0}),t.push({x:this.pageWidth,y:this.pageHeight})),null!==this.sideIntersectPoint?h.GetDistanceBetweenTwoPoint(this.sideIntersectPoint,this.topIntersectPoint)>=10&&t.push(this.sideIntersectPoint):"top"===this.corner&&t.push({x:this.pageWidth,y:this.pageHeight}),t.push(this.bottomIntersectPoint),t.push(this.topIntersectPoint),t}getAngle(){return 0===this.direction?-this.angle:this.angle}getRect(){return this.rect}getPosition(){return this.position}getActiveCorner(){return 0===this.direction?this.rect.topLeft:this.rect.topRight}getDirection(){return this.direction}getFlippingProgress(){return Math.abs((this.position.x-this.pageWidth)/(2*this.pageWidth)*100)}getCorner(){return this.corner}getBottomPagePosition(){return 1===this.direction?{x:this.pageWidth,y:0}:{x:0,y:0}}getShadowStartPoint(){return"top"===this.corner?this.topIntersectPoint:null!==this.sideIntersectPoint?this.sideIntersectPoint:this.topIntersectPoint}getShadowAngle(){const t=h.GetAngleBetweenTwoLine(this.getSegmentToShadowLine(),[{x:0,y:0},{x:this.pageWidth,y:0}]);return 0===this.direction?t:Math.PI-t}calcAngleAndPosition(t){let e=t;if(this.updateAngleAndGeometry(e),e="top"===this.corner?this.checkPositionAtCenterLine(e,{x:0,y:0},{x:0,y:this.pageHeight}):this.checkPositionAtCenterLine(e,{x:0,y:this.pageHeight},{x:0,y:0}),Math.abs(e.x-this.pageWidth)<1&&Math.abs(e.y)<1)throw new Error("Point is too small");return e}updateAngleAndGeometry(t){this.angle=this.calculateAngle(t),this.rect=this.getPageRect(t)}calculateAngle(t){const e=this.pageWidth-t.x+1,i="bottom"===this.corner?this.pageHeight-t.y:t.y;let s=2*Math.acos(e/Math.sqrt(i*i+e*e));i<0&&(s=-s);const n=Math.PI-s;if(!isFinite(s)||n>=0&&n<.003)throw new Error("The G point is too small");return"bottom"===this.corner&&(s=-s),s}getPageRect(t){return"top"===this.corner?this.getRectFromBasePoint([{x:0,y:0},{x:this.pageWidth,y:0},{x:0,y:this.pageHeight},{x:this.pageWidth,y:this.pageHeight}],t):this.getRectFromBasePoint([{x:0,y:-this.pageHeight},{x:this.pageWidth,y:-this.pageHeight},{x:0,y:0},{x:this.pageWidth,y:0}],t)}getRectFromBasePoint(t,e){return{topLeft:this.getRotatedPoint(t[0],e),topRight:this.getRotatedPoint(t[1],e),bottomLeft:this.getRotatedPoint(t[2],e),bottomRight:this.getRotatedPoint(t[3],e)}}getRotatedPoint(t,e){return{x:t.x*Math.cos(this.angle)+t.y*Math.sin(this.angle)+e.x,y:t.y*Math.cos(this.angle)-t.x*Math.sin(this.angle)+e.y}}calculateIntersectPoint(t){const e={left:-1,top:-1,width:this.pageWidth+2,height:this.pageHeight+2};"top"===this.corner?(this.topIntersectPoint=h.GetIntersectBetweenTwoSegment(e,[t,this.rect.topRight],[{x:0,y:0},{x:this.pageWidth,y:0}]),this.sideIntersectPoint=h.GetIntersectBetweenTwoSegment(e,[t,this.rect.bottomLeft],[{x:this.pageWidth,y:0},{x:this.pageWidth,y:this.pageHeight}]),this.bottomIntersectPoint=h.GetIntersectBetweenTwoSegment(e,[this.rect.bottomLeft,this.rect.bottomRight],[{x:0,y:this.pageHeight},{x:this.pageWidth,y:this.pageHeight}])):(this.topIntersectPoint=h.GetIntersectBetweenTwoSegment(e,[this.rect.topLeft,this.rect.topRight],[{x:0,y:0},{x:this.pageWidth,y:0}]),this.sideIntersectPoint=h.GetIntersectBetweenTwoSegment(e,[t,this.rect.topLeft],[{x:this.pageWidth,y:0},{x:this.pageWidth,y:this.pageHeight}]),this.bottomIntersectPoint=h.GetIntersectBetweenTwoSegment(e,[this.rect.bottomLeft,this.rect.bottomRight],[{x:0,y:this.pageHeight},{x:this.pageWidth,y:this.pageHeight}]))}checkPositionAtCenterLine(t,e,i){let s=t;const n=h.LimitPointToCircle(e,this.pageWidth,s);s!==n&&(s=n,this.updateAngleAndGeometry(s));const r=Math.sqrt(Math.pow(this.pageWidth,2)+Math.pow(this.pageHeight,2));let o=this.rect.bottomRight,a=this.rect.topLeft;if("bottom"===this.corner&&(o=this.rect.topRight,a=this.rect.bottomLeft),o.x<=0){const t=h.LimitPointToCircle(i,r,a);t!==s&&(s=t,this.updateAngleAndGeometry(s))}return s}getSegmentToShadowLine(){const t=this.getShadowStartPoint();return[t,t!==this.sideIntersectPoint&&null!==this.sideIntersectPoint?this.sideIntersectPoint:this.bottomIntersectPoint]}}class g{constructor(t,e){this.flippingPage=null,this.bottomPage=null,this.calc=null,this.state="read",this.render=t,this.app=e}fold(t){this.setState("user_fold"),null===this.calc&&this.start(t),this.do(this.render.convertToPage(t))}flip(t){if(this.app.getSettings().disableFlipByClick&&!this.isPointOnCorners(t))return;if(null!==this.calc&&this.render.finishAnimation(),!this.start(t))return;const e=this.getBoundsRect();this.setState("flipping");const i=e.height/10,s="bottom"===this.calc.getCorner()?e.height-i:i,n="bottom"===this.calc.getCorner()?e.height:0;this.calc.calc({x:e.pageWidth-i,y:s}),this.animateFlippingTo({x:e.pageWidth-i,y:s},{x:-e.pageWidth,y:n},!0)}start(t){this.reset();const e=this.render.convertToBook(t),i=this.getBoundsRect(),s=this.getDirectionByPoint(e),n=e.y>=i.height/2?"bottom":"top";if(!this.checkDirection(s))return!1;try{if(this.flippingPage=this.app.getPageCollection().getFlippingPage(s),this.bottomPage=this.app.getPageCollection().getBottomPage(s),"landscape"===this.render.getOrientation())if(1===s){const t=this.app.getPageCollection().nextBy(this.flippingPage);null!==t&&this.flippingPage.getDensity()!==t.getDensity()&&(this.flippingPage.setDrawingDensity("hard"),t.setDrawingDensity("hard"))}else{const t=this.app.getPageCollection().prevBy(this.flippingPage);null!==t&&this.flippingPage.getDensity()!==t.getDensity()&&(this.flippingPage.setDrawingDensity("hard"),t.setDrawingDensity("hard"))}return this.render.setDirection(s),this.calc=new a(s,n,i.pageWidth.toString(10),i.height.toString(10)),!0}catch(t){return!1}}do(t){if(null!==this.calc&&this.calc.calc(t)){const t=this.calc.getFlippingProgress();this.bottomPage.setArea(this.calc.getBottomClipArea()),this.bottomPage.setPosition(this.calc.getBottomPagePosition()),this.bottomPage.setAngle(0),this.bottomPage.setHardAngle(0),this.flippingPage.setArea(this.calc.getFlippingClipArea()),this.flippingPage.setPosition(this.calc.getActiveCorner()),this.flippingPage.setAngle(this.calc.getAngle()),0===this.calc.getDirection()?this.flippingPage.setHardAngle(90*(200-2*t)/100):this.flippingPage.setHardAngle(-90*(200-2*t)/100),this.render.setPageRect(this.calc.getRect()),this.render.setBottomPage(this.bottomPage),this.render.setFlippingPage(this.flippingPage),this.render.setShadowData(this.calc.getShadowStartPoint(),this.calc.getShadowAngle(),t,this.calc.getDirection())}}flipToPage(t,e){const i=this.app.getPageCollection().getCurrentSpreadIndex(),s=this.app.getPageCollection().getSpreadIndexByPage(t);try{s>i&&(this.app.getPageCollection().setCurrentSpreadIndex(s-1),this.flipNext(e)),s<i&&(this.app.getPageCollection().setCurrentSpreadIndex(s+1),this.flipPrev(e))}catch(t){}}flipNext(t){this.flip({x:this.render.getRect().left+2*this.render.getRect().pageWidth-10,y:"top"===t?1:this.render.getRect().height-2})}flipPrev(t){this.flip({x:10,y:"top"===t?1:this.render.getRect().height-2})}stopMove(){if(null===this.calc)return;const t=this.calc.getPosition(),e=this.getBoundsRect(),i="bottom"===this.calc.getCorner()?e.height:0;t.x<=0?this.animateFlippingTo(t,{x:-e.pageWidth,y:i},!0):this.animateFlippingTo(t,{x:e.pageWidth,y:i},!1)}showCorner(t){if(!this.checkState("read","fold_corner"))return;const e=this.getBoundsRect(),i=e.pageWidth;if(this.isPointOnCorners(t))if(null===this.calc){if(!this.start(t))return;this.setState("fold_corner"),this.calc.calc({x:i-1,y:1});const s=50,n="bottom"===this.calc.getCorner()?e.height-1:1,h="bottom"===this.calc.getCorner()?e.height-s:s;this.animateFlippingTo({x:i-1,y:n},{x:i-s,y:h},!1,!1)}else this.do(this.render.convertToPage(t));else this.setState("read"),this.render.finishAnimation(),this.stopMove()}animateFlippingTo(t,e,i,s=!0){const n=h.GetCordsFromTwoPoint(t,e),r=[];for(const t of n)r.push(()=>this.do(t));const o=this.getAnimationDuration(n.length);this.render.startAnimation(r,o,()=>{this.calc&&(i&&(1===this.calc.getDirection()?this.app.turnToPrevPage():this.app.turnToNextPage()),s&&(this.render.setBottomPage(null),this.render.setFlippingPage(null),this.render.clearShadow(),this.setState("read"),this.reset()))})}getCalculation(){return this.calc}getState(){return this.state}setState(t){this.state!==t&&(this.app.updateState(t),this.state=t)}getDirectionByPoint(t){const e=this.getBoundsRect();if("portrait"===this.render.getOrientation()){if(t.x-e.pageWidth<=e.width/5)return 1}else if(t.x<e.width/2)return 1;return 0}getAnimationDuration(t){const e=this.app.getSettings().flippingTime;return t>=1e3?e:t/1e3*e}checkDirection(t){return 0===t?this.app.getCurrentPageIndex()<this.app.getPageCount()-1:this.app.getCurrentPageIndex()>=1}reset(){this.calc=null,this.flippingPage=null,this.bottomPage=null}getBoundsRect(){return this.render.getRect()}checkState(...t){for(const e of t)if(this.state===e)return!0;return!1}isPointOnCorners(t){const e=this.getBoundsRect(),i=e.pageWidth,s=Math.sqrt(Math.pow(i,2)+Math.pow(e.height,2))/5,n=this.render.convertToBook(t);return n.x>0&&n.y>0&&n.x<e.width&&n.y<e.height&&(n.x<s||n.x>e.width-s)&&(n.y<s||n.y>e.height-s)}}class l{constructor(t,e){this.leftPage=null,this.rightPage=null,this.flippingPage=null,this.bottomPage=null,this.direction=null,this.orientation=null,this.shadow=null,this.animation=null,this.pageRect=null,this.boundsRect=null,this.timer=0,this.safari=!1,this.setting=e,this.app=t;const i=new RegExp("Version\\/[\\d\\.]+.*Safari/");this.safari=null!==i.exec(window.navigator.userAgent)}render(t){if(null!==this.animation){const e=Math.round((t-this.animation.startedAt)/this.animation.durationFrame);e<this.animation.frames.length?this.animation.frames[e]():(this.animation.onAnimateEnd(),this.animation=null)}this.timer=t,this.drawFrame()}start(){this.update();const t=e=>{this.render(e),requestAnimationFrame(t)};requestAnimationFrame(t)}startAnimation(t,e,i){this.finishAnimation(),this.animation={frames:t,duration:e,durationFrame:e/t.length,onAnimateEnd:i,startedAt:this.timer}}finishAnimation(){null!==this.animation&&(this.animation.frames[this.animation.frames.length-1](),null!==this.animation.onAnimateEnd&&this.animation.onAnimateEnd()),this.animation=null}update(){this.boundsRect=null;const t=this.calculateBoundsRect();this.orientation!==t&&(this.orientation=t,this.app.updateOrientation(t))}calculateBoundsRect(){let t="landscape";const e=this.getBlockWidth(),i=e/2,s=this.getBlockHeight()/2,n=this.setting.width/this.setting.height;let h=this.setting.width,r=this.setting.height,o=i-h;return"stretch"===this.setting.size?(e<2*this.setting.minWidth&&this.app.getSettings().usePortrait&&(t="portrait"),h="portrait"===t?this.getBlockWidth():this.getBlockWidth()/2,h>this.setting.maxWidth&&(h=this.setting.maxWidth),r=h/n,r>this.getBlockHeight()&&(r=this.getBlockHeight(),h=r*n),o="portrait"===t?i-h/2-h:i-h):e<2*h&&this.app.getSettings().usePortrait&&(t="portrait",o=i-h/2-h),this.boundsRect={left:o,top:s-r/2,width:2*h,height:r,pageWidth:h},t}setShadowData(t,e,i,s){if(!this.app.getSettings().drawShadow)return;const n=100*this.getSettings().maxShadowOpacity;this.shadow={pos:t,angle:e,width:3*this.getRect().pageWidth/4*i/100,opacity:(100-i)*n/100/100,direction:s,progress:2*i}}clearShadow(){this.shadow=null}getBlockWidth(){return this.app.getUI().getDistElement().offsetWidth}getBlockHeight(){return this.app.getUI().getDistElement().offsetHeight}getDirection(){return this.direction}getRect(){return null===this.boundsRect&&this.calculateBoundsRect(),this.boundsRect}getSettings(){return this.app.getSettings()}getOrientation(){return this.orientation}setPageRect(t){this.pageRect=t}setDirection(t){this.direction=t}setRightPage(t){null!==t&&t.setOrientation(1),this.rightPage=t}setLeftPage(t){null!==t&&t.setOrientation(0),this.leftPage=t}setBottomPage(t){null!==t&&t.setOrientation(1===this.direction?0:1),this.bottomPage=t}setFlippingPage(t){null!==t&&t.setOrientation(0===this.direction&&"portrait"!==this.orientation?0:1),this.flippingPage=t}convertToBook(t){const e=this.getRect();return{x:t.x-e.left,y:t.y-e.top}}isSafari(){return this.safari}convertToPage(t,e){e||(e=this.direction);const i=this.getRect();return{x:0===e?t.x-i.left-i.width/2:i.width/2-t.x+i.left,y:t.y-i.top}}convertToGlobal(t,e){if(e||(e=this.direction),null==t)return null;const i=this.getRect();return{x:0===e?t.x+i.left+i.width/2:i.width/2-t.x+i.left,y:t.y+i.top}}convertRectToGlobal(t,e){return e||(e=this.direction),{topLeft:this.convertToGlobal(t.topLeft,e),topRight:this.convertToGlobal(t.topRight,e),bottomLeft:this.convertToGlobal(t.bottomLeft,e),bottomRight:this.convertToGlobal(t.bottomRight,e)}}}class d extends l{constructor(t,e,i){super(t,e),this.canvas=i,this.ctx=i.getContext("2d")}getContext(){return this.ctx}reload(){}drawFrame(){this.clear(),"portrait"!==this.orientation&&null!=this.leftPage&&this.leftPage.simpleDraw(0),null!=this.rightPage&&this.rightPage.simpleDraw(1),null!=this.bottomPage&&this.bottomPage.draw(),this.drawBookShadow(),null!=this.flippingPage&&this.flippingPage.draw(),null!=this.shadow&&(this.drawOuterShadow(),this.drawInnerShadow());const t=this.getRect();"portrait"===this.orientation&&(this.ctx.beginPath(),this.ctx.rect(t.left+t.pageWidth,t.top,t.width,t.height),this.ctx.clip())}drawBookShadow(){const t=this.getRect();this.ctx.save(),this.ctx.beginPath();const e=t.width/20;this.ctx.rect(t.left,t.top,t.width,t.height);const i={x:t.left+t.width/2-e/2,y:0};this.ctx.translate(i.x,i.y);const s=this.ctx.createLinearGradient(0,0,e,0);s.addColorStop(0,"rgba(0, 0, 0, 0)"),s.addColorStop(.4,"rgba(0, 0, 0, 0.2)"),s.addColorStop(.49,"rgba(0, 0, 0, 0.1)"),s.addColorStop(.5,"rgba(0, 0, 0, 0.5)"),s.addColorStop(.51,"rgba(0, 0, 0, 0.4)"),s.addColorStop(1,"rgba(0, 0, 0, 0)"),this.ctx.clip(),this.ctx.fillStyle=s,this.ctx.fillRect(0,0,e,2*t.height),this.ctx.restore()}drawOuterShadow(){const t=this.getRect();this.ctx.save(),this.ctx.beginPath(),this.ctx.rect(t.left,t.top,t.width,t.height);const e=this.convertToGlobal({x:this.shadow.pos.x,y:this.shadow.pos.y});this.ctx.translate(e.x,e.y),this.ctx.rotate(Math.PI+this.shadow.angle+Math.PI/2);const i=this.ctx.createLinearGradient(0,0,this.shadow.width,0);0===this.shadow.direction?(this.ctx.translate(0,-100),i.addColorStop(0,"rgba(0, 0, 0, "+this.shadow.opacity+")"),i.addColorStop(1,"rgba(0, 0, 0, 0)")):(this.ctx.translate(-this.shadow.width,-100),i.addColorStop(0,"rgba(0, 0, 0, 0)"),i.addColorStop(1,"rgba(0, 0, 0, "+this.shadow.opacity+")")),this.ctx.clip(),this.ctx.fillStyle=i,this.ctx.fillRect(0,0,this.shadow.width,2*t.height),this.ctx.restore()}drawInnerShadow(){const t=this.getRect();this.ctx.save(),this.ctx.beginPath();const e=this.convertToGlobal({x:this.shadow.pos.x,y:this.shadow.pos.y}),i=this.convertRectToGlobal(this.pageRect);this.ctx.moveTo(i.topLeft.x,i.topLeft.y),this.ctx.lineTo(i.topRight.x,i.topRight.y),this.ctx.lineTo(i.bottomRight.x,i.bottomRight.y),this.ctx.lineTo(i.bottomLeft.x,i.bottomLeft.y),this.ctx.translate(e.x,e.y),this.ctx.rotate(Math.PI+this.shadow.angle+Math.PI/2);const s=3*this.shadow.width/4,n=this.ctx.createLinearGradient(0,0,s,0);0===this.shadow.direction?(this.ctx.translate(-s,-100),n.addColorStop(1,"rgba(0, 0, 0, "+this.shadow.opacity+")"),n.addColorStop(.9,"rgba(0, 0, 0, 0.05)"),n.addColorStop(.7,"rgba(0, 0, 0, "+this.shadow.opacity+")"),n.addColorStop(0,"rgba(0, 0, 0, 0)")):(this.ctx.translate(0,-100),n.addColorStop(0,"rgba(0, 0, 0, "+this.shadow.opacity+")"),n.addColorStop(.1,"rgba(0, 0, 0, 0.05)"),n.addColorStop(.3,"rgba(0, 0, 0, "+this.shadow.opacity+")"),n.addColorStop(1,"rgba(0, 0, 0, 0)")),this.ctx.clip(),this.ctx.fillStyle=n,this.ctx.fillRect(0,0,s,2*t.height),this.ctx.restore()}clear(){this.ctx.fillStyle="white",this.ctx.fillRect(0,0,this.canvas.width,this.canvas.height)}}class p{constructor(t,e,i){this.touchPoint=null,this.swipeTimeout=250,this.onResize=()=>{this.update()},this.onMouseDown=t=>{if(this.checkTarget(t.target)){const e=this.getMousePos(t.clientX,t.clientY);this.app.startUserTouch(e),t.preventDefault()}},this.onTouchStart=t=>{if(this.checkTarget(t.target)&&t.changedTouches.length>0){const e=t.changedTouches[0],i=this.getMousePos(e.clientX,e.clientY);this.touchPoint={point:i,time:Date.now()},setTimeout(()=>{null!==this.touchPoint&&this.app.startUserTouch(i)},this.swipeTimeout),this.app.getSettings().mobileScrollSupport||t.preventDefault()}},this.onMouseUp=t=>{const e=this.getMousePos(t.clientX,t.clientY);this.app.userStop(e)},this.onMouseMove=t=>{const e=this.getMousePos(t.clientX,t.clientY);this.app.userMove(e,!1)},this.onTouchMove=t=>{if(t.changedTouches.length>0){const e=t.changedTouches[0],i=this.getMousePos(e.clientX,e.clientY);this.app.getSettings().mobileScrollSupport?(null!==this.touchPoint&&(Math.abs(this.touchPoint.point.x-i.x)>10||"read"!==this.app.getState())&&t.cancelable&&this.app.userMove(i,!0),"read"!==this.app.getState()&&t.preventDefault()):this.app.userMove(i,!0)}},this.onTouchEnd=t=>{if(t.changedTouches.length>0){const e=t.changedTouches[0],i=this.getMousePos(e.clientX,e.clientY);let s=!1;if(null!==this.touchPoint){const t=i.x-this.touchPoint.point.x,e=Math.abs(i.y-this.touchPoint.point.y);Math.abs(t)>this.swipeDistance&&e<2*this.swipeDistance&&Date.now()-this.touchPoint.time<this.swipeTimeout&&(t>0?this.app.flipPrev(this.touchPoint.point.y<this.app.getRender().getRect().height/2?"top":"bottom"):this.app.flipNext(this.touchPoint.point.y<this.app.getRender().getRect().height/2?"top":"bottom"),s=!0),this.touchPoint=null}this.app.userStop(i,s)}},this.parentElement=t,t.classList.add("stf__parent"),t.insertAdjacentHTML("afterbegin",'<div class="stf__wrapper"></div>'),this.wrapper=t.querySelector(".stf__wrapper"),this.app=e;const s=this.app.getSettings().usePortrait?1:2;t.style.minWidth=i.minWidth*s+"px",t.style.minHeight=i.minHeight+"px","fixed"===i.size&&(t.style.minWidth=i.width*s+"px",t.style.minHeight=i.height+"px"),i.autoSize&&(t.style.width="100%",t.style.maxWidth=2*i.maxWidth+"px"),t.style.display="block",window.addEventListener("resize",this.onResize,!1),this.swipeDistance=i.swipeDistance}destroy(){this.app.getSettings().useMouseEvents&&this.removeHandlers(),this.distElement.remove(),this.wrapper.remove()}getDistElement(){return this.distElement}getWrapper(){return this.wrapper}setOrientationStyle(t){this.wrapper.classList.remove("--portrait","--landscape"),"portrait"===t?(this.app.getSettings().autoSize&&(this.wrapper.style.paddingBottom=this.app.getSettings().height/this.app.getSettings().width*100+"%"),this.wrapper.classList.add("--portrait")):(this.app.getSettings().autoSize&&(this.wrapper.style.paddingBottom=this.app.getSettings().height/(2*this.app.getSettings().width)*100+"%"),this.wrapper.classList.add("--landscape")),this.update()}removeHandlers(){window.removeEventListener("resize",this.onResize),this.distElement.removeEventListener("mousedown",this.onMouseDown),this.distElement.removeEventListener("touchstart",this.onTouchStart),window.removeEventListener("mousemove",this.onMouseMove),window.removeEventListener("touchmove",this.onTouchMove),window.removeEventListener("mouseup",this.onMouseUp),window.removeEventListener("touchend",this.onTouchEnd)}setHandlers(){window.addEventListener("resize",this.onResize,!1),this.app.getSettings().useMouseEvents&&(this.distElement.addEventListener("mousedown",this.onMouseDown),this.distElement.addEventListener("touchstart",this.onTouchStart),window.addEventListener("mousemove",this.onMouseMove),window.addEventListener("touchmove",this.onTouchMove,{passive:!this.app.getSettings().mobileScrollSupport}),window.addEventListener("mouseup",this.onMouseUp),window.addEventListener("touchend",this.onTouchEnd))}getMousePos(t,e){const i=this.distElement.getBoundingClientRect();return{x:t-i.left,y:e-i.top}}checkTarget(t){return!this.app.getSettings().clickEventForward||!["a","button"].includes(t.tagName.toLowerCase())}}class c extends p{constructor(t,e,i,s){super(t,e,i),this.wrapper.insertAdjacentHTML("afterbegin",'<div class="stf__block"></div>'),this.distElement=t.querySelector(".stf__block"),this.items=s;for(const t of s)this.distElement.appendChild(t);this.setHandlers()}clear(){for(const t of this.items)this.parentElement.appendChild(t)}updateItems(t){this.removeHandlers(),this.distElement.innerHTML="";for(const e of t)this.distElement.appendChild(e);this.items=t,this.setHandlers()}update(){this.app.getRender().update()}}class u extends p{constructor(t,e,i){super(t,e,i),this.wrapper.innerHTML='<canvas class="stf__canvas"></canvas>',this.canvas=t.querySelectorAll("canvas")[0],this.distElement=this.canvas,this.resizeCanvas(),this.setHandlers()}resizeCanvas(){const t=getComputedStyle(this.canvas),e=parseInt(t.getPropertyValue("width"),10),i=parseInt(t.getPropertyValue("height"),10);this.canvas.width=e,this.canvas.height=i}getCanvas(){return this.canvas}update(){this.resizeCanvas(),this.app.getRender().update()}}class w extends l{constructor(t,e,i){super(t,e),this.outerShadow=null,this.innerShadow=null,this.hardShadow=null,this.hardInnerShadow=null,this.element=i,this.createShadows()}createShadows(){this.element.insertAdjacentHTML("beforeend",'<div class="stf__outerShadow"></div>\n             <div class="stf__innerShadow"></div>\n             <div class="stf__hardShadow"></div>\n             <div class="stf__hardInnerShadow"></div>'),this.outerShadow=this.element.querySelector(".stf__outerShadow"),this.innerShadow=this.element.querySelector(".stf__innerShadow"),this.hardShadow=this.element.querySelector(".stf__hardShadow"),this.hardInnerShadow=this.element.querySelector(".stf__hardInnerShadow")}clearShadow(){super.clearShadow(),this.outerShadow.style.cssText="display: none",this.innerShadow.style.cssText="display: none",this.hardShadow.style.cssText="display: none",this.hardInnerShadow.style.cssText="display: none"}reload(){this.element.querySelector(".stf__outerShadow")||this.createShadows()}drawHardInnerShadow(){const t=this.getRect(),e=this.shadow.progress>100?200-this.shadow.progress:this.shadow.progress;let i=(100-e)*(2.5*t.pageWidth)/100+20;i>t.pageWidth&&(i=t.pageWidth);let s=`\n            display: block;\n            z-index: ${(this.getSettings().startZIndex+5).toString(10)};\n            width: ${i}px;\n            height: ${t.height}px;\n            background: linear-gradient(to right,\n                rgba(0, 0, 0, ${this.shadow.opacity*e/100}) 5%,\n                rgba(0, 0, 0, 0) 100%);\n            left: ${t.left+t.width/2}px;\n            transform-origin: 0 0;\n        `;s+=0===this.getDirection()&&this.shadow.progress>100||1===this.getDirection()&&this.shadow.progress<=100?"transform: translate3d(0, 0, 0);":"transform: translate3d(0, 0, 0) rotateY(180deg);",this.hardInnerShadow.style.cssText=s}drawHardOuterShadow(){const t=this.getRect();let e=(100-(this.shadow.progress>100?200-this.shadow.progress:this.shadow.progress))*(2.5*t.pageWidth)/100+20;e>t.pageWidth&&(e=t.pageWidth);let i=`\n            display: block;\n            z-index: ${(this.getSettings().startZIndex+4).toString(10)};\n            width: ${e}px;\n            height: ${t.height}px;\n            background: linear-gradient(to left, rgba(0, 0, 0, ${this.shadow.opacity}) 5%, rgba(0, 0, 0, 0) 100%);\n            left: ${t.left+t.width/2}px;\n            transform-origin: 0 0;\n        `;i+=0===this.getDirection()&&this.shadow.progress>100||1===this.getDirection()&&this.shadow.progress<=100?"transform: translate3d(0, 0, 0) rotateY(180deg);":"transform: translate3d(0, 0, 0);",this.hardShadow.style.cssText=i}drawInnerShadow(){const t=this.getRect(),e=3*this.shadow.width/4,i=0===this.getDirection()?e:0,s=0===this.getDirection()?"to left":"to right",n=this.convertToGlobal(this.shadow.pos),r=this.shadow.angle+3*Math.PI/2,o=[this.pageRect.topLeft,this.pageRect.topRight,this.pageRect.bottomRight,this.pageRect.bottomLeft];let a="polygon( ";for(const t of o){let e=1===this.getDirection()?{x:-t.x+this.shadow.pos.x,y:t.y-this.shadow.pos.y}:{x:t.x-this.shadow.pos.x,y:t.y-this.shadow.pos.y};e=h.GetRotatedPoint(e,{x:i,y:100},r),a+=e.x+"px "+e.y+"px, "}a=a.slice(0,-2),a+=")";const g=`\n            display: block;\n            z-index: ${(this.getSettings().startZIndex+10).toString(10)};\n            width: ${e}px;\n            height: ${2*t.height}px;\n            background: linear-gradient(${s},\n                rgba(0, 0, 0, ${this.shadow.opacity}) 5%,\n                rgba(0, 0, 0, 0.05) 15%,\n                rgba(0, 0, 0, ${this.shadow.opacity}) 35%,\n                rgba(0, 0, 0, 0) 100%);\n            transform-origin: ${i}px 100px;\n            transform: translate3d(${n.x-i}px, ${n.y-100}px, 0) rotate(${r}rad);\n            clip-path: ${a};\n            -webkit-clip-path: ${a};\n        `;this.innerShadow.style.cssText=g}drawOuterShadow(){const t=this.getRect(),e=this.convertToGlobal({x:this.shadow.pos.x,y:this.shadow.pos.y}),i=this.shadow.angle+3*Math.PI/2,s=1===this.getDirection()?this.shadow.width:0,n=0===this.getDirection()?"to right":"to left",r=[{x:0,y:0},{x:t.pageWidth,y:0},{x:t.pageWidth,y:t.height},{x:0,y:t.height}];let o="polygon( ";for(const t of r)if(null!==t){let e=1===this.getDirection()?{x:-t.x+this.shadow.pos.x,y:t.y-this.shadow.pos.y}:{x:t.x-this.shadow.pos.x,y:t.y-this.shadow.pos.y};e=h.GetRotatedPoint(e,{x:s,y:100},i),o+=e.x+"px "+e.y+"px, "}o=o.slice(0,-2),o+=")";const a=`\n            display: block;\n            z-index: ${(this.getSettings().startZIndex+10).toString(10)};\n            width: ${this.shadow.width}px;\n            height: ${2*t.height}px;\n            background: linear-gradient(${n}, rgba(0, 0, 0, ${this.shadow.opacity}), rgba(0, 0, 0, 0));\n            transform-origin: ${s}px 100px;\n            transform: translate3d(${e.x-s}px, ${e.y-100}px, 0) rotate(${i}rad);\n            clip-path: ${o};\n            -webkit-clip-path: ${o};\n        `;this.outerShadow.style.cssText=a}drawLeftPage(){"portrait"!==this.orientation&&null!==this.leftPage&&(1===this.direction&&null!==this.flippingPage&&"hard"===this.flippingPage.getDrawingDensity()?(this.leftPage.getElement().style.zIndex=(this.getSettings().startZIndex+5).toString(10),this.leftPage.setHardDrawingAngle(180+this.flippingPage.getHardAngle()),this.leftPage.draw(this.flippingPage.getDrawingDensity())):this.leftPage.simpleDraw(0))}drawRightPage(){null!==this.rightPage&&(0===this.direction&&null!==this.flippingPage&&"hard"===this.flippingPage.getDrawingDensity()?(this.rightPage.getElement().style.zIndex=(this.getSettings().startZIndex+5).toString(10),this.rightPage.setHardDrawingAngle(180+this.flippingPage.getHardAngle()),this.rightPage.draw(this.flippingPage.getDrawingDensity())):this.rightPage.simpleDraw(1))}drawBottomPage(){if(null===this.bottomPage)return;const t=null!=this.flippingPage?this.flippingPage.getDrawingDensity():null;"portrait"===this.orientation&&1===this.direction||(this.bottomPage.getElement().style.zIndex=(this.getSettings().startZIndex+3).toString(10),this.bottomPage.draw(t))}drawFrame(){this.clear(),this.drawLeftPage(),this.drawRightPage(),this.drawBottomPage(),null!=this.flippingPage&&(this.flippingPage.getElement().style.zIndex=(this.getSettings().startZIndex+5).toString(10),this.flippingPage.draw()),null!=this.shadow&&null!==this.flippingPage&&("soft"===this.flippingPage.getDrawingDensity()?(this.drawOuterShadow(),this.drawInnerShadow()):(this.drawHardOuterShadow(),this.drawHardInnerShadow()))}clear(){for(const t of this.app.getPageCollection().getPages())t!==this.leftPage&&t!==this.rightPage&&t!==this.flippingPage&&t!==this.bottomPage&&(t.getElement().style.cssText="display: none"),t.getTemporaryCopy()!==this.flippingPage&&t.hideTemporaryCopy()}update(){super.update(),null!==this.rightPage&&this.rightPage.setOrientation(1),null!==this.leftPage&&this.leftPage.setOrientation(0)}}class x{constructor(){this._default={startPage:0,size:"fixed",width:0,height:0,minWidth:0,maxWidth:0,minHeight:0,maxHeight:0,drawShadow:!0,flippingTime:1e3,usePortrait:!0,startZIndex:0,autoSize:!0,maxShadowOpacity:1,showCover:!1,mobileScrollSupport:!0,swipeDistance:30,clickEventForward:!0,useMouseEvents:!0,showPageCorners:!0,disableFlipByClick:!1}}getSettings(t){const e=this._default;if(Object.assign(e,t),"stretch"!==e.size&&"fixed"!==e.size)throw new Error('Invalid size type. Available only "fixed" and "stretch" value');if(e.width<=0||e.height<=0)throw new Error("Invalid width or height");if(e.flippingTime<=0)throw new Error("Invalid flipping time");return"stretch"===e.size?(e.minWidth<=0&&(e.minWidth=100),e.maxWidth<e.minWidth&&(e.maxWidth=2e3),e.minHeight<=0&&(e.minHeight=100),e.maxHeight<e.minHeight&&(e.maxHeight=2e3)):(e.minWidth=e.width,e.maxWidth=e.width,e.minHeight=e.height,e.maxHeight=e.height),e}}!function(t,e){void 0===e&&(e={});var i=e.insertAt;if(t&&"undefined"!=typeof document){var s=document.head||document.getElementsByTagName("head")[0],n=document.createElement("style");n.type="text/css","top"===i&&s.firstChild?s.insertBefore(n,s.firstChild):s.appendChild(n),n.styleSheet?n.styleSheet.cssText=t:n.appendChild(document.createTextNode(t))}}(".stf__parent {\n  position: relative;\n  display: block;\n  box-sizing: border-box;\n  transform: translateZ(0);\n\n  -ms-touch-action: pan-y;\n  touch-action: pan-y;\n}\n\n.sft__wrapper {\n  position: relative;\n  width: 100%;\n  box-sizing: border-box;\n}\n\n.stf__parent canvas {\n  position: absolute;\n  width: 100%;\n  height: 100%;\n  left: 0;\n  top: 0;\n}\n\n.stf__block {\n  position: absolute;\n  width: 100%;\n  height: 100%;\n  box-sizing: border-box;\n  perspective: 2000px;\n}\n\n.stf__item {\n  display: none;\n  position: absolute;\n  transform-style: preserve-3d;\n}\n\n.stf__outerShadow {\n  position: absolute;\n  left: 0;\n  top: 0;\n}\n\n.stf__innerShadow {\n  position: absolute;\n  left: 0;\n  top: 0;\n}\n\n.stf__hardShadow {\n  position: absolute;\n  left: 0;\n  top: 0;\n}\n\n.stf__hardInnerShadow {\n  position: absolute;\n  left: 0;\n  top: 0;\n}");t.PageFlip=class extends class{constructor(){this.events=new Map}on(t,e){return this.events.has(t)?this.events.get(t).push(e):this.events.set(t,[e]),this}off(t){this.events.delete(t)}trigger(t,e,i=null){if(this.events.has(t))for(const s of this.events.get(t))s({data:i,object:e})}}{constructor(t,e){super(),this.isUserTouch=!1,this.isUserMove=!1,this.setting=null,this.pages=null,this.setting=(new x).getSettings(e),this.block=t}destroy(){this.ui.destroy(),this.block.remove()}update(){this.render.update(),this.pages.show()}loadFromImages(t){this.ui=new u(this.block,this,this.setting);const e=this.ui.getCanvas();this.render=new d(this,this.setting,e),this.flipController=new g(this.render,this),this.pages=new n(this,this.render,t),this.pages.load(),this.render.start(),this.pages.show(this.setting.startPage),setTimeout(()=>{this.ui.update(),this.trigger("init",this,{page:this.setting.startPage,mode:this.render.getOrientation()})},1)}loadFromHTML(t){this.ui=new c(this.block,this,this.setting,t),this.render=new w(this,this.setting,this.ui.getDistElement()),this.flipController=new g(this.render,this),this.pages=new o(this,this.render,this.ui.getDistElement(),t),this.pages.load(),this.render.start(),this.pages.show(this.setting.startPage),setTimeout(()=>{this.ui.update(),this.trigger("init",this,{page:this.setting.startPage,mode:this.render.getOrientation()})},1)}updateFromImages(t){const e=this.pages.getCurrentPageIndex();this.pages.destroy(),this.pages=new n(this,this.render,t),this.pages.load(),this.pages.show(e),this.trigger("update",this,{page:e,mode:this.render.getOrientation()})}updateFromHtml(t){const e=this.pages.getCurrentPageIndex();this.pages.destroy(),this.pages=new o(this,this.render,this.ui.getDistElement(),t),this.pages.load(),this.ui.updateItems(t),this.render.reload(),this.pages.show(e),this.trigger("update",this,{page:e,mode:this.render.getOrientation()})}clear(){this.pages.destroy(),this.ui.clear()}turnToPrevPage(){this.pages.showPrev()}turnToNextPage(){this.pages.showNext()}turnToPage(t){this.pages.show(t)}flipNext(t="top"){this.flipController.flipNext(t)}flipPrev(t="top"){this.flipController.flipPrev(t)}flip(t,e="top"){this.flipController.flipToPage(t,e)}updateState(t){this.trigger("changeState",this,t)}updatePageIndex(t){this.trigger("flip",this,t)}updateOrientation(t){this.ui.setOrientationStyle(t),this.update(),this.trigger("changeOrientation",this,t)}getPageCount(){return this.pages.getPageCount()}getCurrentPageIndex(){return this.pages.getCurrentPageIndex()}getPage(t){return this.pages.getPage(t)}getRender(){return this.render}getFlipController(){return this.flipController}getOrientation(){return this.render.getOrientation()}getBoundsRect(){return this.render.getRect()}getSettings(){return this.setting}getUI(){return this.ui}getState(){return this.flipController.getState()}getPageCollection(){return this.pages}startUserTouch(t){this.mousePosition=t,this.isUserTouch=!0,this.isUserMove=!1}userMove(t,e){this.isUserTouch||e||!this.setting.showPageCorners?this.isUserTouch&&h.GetDistanceBetweenTwoPoint(this.mousePosition,t)>5&&(this.isUserMove=!0,this.flipController.fold(t)):this.flipController.showCorner(t)}userStop(t,e=!1){this.isUserTouch&&(this.isUserTouch=!1,e||(this.isUserMove?this.flipController.stopMove():this.flipController.flip(t)))}},Object.defineProperty(t,"__esModule",{value:!0})}));
+
+</script>
+  
+
+  <script>
+  (function () {
+    'use strict';
+
+    // Shared Rough.js SVG convenience helper (available when rough.js is bundled)
+    window.FlipbookRough = {
+      create(svgEl, baseSeed = 42) {
+        if (!window.rough || !svgEl) return null;
+        const rc = window.rough.svg(svgEl);
+        let seedCounter = baseSeed;
+        const withSeed = (opts = {}) => ({
+          seed: opts.seed ?? seedCounter++,
+          roughness: 1.5,
+          bowing: 1.3,
+          strokeWidth: 1.7,
+          stroke: '#2B2D34',
+          ...opts,
+        });
+        const add = (node) => { svgEl.appendChild(node); return node; };
+        return {
+          rect: (x, y, w, h, o) => add(rc.rectangle(x, y, w, h, withSeed(o))),
+          circle: (cx, cy, d, o) => add(rc.circle(cx, cy, d, withSeed(o))),
+          ellipse: (cx, cy, w, h, o) => add(rc.ellipse(cx, cy, w, h, withSeed(o))),
+          line: (x1, y1, x2, y2, o) => add(rc.line(x1, y1, x2, y2, withSeed(o))),
+          polygon: (pts, o) => add(rc.polygon(pts, withSeed(o))),
+          path: (d, o) => add(rc.path(d, withSeed(o))),
+          curve: (pts, o) => add(rc.curve(pts, withSeed(o))),
+          text(x, y, content, attrs = {}) {
+            const el = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            el.setAttribute('x', String(x));
+            el.setAttribute('y', String(y));
+            Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+            el.textContent = content;
+            return add(el);
+          },
+        };
+      },
+    };
+
+    const BOOK_DATA = {"title": "《地下 100 米的秘密》", "style": "papercut", "ageRange": "6–10 岁", "pages": [{"density": "hard", "className": "is-cover page-papercut-cover", "noGrain": true, "label": "封面：地下 100 米的秘密", "html": "\n        <div class=\"pc-cover-wrap\">\n          <svg class=\"pc-cover-svg\" viewBox=\"0 0 470 610\" role=\"img\" aria-label=\"剪纸风格地层剖面封面，小探险家阿土站在草地上向地下探照\">\n            <!-- 天空与太阳剪纸 -->\n            <rect width=\"470\" height=\"250\" fill=\"#D5EDE6\"/>\n            <circle cx=\"385\" cy=\"74\" r=\"34\" fill=\"#F2C96B\" filter=\"url(#cut-shadow-sm)\"/>\n            <g class=\"anim-float-slow\" fill=\"#FFFFFF\" opacity=\"0.9\" filter=\"url(#cut-shadow-sm)\">\n              <rect x=\"312\" y=\"128\" width=\"66\" height=\"18\" rx=\"9\"/>\n              <circle cx=\"334\" cy=\"128\" r=\"13\"/>\n              <circle cx=\"356\" cy=\"126\" r=\"11\"/>\n            </g>\n            <!-- 地面绿坡剪纸 -->\n            <path d=\"M0 220 Q110 198 235 215 T470 205 L470 265 L0 265 Z\" fill=\"#59A875\" filter=\"url(#cut-shadow-md)\"/>\n            <!-- 地表小红房子与大树 -->\n            <g transform=\"translate(52, 158)\" filter=\"url(#cut-shadow-sm)\">\n              <rect x=\"12\" y=\"28\" width=\"44\" height=\"32\" rx=\"2\" fill=\"#FAF3E5\"/>\n              <polygon points=\"6,30 34,8 62,30\" fill=\"#C94B38\"/>\n              <rect x=\"27\" y=\"42\" width=\"13\" height=\"18\" rx=\"1.5\" fill=\"#3B5B66\"/>\n              <rect x=\"17\" y=\"36\" width=\"7\" height=\"7\" fill=\"#E5A93B\"/>\n            </g>\n            <g transform=\"translate(362, 134)\" filter=\"url(#cut-shadow-sm)\">\n              <rect x=\"19\" y=\"42\" width=\"10\" height=\"34\" rx=\"3\" fill=\"#7D4F35\"/>\n              <circle cx=\"24\" cy=\"28\" r=\"24\" fill=\"#3A8C64\"/>\n              <circle cx=\"9\" cy=\"36\" r=\"15\" fill=\"#4CA476\"/>\n              <circle cx=\"39\" cy=\"35\" r=\"15\" fill=\"#2E7855\"/>\n            </g>\n\n            <!-- 层叠剪纸地层（核心美学！） -->\n            <path d=\"M0 250 Q120 272 245 254 T470 264 L470 355 L0 355 Z\" fill=\"#C96A42\" filter=\"url(#cut-shadow-md)\"/>\n            <path d=\"M0 340 Q150 318 280 348 T470 336 L470 438 L0 438 Z\" fill=\"#92492D\" filter=\"url(#cut-shadow-md)\"/>\n            <path d=\"M0 426 Q135 452 275 424 T470 442 L470 524 L0 524 Z\" fill=\"#41526B\" filter=\"url(#cut-shadow-lg)\"/>\n            <path d=\"M0 508 Q160 486 300 518 T470 504 L470 610 L0 610 Z\" fill=\"#222E40\" filter=\"url(#cut-shadow-lg)\"/>\n\n            <!-- 地下剖面细节：根系、化石、地下河、管道 -->\n            <path d=\"M386 226 C384 268 352 292 332 322 M386 244 C396 276 420 295 436 318\" stroke=\"#6B3C24\" stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\"/>\n            <!-- 盾构地铁圆环剪影 -->\n            <circle cx=\"102\" cy=\"408\" r=\"32\" fill=\"#2A3647\" stroke=\"#E5A93B\" stroke-width=\"4\" filter=\"url(#cut-shadow-sm)\"/>\n            <rect x=\"82\" y=\"397\" width=\"40\" height=\"22\" rx=\"6\" fill=\"#39A599\"/>\n            <rect x=\"88\" y=\"401\" width=\"12\" height=\"9\" rx=\"2\" fill=\"#FFF2B2\"/>\n            <rect x=\"104\" y=\"401\" width=\"12\" height=\"9\" rx=\"2\" fill=\"#FFF2B2\"/>\n            <!-- 发光菊石化石 -->\n            <g transform=\"translate(362, 545)\" opacity=\"0.88\">\n              <circle cx=\"0\" cy=\"0\" r=\"22\" fill=\"none\" stroke=\"#E5B95C\" stroke-width=\"3\"/>\n              <path d=\"M0 0 m-14 0 a14 14 0 1 1 24 9 a9 9 0 1 1 -15 -6 a4 4 0 1 1 6 3\" fill=\"none\" stroke=\"#E5B95C\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n            </g>\n\n            <!-- 头灯光柱与主角阿土 + 鼹鼠米粒 -->\n            <polygon points=\"245,274 420,418 330,482 232,292\" fill=\"url(#headlamp-beam)\"/>\n            \n    <g transform=\"translate(224, 266) scale(1.15)\" filter=\"url(#cut-shadow-sm)\">\n      <!-- 红色小背包 -->\n      <rect x=\"-24\" y=\"38\" width=\"14\" height=\"24\" rx=\"5\" fill=\"#C94B38\"/>\n      <rect x=\"-22\" y=\"42\" width=\"10\" height=\"7\" rx=\"2\" fill=\"#E66955\"/>\n      <!-- 双腿与雨靴 -->\n      <rect x=\"-12\" y=\"64\" width=\"9\" height=\"19\" rx=\"4\" fill=\"#234857\"/>\n      <rect x=\"3\" y=\"64\" width=\"9\" height=\"19\" rx=\"4\" fill=\"#234857\"/>\n      <path d=\"M-14 80 H-1 V87 Q-1 90 -5 90 H-13 Q-16 90 -14 80Z\" fill=\"#C94B38\"/>\n      <path d=\"M1 80 H15 Q17 90 13 90 H3 Q1 90 1 80Z\" fill=\"#C94B38\"/>\n      <!-- 背带裤身体 -->\n      <rect x=\"-15\" y=\"36\" width=\"30\" height=\"32\" rx=\"10\" fill=\"#2F8F83\"/>\n      <rect x=\"-10\" y=\"37\" width=\"20\" height=\"11\" rx=\"3\" fill=\"#FAF2E4\"/>\n      <line x1=\"-8\" y1=\"36\" x2=\"-8\" y2=\"50\" stroke=\"#1E6960\" stroke-width=\"3.2\"/>\n      <line x1=\"8\" y1=\"36\" x2=\"8\" y2=\"50\" stroke=\"#1E6960\" stroke-width=\"3.2\"/>\n      <circle cx=\"-8\" cy=\"49\" r=\"2\" fill=\"#E5A93B\"/>\n      <circle cx=\"8\" cy=\"49\" r=\"2\" fill=\"#E5A93B\"/>\n      <!-- 橙红围巾 -->\n      <path d=\"M-14 35 Q0 42 14 35 L11 42 Q0 47 -11 42 Z\" fill=\"#D96B43\"/>\n      <!-- 左手 -->\n      <path d=\"M-15 44 Q-22 52 -19 62\" stroke=\"#2F8F83\" stroke-width=\"7.5\" stroke-linecap=\"round\" fill=\"none\"/>\n      <circle cx=\"-19\" cy=\"63\" r=\"4.2\" fill=\"#F8C8A2\"/>\n      <!-- 右手（随姿势变化） -->\n      <path d=\"M16 44 Q32 36 42 30\" stroke=\"#2F8F83\" stroke-width=\"8\" stroke-linecap=\"round\" fill=\"none\"/>\n       <circle cx=\"44\" cy=\"29\" r=\"4.5\" fill=\"#F8C8A2\"/>\n      <!-- 棕色齐耳短发后层 -->\n      <path d=\"M-21 15 Q-23 32 -15 34 L15 34 Q23 32 21 15 Z\" fill=\"#4A2F22\"/>\n      <!-- 脸部 -->\n      <circle cx=\"0\" cy=\"18\" r=\"16.5\" fill=\"#F8C8A2\"/>\n      <!-- 刘海 -->\n      <path d=\"M-16 12 Q-8 5 0 11 Q9 5 16 12 L15 4 Q0 -1 -15 4 Z\" fill=\"#4A2F22\"/>\n      <!-- 表情：明亮眼睛 + 腮红 + 好奇微笑 -->\n      <circle cx=\"-5.5\" cy=\"18.5\" r=\"2.3\" fill=\"#231D18\"/>\n      <circle cx=\"6.5\" cy=\"18.5\" r=\"2.3\" fill=\"#231D18\"/>\n      <circle cx=\"-4.8\" cy=\"17.7\" r=\"0.8\" fill=\"#FFFFFF\"/>\n      <circle cx=\"7.2\" cy=\"17.7\" r=\"0.8\" fill=\"#FFFFFF\"/>\n      <ellipse cx=\"-10\" cy=\"22.5\" rx=\"3\" ry=\"1.7\" fill=\"#EA8C7D\" opacity=\"0.65\"/>\n      <ellipse cx=\"10.5\" cy=\"22.5\" rx=\"3\" ry=\"1.7\" fill=\"#EA8C7D\" opacity=\"0.65\"/>\n      <path d=\"M-3 24.5 Q1 28 5 24.5\" stroke=\"#6E3B2B\" stroke-width=\"1.8\" stroke-linecap=\"round\" fill=\"none\"/>\n      <!-- 黄色探险安全帽 + 黄铜头灯 -->\n      <path d=\"M-20 11 C-20 -7 20 -7 20 11 Z\" fill=\"#E5A93B\"/>\n      <rect x=\"-23\" y=\"9\" width=\"46\" height=\"5\" rx=\"2.5\" fill=\"#C98D24\"/>\n      <rect x=\"-20\" y=\"6\" width=\"40\" height=\"3.2\" fill=\"#2E3B4E\"/>\n      <rect x=\"6\" y=\"1\" width=\"12\" height=\"9\" rx=\"3\" fill=\"#2E3B4E\"/>\n      <circle cx=\"15\" cy=\"5.5\" r=\"3.6\" fill=\"#FFF3A8\"/>\n    </g>\n  \n            \n    <g transform=\"translate(152, 318) scale(0.95)\" filter=\"url(#cut-shadow-sm)\">\n      <!-- 绒毛圆身子 -->\n      <ellipse cx=\"0\" cy=\"22\" rx=\"18\" ry=\"20\" fill=\"#5C534E\"/>\n      <ellipse cx=\"0\" cy=\"25\" rx=\"11\" ry=\"12\" fill=\"#8C8078\"/>\n      <!-- 小爪子 -->\n      <ellipse cx=\"-16\" cy=\"24\" rx=\"5.5\" ry=\"4\" fill=\"#F0B19B\" transform=\"rotate(-18 -16 24)\"/>\n      <ellipse cx=\"16\" cy=\"24\" rx=\"5.5\" ry=\"4\" fill=\"#F0B19B\" transform=\"rotate(18 16 24)\"/>\n      <!-- 尖尖粉鼻子 -->\n      <ellipse cx=\"0\" cy=\"14\" rx=\"5\" ry=\"3.5\" fill=\"#F4A599\"/>\n      <circle cx=\"0\" cy=\"12.5\" r=\"2.2\" fill=\"#D46666\"/>\n      <!-- 圆金边眼镜 -->\n      <circle cx=\"-6.5\" cy=\"9\" r=\"5\" fill=\"#FAF6EE\" stroke=\"#E5A93B\" stroke-width=\"1.8\"/>\n      <circle cx=\"6.5\" cy=\"9\" r=\"5\" fill=\"#FAF6EE\" stroke=\"#E5A93B\" stroke-width=\"1.8\"/>\n      <line x1=\"-1.5\" y1=\"9\" x2=\"1.5\" y2=\"9\" stroke=\"#E5A93B\" stroke-width=\"1.8\"/>\n      <circle cx=\"-6\" cy=\"9\" r=\"1.9\" fill=\"#221D1A\"/>\n      <circle cx=\"7\" cy=\"9\" r=\"1.9\" fill=\"#221D1A\"/>\n      <!-- 嘴巴 -->\n      <circle cx=\"0\" cy=\"20\" r=\"2.8\" fill=\"#3B2420\"/>\n    </g>\n  \n          </svg>\n\n          <div class=\"pc-cover-header\">\n            <span class=\"pc-cover-series\">自然剖面科普绘本 · 6–10 岁</span>\n            <h2 class=\"pc-cover-title\">地下 100 米的秘密</h2>\n            <p class=\"pc-cover-subtitle\">跟着阿土和鼹鼠米粒，一层层掀开脚下的奇幻世界</p>\n          </div>\n\n          <div class=\"pc-cover-footer\">\n            <div class=\"pc-cover-badge\">\n              自然剖面探索 · 6–10 岁<br>\n              翻开纸窗，发现地下奇观\n            </div>\n          </div>\n\n          <div class=\"cover-turn-cue pc-turn-cue\">翻开探索 →</div>\n        </div>\n      "}, {"density": "soft", "className": "page-papercut", "label": "第 2 页：踩在脚下的秘密电梯", "html": "\n        <div class=\"page-canvas\">\n          <span class=\"pc-depth-pill\">地表 0 米 → 地下 15 米</span>\n          <h2 class=\"pc-heading\">你以为脚下只有泥巴？</h2>\n\n          <p class=\"pc-body\">\n            每天上学走过的石板路下面，其实藏着一座超级繁忙的“地下大楼”！戴好头灯，阿土和戴圆眼镜的<ruby>鼹<rt>yǎn</rt></ruby><ruby>鼠<rt>shǔ</rt></ruby>米粒准备从公园的老橡树洞出发啦。\n          </p>\n          <p class=\"pc-body\">\n            刚往下爬了 <span class=\"pc-highlight\">2 米</span>，泥土还是松软微凉的。大树的<ruby>根<rt>gēn</rt></ruby><ruby>系<rt>xì</rt></ruby>就像一张巨大的地下电话网，通过细细的白色<ruby>菌<rt>jūn</rt></ruby><ruby>丝<rt>sī</rt></ruby>跟邻居大树分享水分和营养！\n          </p>\n\n          <!-- 左侧深度标尺剪纸信息图 -->\n          <div class=\"pc-scene-box popup-elevate\" style=\"margin-top: 4px;\">\n            <svg class=\"pc-scene-svg\" viewBox=\"0 0 418 220\" role=\"img\" aria-label=\"地下0米到15米深度标尺与小动物邻居对比图\">\n              <rect width=\"418\" height=\"220\" fill=\"#F4ECDE\"/>\n              <!-- 左侧垂直标尺线 -->\n              <line x1=\"56\" y1=\"18\" x2=\"56\" y2=\"202\" stroke=\"#2F8F83\" stroke-width=\"3\" stroke-dasharray=\"4 4\"/>\n              <g font-family=\"Noto Sans SC, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#2F8F83\">\n                <circle cx=\"56\" cy=\"28\" r=\"5\" fill=\"#2F8F83\"/>\n                <text x=\"14\" y=\"32\">-1m</text>\n                <circle cx=\"56\" cy=\"88\" r=\"5\" fill=\"#C96A42\"/>\n                <text x=\"14\" y=\"92\">-4m</text>\n                <circle cx=\"56\" cy=\"148\" r=\"5\" fill=\"#8C482E\"/>\n                <text x=\"14\" y=\"152\">-8m</text>\n                <circle cx=\"56\" cy=\"196\" r=\"5\" fill=\"#2E3B4E\"/>\n                <text x=\"10\" y=\"200\">-15m</text>\n              </g>\n\n              <!-- 三张分层剪纸知识条 -->\n              <g filter=\"url(#cut-shadow-sm)\">\n                <rect x=\"76\" y=\"12\" width=\"322\" height=\"46\" rx=\"9\" fill=\"#FFFFFF\"/>\n                <rect x=\"76\" y=\"12\" width=\"8\" height=\"46\" rx=\"4\" fill=\"#59A875\"/>\n                <text x=\"96\" y=\"31\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1F262A\">蚯蚓松土队（-0.5m ~ -2m）</text>\n                <text x=\"96\" y=\"49\" font-size=\"11\" fill=\"#5D544A\">每平方米草地下，最多住着 300 条勤劳的蚯蚓！</text>\n              </g>\n\n              <g filter=\"url(#cut-shadow-sm)\">\n                <rect x=\"76\" y=\"70\" width=\"322\" height=\"50\" rx=\"9\" fill=\"#FFFFFF\"/>\n                <rect x=\"76\" y=\"70\" width=\"8\" height=\"50\" rx=\"4\" fill=\"#C96A42\"/>\n                <text x=\"96\" y=\"90\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1F262A\">城市管道走廊（-2m ~ -5m）</text>\n                <text x=\"96\" y=\"109\" font-size=\"11\" fill=\"#5D544A\">自来水、暖气、光纤电缆分层排好队，互不打架。</text>\n              </g>\n\n              <g filter=\"url(#cut-shadow-sm)\">\n                <rect x=\"76\" y=\"132\" width=\"322\" height=\"72\" rx=\"9\" fill=\"#FFFFFF\"/>\n                <rect x=\"76\" y=\"132\" width=\"8\" height=\"72\" rx=\"4\" fill=\"#2E3B4E\"/>\n                <text x=\"96\" y=\"153\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1F262A\">米粒的秘密小贴士：</text>\n                <text x=\"96\" y=\"172\" font-size=\"11\" fill=\"#5D544A\">“再往下挖到 -10 米，连夏天的太阳都晒不热啦，</text>\n                <text x=\"96\" y=\"190\" font-size=\"11\" fill=\"#5D544A\">那里一年四季都像开了天然小空调一样凉快！”</text>\n              </g>\n            </svg>\n          </div>\n\n          <div class=\"pc-fact-strip\">\n            <div class=\"pc-stat-item\">\n              <span class=\"pc-stat-val\">15℃</span>\n              <span class=\"pc-stat-lbl\">地下 10 米常年恒温</span>\n            </div>\n            <div class=\"pc-stat-item\">\n              <span class=\"pc-stat-val\">40+ 间</span>\n              <span class=\"pc-stat-lbl\">大型蚁巢的地下房间</span>\n            </div>\n            <div class=\"pc-stat-item\">\n              <span class=\"pc-stat-val\">100 亿</span>\n              <span class=\"pc-stat-lbl\">一勺土壤里的微生物</span>\n            </div>\n          </div>\n\n          <div class=\"page-folio\">\n            <span>地下 100 米的秘密</span>\n            <span>02</span>\n          </div>\n        </div>\n      "}, {"density": "soft", "className": "page-papercut", "label": "第 3 页：热闹的浅层世界剖面图与翻翻页机关", "html": "\n        <div class=\"page-canvas\">\n          <div class=\"pc-scene-box\">\n            <svg class=\"pc-scene-svg\" viewBox=\"0 0 418 395\" role=\"img\" aria-label=\"浅层地下剪纸剖面插画：包含树根、城市管道、蚁穴以及顺着梯子往下爬的阿土与米粒\">\n              <!-- 地表天空与草皮 -->\n              <rect width=\"418\" height=\"78\" fill=\"#D5EDE6\"/>\n              <path d=\"M0 64 Q120 50 250 62 T418 58 L418 86 L0 86 Z\" fill=\"#59A875\" filter=\"url(#cut-shadow-sm)\"/>\n              <!-- 大树树干与草地上的铸铁井盖 -->\n              <rect x=\"66\" y=\"14\" width=\"24\" height=\"58\" rx=\"4\" fill=\"#7D4F35\"/>\n              <circle cx=\"78\" cy=\"14\" r=\"34\" fill=\"#3A8C64\"/>\n              <ellipse cx=\"292\" cy=\"70\" rx=\"28\" ry=\"6\" fill=\"#485668\"/>\n\n              <!-- 表层土壤 -->\n              <path d=\"M0 82 Q130 96 270 84 T418 92 L418 228 L0 228 Z\" fill=\"#C96A42\" filter=\"url(#cut-shadow-md)\"/>\n              <!-- 中层黏土 -->\n              <path d=\"M0 218 Q150 202 280 226 T418 214 L418 395 L0 395 Z\" fill=\"#944B2F\" filter=\"url(#cut-shadow-md)\"/>\n\n              <!-- 树根网络 + 白色菌丝微光 -->\n              <path d=\"M78 72 C75 120 35 142 22 184 M78 78 C86 135 128 152 152 195 M78 96 C64 148 92 178 106 232\" stroke=\"#653721\" stroke-width=\"7\" stroke-linecap=\"round\" fill=\"none\"/>\n              <path d=\"M34 166 Q70 182 118 176 Q142 188 158 196\" stroke=\"#FFF4D6\" stroke-width=\"1.8\" stroke-dasharray=\"3 4\" fill=\"none\" opacity=\"0.8\"/>\n\n              <!-- 城市地下管网（水/电/燃气三色管道） -->\n              <g filter=\"url(#cut-shadow-sm)\">\n                <rect x=\"266\" y=\"72\" width=\"52\" height=\"106\" fill=\"#5D6B7D\"/>\n                <rect x=\"274\" y=\"72\" width=\"36\" height=\"106\" fill=\"#3B4654\"/>\n                <!-- 蓝色自来水管 -->\n                <rect x=\"210\" y=\"114\" width=\"208\" height=\"16\" rx=\"4\" fill=\"#359E91\"/>\n                <rect x=\"255\" y=\"111\" width=\"10\" height=\"22\" rx=\"2\" fill=\"#23756B\"/>\n                <!-- 黄色燃气/光纤管 -->\n                <rect x=\"210\" y=\"144\" width=\"208\" height=\"11\" rx=\"3\" fill=\"#E5A93B\"/>\n              </g>\n\n              <!-- 地下蚁穴迷宫 -->\n              <g fill=\"#572A1A\">\n                <ellipse cx=\"94\" cy=\"296\" rx=\"48\" ry=\"26\"/>\n                <ellipse cx=\"176\" cy=\"342\" rx=\"36\" ry=\"20\"/>\n                <path d=\"M126 306 Q155 316 164 334\" stroke=\"#572A1A\" stroke-width=\"16\" stroke-linecap=\"round\"/>\n                <path d=\"M88 272 Q98 228 118 195\" stroke=\"#572A1A\" stroke-width=\"10\" stroke-linecap=\"round\" fill=\"none\"/>\n              </g>\n              <!-- 蚁穴里的小工蚁剪影 -->\n              <g fill=\"#F4C77B\">\n                <circle cx=\"80\" cy=\"298\" r=\"3.5\"/><circle cx=\"86\" cy=\"299\" r=\"2.8\"/><circle cx=\"92\" cy=\"298\" r=\"3.5\"/>\n                <circle cx=\"168\" cy=\"343\" r=\"3.5\"/><circle cx=\"174\" cy=\"344\" r=\"2.8\"/><circle cx=\"180\" cy=\"343\" r=\"3.5\"/>\n              </g>\n\n              <!-- 探险黄色竖梯 + 阿土攀爬 + 鼹鼠米粒探头 -->\n              <g stroke=\"#E5A93B\" stroke-width=\"4\" stroke-linecap=\"round\">\n                <line x1=\"214\" y1=\"74\" x2=\"214\" y2=\"386\"/>\n                <line x1=\"244\" y1=\"74\" x2=\"244\" y2=\"386\"/>\n                <line x1=\"214\" y1=\"104\" x2=\"244\" y2=\"104\"/>\n                <line x1=\"214\" y1=\"138\" x2=\"244\" y2=\"138\"/>\n                <line x1=\"214\" y1=\"172\" x2=\"244\" y2=\"172\"/>\n                <line x1=\"214\" y1=\"206\" x2=\"244\" y2=\"206\"/>\n                <line x1=\"214\" y1=\"240\" x2=\"244\" y2=\"240\"/>\n                <line x1=\"214\" y1=\"274\" x2=\"244\" y2=\"274\"/>\n                <line x1=\"214\" y1=\"308\" x2=\"244\" y2=\"308\"/>\n                <line x1=\"214\" y1=\"342\" x2=\"244\" y2=\"342\"/>\n              </g>\n\n              \n    <g transform=\"translate(229, 192) scale(0.92)\" filter=\"url(#cut-shadow-sm)\">\n      <!-- 红色小背包 -->\n      <rect x=\"-24\" y=\"38\" width=\"14\" height=\"24\" rx=\"5\" fill=\"#C94B38\"/>\n      <rect x=\"-22\" y=\"42\" width=\"10\" height=\"7\" rx=\"2\" fill=\"#E66955\"/>\n      <!-- 双腿与雨靴 -->\n      <rect x=\"-12\" y=\"64\" width=\"9\" height=\"19\" rx=\"4\" fill=\"#234857\"/>\n      <rect x=\"3\" y=\"64\" width=\"9\" height=\"19\" rx=\"4\" fill=\"#234857\"/>\n      <path d=\"M-14 80 H-1 V87 Q-1 90 -5 90 H-13 Q-16 90 -14 80Z\" fill=\"#C94B38\"/>\n      <path d=\"M1 80 H15 Q17 90 13 90 H3 Q1 90 1 80Z\" fill=\"#C94B38\"/>\n      <!-- 背带裤身体 -->\n      <rect x=\"-15\" y=\"36\" width=\"30\" height=\"32\" rx=\"10\" fill=\"#2F8F83\"/>\n      <rect x=\"-10\" y=\"37\" width=\"20\" height=\"11\" rx=\"3\" fill=\"#FAF2E4\"/>\n      <line x1=\"-8\" y1=\"36\" x2=\"-8\" y2=\"50\" stroke=\"#1E6960\" stroke-width=\"3.2\"/>\n      <line x1=\"8\" y1=\"36\" x2=\"8\" y2=\"50\" stroke=\"#1E6960\" stroke-width=\"3.2\"/>\n      <circle cx=\"-8\" cy=\"49\" r=\"2\" fill=\"#E5A93B\"/>\n      <circle cx=\"8\" cy=\"49\" r=\"2\" fill=\"#E5A93B\"/>\n      <!-- 橙红围巾 -->\n      <path d=\"M-14 35 Q0 42 14 35 L11 42 Q0 47 -11 42 Z\" fill=\"#D96B43\"/>\n      <!-- 左手 -->\n      <path d=\"M-15 44 Q-22 52 -19 62\" stroke=\"#2F8F83\" stroke-width=\"7.5\" stroke-linecap=\"round\" fill=\"none\"/>\n      <circle cx=\"-19\" cy=\"63\" r=\"4.2\" fill=\"#F8C8A2\"/>\n      <!-- 右手（随姿势变化） -->\n      <path d=\"M16 44 Q28 28 24 14\" stroke=\"#2F8F83\" stroke-width=\"8\" stroke-linecap=\"round\" fill=\"none\"/>\n         <circle cx=\"24\" cy=\"12\" r=\"4.5\" fill=\"#F8C8A2\"/>\n      <!-- 棕色齐耳短发后层 -->\n      <path d=\"M-21 15 Q-23 32 -15 34 L15 34 Q23 32 21 15 Z\" fill=\"#4A2F22\"/>\n      <!-- 脸部 -->\n      <circle cx=\"0\" cy=\"18\" r=\"16.5\" fill=\"#F8C8A2\"/>\n      <!-- 刘海 -->\n      <path d=\"M-16 12 Q-8 5 0 11 Q9 5 16 12 L15 4 Q0 -1 -15 4 Z\" fill=\"#4A2F22\"/>\n      <!-- 表情：明亮眼睛 + 腮红 + 好奇微笑 -->\n      <circle cx=\"-5.5\" cy=\"18.5\" r=\"2.3\" fill=\"#231D18\"/>\n      <circle cx=\"6.5\" cy=\"18.5\" r=\"2.3\" fill=\"#231D18\"/>\n      <circle cx=\"-4.8\" cy=\"17.7\" r=\"0.8\" fill=\"#FFFFFF\"/>\n      <circle cx=\"7.2\" cy=\"17.7\" r=\"0.8\" fill=\"#FFFFFF\"/>\n      <ellipse cx=\"-10\" cy=\"22.5\" rx=\"3\" ry=\"1.7\" fill=\"#EA8C7D\" opacity=\"0.65\"/>\n      <ellipse cx=\"10.5\" cy=\"22.5\" rx=\"3\" ry=\"1.7\" fill=\"#EA8C7D\" opacity=\"0.65\"/>\n      <path d=\"M-3 24.5 Q1 28 5 24.5\" stroke=\"#6E3B2B\" stroke-width=\"1.8\" stroke-linecap=\"round\" fill=\"none\"/>\n      <!-- 黄色探险安全帽 + 黄铜头灯 -->\n      <path d=\"M-20 11 C-20 -7 20 -7 20 11 Z\" fill=\"#E5A93B\"/>\n      <rect x=\"-23\" y=\"9\" width=\"46\" height=\"5\" rx=\"2.5\" fill=\"#C98D24\"/>\n      <rect x=\"-20\" y=\"6\" width=\"40\" height=\"3.2\" fill=\"#2E3B4E\"/>\n      <rect x=\"6\" y=\"1\" width=\"12\" height=\"9\" rx=\"3\" fill=\"#2E3B4E\"/>\n      <circle cx=\"15\" cy=\"5.5\" r=\"3.6\" fill=\"#FFF3A8\"/>\n    </g>\n  \n              \n    <g transform=\"translate(332, 274) scale(0.88)\" filter=\"url(#cut-shadow-sm)\">\n      <!-- 绒毛圆身子 -->\n      <ellipse cx=\"0\" cy=\"22\" rx=\"18\" ry=\"20\" fill=\"#5C534E\"/>\n      <ellipse cx=\"0\" cy=\"25\" rx=\"11\" ry=\"12\" fill=\"#8C8078\"/>\n      <!-- 小爪子 -->\n      <ellipse cx=\"-16\" cy=\"24\" rx=\"5.5\" ry=\"4\" fill=\"#F0B19B\" transform=\"rotate(-18 -16 24)\"/>\n      <ellipse cx=\"16\" cy=\"24\" rx=\"5.5\" ry=\"4\" fill=\"#F0B19B\" transform=\"rotate(18 16 24)\"/>\n      <!-- 尖尖粉鼻子 -->\n      <ellipse cx=\"0\" cy=\"14\" rx=\"5\" ry=\"3.5\" fill=\"#F4A599\"/>\n      <circle cx=\"0\" cy=\"12.5\" r=\"2.2\" fill=\"#D46666\"/>\n      <!-- 圆金边眼镜 -->\n      <circle cx=\"-6.5\" cy=\"9\" r=\"5\" fill=\"#FAF6EE\" stroke=\"#E5A93B\" stroke-width=\"1.8\"/>\n      <circle cx=\"6.5\" cy=\"9\" r=\"5\" fill=\"#FAF6EE\" stroke=\"#E5A93B\" stroke-width=\"1.8\"/>\n      <line x1=\"-1.5\" y1=\"9\" x2=\"1.5\" y2=\"9\" stroke=\"#E5A93B\" stroke-width=\"1.8\"/>\n      <circle cx=\"-6\" cy=\"9\" r=\"1.9\" fill=\"#221D1A\"/>\n      <circle cx=\"7\" cy=\"9\" r=\"1.9\" fill=\"#221D1A\"/>\n      <!-- 嘴巴 -->\n      <path d=\"M-3 19.5 Q0 22 3 19.5\" stroke=\"#3B2420\" stroke-width=\"1.5\" stroke-linecap=\"round\" fill=\"none\"/>\n    </g>\n  \n            </svg>\n          </div>\n\n          <!-- 无声纸面翻翻页机关（Lift-the-Flap） -->\n          <div class=\"pc-flaps-row\">\n            <button type=\"button\" class=\"paper-flap-btn\" data-interactive data-flap aria-expanded=\"false\">\n              <div class=\"flap-card\">\n                <div class=\"flap-under pc-flap-under\">\n                  <strong>井盖下的秘密分工</strong>\n                  蓝管送干净自来水，黄管铺着光纤与燃气；最底下还有防暴雨的雨水大管道！\n                  <span class=\"flap-close-hint\">点按可合上纸窗 ↩</span>\n                </div>\n                <div class=\"flap-cover pc-flap-cover is-teal\">\n                  <span class=\"pc-flap-title\"><span>掀开铸铁井盖</span><span>↗</span></span>\n                  <span class=\"pc-flap-cue\">点击翻开看看管道里流着什么</span>\n                </div>\n              </div>\n            </button>\n\n            <button type=\"button\" class=\"paper-flap-btn\" data-interactive data-flap aria-expanded=\"false\">\n              <div class=\"flap-card\">\n                <div class=\"flap-under pc-flap-under\">\n                  <strong>蚂蚁也会“种蘑菇”</strong>\n                  切叶蚁把树叶搬进深层房间发酵，专门种出甜甜的真菌给蚁宝宝当饭吃！\n                  <span class=\"flap-close-hint\">点按可合上纸窗 ↩</span>\n                </div>\n                <div class=\"flap-cover pc-flap-cover\">\n                  <span class=\"pc-flap-title\"><span>掀开蚁穴土门</span><span>↗</span></span>\n                  <span class=\"pc-flap-cue\">点击偷看地下 40 间房的秘密</span>\n                </div>\n              </div>\n            </button>\n          </div>\n\n          <div class=\"page-folio\">\n            <span>试着点击上方两扇纸窗</span>\n            <span>03</span>\n          </div>\n        </div>\n      "}, {"density": "soft", "className": "page-papercut", "label": "第 4 页：地下 25 米的钢铁巨龙", "html": "\n        <div class=\"page-canvas\">\n          <span class=\"pc-depth-pill is-deep\">地下 20 米 → 50 米</span>\n          <h2 class=\"pc-heading\">轰隆隆！钢铁巨龙从岩石里穿过</h2>\n\n          <p class=\"pc-body\">\n            爬过泥土层，岩壁突然变得像铁一样硬。远处传来一阵低沉的呼啸——原来我们来到了 <span class=\"pc-highlight\">-25 米</span> 的地铁<ruby>隧<rt>suì</rt></ruby><ruby>道<rt>dào</rt></ruby>！\n          </p>\n          <p class=\"pc-body\">\n            这么圆的通道可不是靠铁锹挖的，而是由比三层楼还高的巨型机械<ruby>盾<rt>dùn</rt></ruby><ruby>构<rt>gòu</rt></ruby><ruby>机<rt>jī</rt></ruby>像超级蚯蚓一样，一边咬碎岩石，一边给隧道贴上坚固的水泥盔甲。\n          </p>\n\n          <!-- 地铁剖面剪纸插画 -->\n          <div class=\"pc-scene-box popup-elevate\">\n            <svg class=\"pc-scene-svg\" viewBox=\"0 0 418 260\" role=\"img\" aria-label=\"地下25米圆形盾构隧道与飞驰的青色地铁列车剪纸剖面\">\n              <rect width=\"418\" height=\"260\" fill=\"#3B4B61\"/>\n              <!-- 岩层剪纸条纹 -->\n              <path d=\"M0 58 Q140 42 290 66 T418 52 L418 260 L0 260 Z\" fill=\"#2D3A4D\" filter=\"url(#cut-shadow-md)\"/>\n              <path d=\"M0 198 Q180 182 320 205 T418 192 L418 260 L0 260 Z\" fill=\"#202B3B\" filter=\"url(#cut-shadow-md)\"/>\n\n              <!-- 隧道管片背景 -->\n              <rect x=\"0\" y=\"90\" width=\"418\" height=\"104\" fill=\"#18212E\"/>\n              <g stroke=\"#394B63\" stroke-width=\"2\" opacity=\"0.65\">\n                <line x1=\"48\" y1=\"90\" x2=\"48\" y2=\"194\"/>\n                <line x1=\"118\" y1=\"90\" x2=\"118\" y2=\"194\"/>\n                <line x1=\"188\" y1=\"90\" x2=\"188\" y2=\"194\"/>\n                <line x1=\"258\" y1=\"90\" x2=\"258\" y2=\"194\"/>\n                <line x1=\"328\" y1=\"90\" x2=\"328\" y2=\"194\"/>\n                <line x1=\"398\" y1=\"90\" x2=\"398\" y2=\"194\"/>\n              </g>\n              <!-- 隧道顶部照明灯 -->\n              <g fill=\"#FFE885\">\n                <rect x=\"64\" y=\"96\" width=\"24\" height=\"4\" rx=\"2\"/>\n                <rect x=\"174\" y=\"96\" width=\"24\" height=\"4\" rx=\"2\"/>\n                <rect x=\"284\" y=\"96\" width=\"24\" height=\"4\" rx=\"2\"/>\n              </g>\n\n              <!-- 动效地铁列车 -->\n              <g class=\"anim-metro\" filter=\"url(#cut-shadow-md)\">\n                <!-- 车身主体 -->\n                <path d=\"M52 120 H340 C362 120 374 138 378 164 V176 H52 Z\" fill=\"#F2EFE8\"/>\n                <path d=\"M52 152 H376 V164 H52 Z\" fill=\"#2F8F83\"/>\n                <path d=\"M52 164 H378 V176 H52 Z\" fill=\"#E5A93B\"/>\n                <!-- 车窗 -->\n                <rect x=\"74\" y=\"128\" width=\"44\" height=\"20\" rx=\"4\" fill=\"#283A4E\"/>\n                <rect x=\"132\" y=\"128\" width=\"44\" height=\"20\" rx=\"4\" fill=\"#283A4E\"/>\n                <rect x=\"190\" y=\"128\" width=\"44\" height=\"20\" rx=\"4\" fill=\"#283A4E\"/>\n                <rect x=\"248\" y=\"128\" width=\"44\" height=\"20\" rx=\"4\" fill=\"#283A4E\"/>\n                <!-- 车头驾驶窗与前灯 -->\n                <path d=\"M308 128 H344 C354 128 361 138 364 148 H308 Z\" fill=\"#1D2B3A\"/>\n                <circle cx=\"366\" cy=\"164\" r=\"5\" fill=\"#FFF3A8\"/>\n                <!-- 车轮 -->\n                <circle cx=\"104\" cy=\"180\" r=\"9\" fill=\"#3E4B5C\" stroke=\"#18212E\" stroke-width=\"3\"/>\n                <circle cx=\"206\" cy=\"180\" r=\"9\" fill=\"#3E4B5C\" stroke=\"#18212E\" stroke-width=\"3\"/>\n                <circle cx=\"320\" cy=\"180\" r=\"9\" fill=\"#3E4B5C\" stroke=\"#18212E\" stroke-width=\"3\"/>\n              </g>\n\n              <!-- 轨道枕木 -->\n              <rect x=\"0\" y=\"187\" width=\"418\" height=\"7\" fill=\"#5D6A7B\"/>\n\n              <!-- 对比小标签 -->\n              <g filter=\"url(#cut-shadow-sm)\">\n                <rect x=\"18\" y=\"18\" width=\"212\" height=\"46\" rx=\"8\" fill=\"#FAF6EE\"/>\n                <text x=\"30\" y=\"37\" font-size=\"11.5\" font-weight=\"800\" fill=\"#1F262A\">为什么地铁要挖这么深？</text>\n                <text x=\"30\" y=\"54\" font-size=\"10.5\" fill=\"#544B42\">避开楼房地基，且岩层能吸收震动！</text>\n              </g>\n            </svg>\n          </div>\n\n          <div class=\"page-folio\">\n            <span>地下 100 米的秘密</span>\n            <span>04</span>\n          </div>\n        </div>\n      "}, {"density": "soft", "className": "page-papercut", "label": "第 5 页：地下 100 米溶洞与头灯探照机关", "html": "\n        <div class=\"page-canvas\">\n          <span class=\"pc-depth-pill is-deep\">地下 60 米 → 100 米 · 溶洞终点站</span>\n          <h2 class=\"pc-heading\">漆黑岩壁里的亿年时光胶囊</h2>\n\n          <p class=\"pc-body\">\n            终于抵达地下 <span class=\"pc-highlight\">100 米</span>！水滴花了十万年，把石灰岩雕刻成发光的<ruby>钟<rt>zhōng</rt></ruby><ruby>乳<rt>rǔ</rt></ruby><ruby>石<rt>shí</rt></ruby>。打开阿土的头灯，照亮岩壁上沉睡的古老海螺<ruby>菊<rt>jú</rt></ruby><ruby>石<rt>shí</rt></ruby>化石吧！\n          </p>\n\n          <div class=\"pc-scene-box\" data-cave-stage>\n            <svg class=\"pc-scene-svg\" viewBox=\"0 0 418 320\" role=\"img\" aria-label=\"地下100米钟乳石溶洞、蓝色地下河、阿土与米粒，开启头灯可照亮隐藏菊石与古蕨类化石\">\n              <!-- 深邃溶洞背景 -->\n              <rect width=\"418\" height=\"320\" fill=\"#141D2B\"/>\n              <!-- 溶洞岩石拱顶剪纸 -->\n              <path d=\"M0 0 H418 V86 L392 52 L364 114 L334 46 L296 98 L254 40 L210 88 L174 36 L124 94 L82 48 L36 106 L0 64 Z\" fill=\"#2B394F\" filter=\"url(#cut-shadow-lg)\"/>\n              <path d=\"M0 0 H418 V52 L380 34 L340 72 L288 30 L236 66 L186 24 L132 62 L74 28 L0 56 Z\" fill=\"#3B4D68\" filter=\"url(#cut-shadow-md)\"/>\n\n              <!-- 右侧岩壁（头灯照射目标区域） -->\n              <path d=\"M230 98 Q264 166 250 264 L418 264 L418 82 Z\" fill=\"#233044\" filter=\"url(#cut-shadow-md)\"/>\n\n              <!-- 头灯光束锥（点击下方按钮点亮！） -->\n              <polygon class=\"pc-beam-cone\" points=\"118,162 414,88 414,256 112,184\" fill=\"url(#headlamp-beam)\"/>\n\n              <!-- 隐藏在岩壁上的化石群（开灯后清晰显现！） -->\n              <g class=\"pc-fossil-reveal\">\n                <!-- 巨型菊石螺旋化石 -->\n                <g transform=\"translate(324, 152)\">\n                  <circle cx=\"0\" cy=\"0\" r=\"34\" fill=\"#34455E\" stroke=\"#F0CA73\" stroke-width=\"2.5\"/>\n                  <path d=\"M0 0 m-24 0 a24 24 0 1 1 42 15 a16 16 0 1 1 -28 -10 a9 9 0 1 1 14 5\" fill=\"none\" stroke=\"#F6DC97\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n                  <line x1=\"0\" y1=\"0\" x2=\"24\" y2=\"-8\" stroke=\"#F0CA73\" stroke-width=\"1.4\" opacity=\"0.6\"/>\n                  <line x1=\"0\" y1=\"0\" x2=\"-18\" y2=\"18\" stroke=\"#F0CA73\" stroke-width=\"1.4\" opacity=\"0.6\"/>\n                  <text x=\"-38\" y=\"52\" font-size=\"11\" font-weight=\"700\" fill=\"#FFE89E\">菊石化石 · 约 1.5 亿年前</text>\n                </g>\n                <!-- 远古蕨叶印痕 -->\n                <g transform=\"translate(274, 218)\" stroke=\"#9DE5D8\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\">\n                  <path d=\"M0 24 Q14 8 28 -10\"/>\n                  <path d=\"M8 14 L2 4 M14 8 L26 8 M18 2 L12 -8 M22 -3 L34 -2\"/>\n                </g>\n              </g>\n\n              <!-- 左侧石台与地下暗河 -->\n              <path d=\"M0 236 Q128 228 192 248 L226 320 L0 320 Z\" fill=\"#35465E\" filter=\"url(#cut-shadow-md)\"/>\n              <path d=\"M180 264 Q260 254 340 266 T418 260 L418 320 L180 320 Z\" fill=\"url(#cave-water)\"/>\n              <path d=\"M214 282 Q244 277 274 282 M310 294 Q346 289 382 294\" stroke=\"#B6F4FA\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\"0.65\" fill=\"none\"/>\n\n              <!-- 主角阿土 + 鼹鼠米粒 -->\n              \n    <g transform=\"translate(96, 158) scale(0.96)\" filter=\"url(#cut-shadow-sm)\">\n      <!-- 红色小背包 -->\n      <rect x=\"-24\" y=\"38\" width=\"14\" height=\"24\" rx=\"5\" fill=\"#C94B38\"/>\n      <rect x=\"-22\" y=\"42\" width=\"10\" height=\"7\" rx=\"2\" fill=\"#E66955\"/>\n      <!-- 双腿与雨靴 -->\n      <rect x=\"-12\" y=\"64\" width=\"9\" height=\"19\" rx=\"4\" fill=\"#234857\"/>\n      <rect x=\"3\" y=\"64\" width=\"9\" height=\"19\" rx=\"4\" fill=\"#234857\"/>\n      <path d=\"M-14 80 H-1 V87 Q-1 90 -5 90 H-13 Q-16 90 -14 80Z\" fill=\"#C94B38\"/>\n      <path d=\"M1 80 H15 Q17 90 13 90 H3 Q1 90 1 80Z\" fill=\"#C94B38\"/>\n      <!-- 背带裤身体 -->\n      <rect x=\"-15\" y=\"36\" width=\"30\" height=\"32\" rx=\"10\" fill=\"#2F8F83\"/>\n      <rect x=\"-10\" y=\"37\" width=\"20\" height=\"11\" rx=\"3\" fill=\"#FAF2E4\"/>\n      <line x1=\"-8\" y1=\"36\" x2=\"-8\" y2=\"50\" stroke=\"#1E6960\" stroke-width=\"3.2\"/>\n      <line x1=\"8\" y1=\"36\" x2=\"8\" y2=\"50\" stroke=\"#1E6960\" stroke-width=\"3.2\"/>\n      <circle cx=\"-8\" cy=\"49\" r=\"2\" fill=\"#E5A93B\"/>\n      <circle cx=\"8\" cy=\"49\" r=\"2\" fill=\"#E5A93B\"/>\n      <!-- 橙红围巾 -->\n      <path d=\"M-14 35 Q0 42 14 35 L11 42 Q0 47 -11 42 Z\" fill=\"#D96B43\"/>\n      <!-- 左手 -->\n      <path d=\"M-15 44 Q-22 52 -19 62\" stroke=\"#2F8F83\" stroke-width=\"7.5\" stroke-linecap=\"round\" fill=\"none\"/>\n      <circle cx=\"-19\" cy=\"63\" r=\"4.2\" fill=\"#F8C8A2\"/>\n      <!-- 右手（随姿势变化） -->\n      <path d=\"M16 44 Q32 36 42 30\" stroke=\"#2F8F83\" stroke-width=\"8\" stroke-linecap=\"round\" fill=\"none\"/>\n       <circle cx=\"44\" cy=\"29\" r=\"4.5\" fill=\"#F8C8A2\"/>\n      <!-- 棕色齐耳短发后层 -->\n      <path d=\"M-21 15 Q-23 32 -15 34 L15 34 Q23 32 21 15 Z\" fill=\"#4A2F22\"/>\n      <!-- 脸部 -->\n      <circle cx=\"0\" cy=\"18\" r=\"16.5\" fill=\"#F8C8A2\"/>\n      <!-- 刘海 -->\n      <path d=\"M-16 12 Q-8 5 0 11 Q9 5 16 12 L15 4 Q0 -1 -15 4 Z\" fill=\"#4A2F22\"/>\n      <!-- 表情：明亮眼睛 + 腮红 + 好奇微笑 -->\n      <circle cx=\"-5.5\" cy=\"18.5\" r=\"2.3\" fill=\"#231D18\"/>\n      <circle cx=\"6.5\" cy=\"18.5\" r=\"2.3\" fill=\"#231D18\"/>\n      <circle cx=\"-4.8\" cy=\"17.7\" r=\"0.8\" fill=\"#FFFFFF\"/>\n      <circle cx=\"7.2\" cy=\"17.7\" r=\"0.8\" fill=\"#FFFFFF\"/>\n      <ellipse cx=\"-10\" cy=\"22.5\" rx=\"3\" ry=\"1.7\" fill=\"#EA8C7D\" opacity=\"0.65\"/>\n      <ellipse cx=\"10.5\" cy=\"22.5\" rx=\"3\" ry=\"1.7\" fill=\"#EA8C7D\" opacity=\"0.65\"/>\n      <path d=\"M-3 24.5 Q1 28 5 24.5\" stroke=\"#6E3B2B\" stroke-width=\"1.8\" stroke-linecap=\"round\" fill=\"none\"/>\n      <!-- 黄色探险安全帽 + 黄铜头灯 -->\n      <path d=\"M-20 11 C-20 -7 20 -7 20 11 Z\" fill=\"#E5A93B\"/>\n      <rect x=\"-23\" y=\"9\" width=\"46\" height=\"5\" rx=\"2.5\" fill=\"#C98D24\"/>\n      <rect x=\"-20\" y=\"6\" width=\"40\" height=\"3.2\" fill=\"#2E3B4E\"/>\n      <rect x=\"6\" y=\"1\" width=\"12\" height=\"9\" rx=\"3\" fill=\"#2E3B4E\"/>\n      <circle cx=\"15\" cy=\"5.5\" r=\"3.6\" fill=\"#FFF3A8\"/>\n    </g>\n  \n              \n    <g transform=\"translate(162, 204) scale(0.85)\" filter=\"url(#cut-shadow-sm)\">\n      <!-- 绒毛圆身子 -->\n      <ellipse cx=\"0\" cy=\"22\" rx=\"18\" ry=\"20\" fill=\"#5C534E\"/>\n      <ellipse cx=\"0\" cy=\"25\" rx=\"11\" ry=\"12\" fill=\"#8C8078\"/>\n      <!-- 小爪子 -->\n      <ellipse cx=\"-16\" cy=\"24\" rx=\"5.5\" ry=\"4\" fill=\"#F0B19B\" transform=\"rotate(-18 -16 24)\"/>\n      <ellipse cx=\"16\" cy=\"24\" rx=\"5.5\" ry=\"4\" fill=\"#F0B19B\" transform=\"rotate(18 16 24)\"/>\n      <!-- 尖尖粉鼻子 -->\n      <ellipse cx=\"0\" cy=\"14\" rx=\"5\" ry=\"3.5\" fill=\"#F4A599\"/>\n      <circle cx=\"0\" cy=\"12.5\" r=\"2.2\" fill=\"#D46666\"/>\n      <!-- 圆金边眼镜 -->\n      <circle cx=\"-6.5\" cy=\"9\" r=\"5\" fill=\"#FAF6EE\" stroke=\"#E5A93B\" stroke-width=\"1.8\"/>\n      <circle cx=\"6.5\" cy=\"9\" r=\"5\" fill=\"#FAF6EE\" stroke=\"#E5A93B\" stroke-width=\"1.8\"/>\n      <line x1=\"-1.5\" y1=\"9\" x2=\"1.5\" y2=\"9\" stroke=\"#E5A93B\" stroke-width=\"1.8\"/>\n      <circle cx=\"-6\" cy=\"9\" r=\"1.9\" fill=\"#221D1A\"/>\n      <circle cx=\"7\" cy=\"9\" r=\"1.9\" fill=\"#221D1A\"/>\n      <!-- 嘴巴 -->\n      <circle cx=\"0\" cy=\"20\" r=\"2.8\" fill=\"#3B2420\"/>\n    </g>\n  \n            </svg>\n          </div>\n\n          <div class=\"pc-lamp-bar\">\n            <p class=\"pc-lamp-note\" data-lamp-note>岩壁太暗啦，点按头灯按钮照亮亿年前的海洋密码！</p>\n            <button type=\"button\" class=\"pc-lamp-btn\" data-interactive data-lamp-toggle aria-pressed=\"false\">打开头灯</button>\n          </div>\n\n          <div class=\"page-folio\">\n            <span>地下 100 米的秘密</span>\n            <span>05</span>\n          </div>\n        </div>\n      "}, {"density": "hard", "className": "is-back-cover page-papercut-back", "noGrain": true, "label": "封底：剪纸科普风制作档案", "html": "\n        <div class=\"page-canvas\" style=\"padding: 36px 32px 28px;\">\n          <div style=\"text-align: center; margin-top: 24px;\">\n            <svg width=\"110\" height=\"110\" viewBox=\"0 0 110 110\" aria-hidden=\"true\">\n              <circle cx=\"55\" cy=\"55\" r=\"50\" fill=\"#2E3D54\" stroke=\"#E5A93B\" stroke-width=\"2.5\"/>\n              <path d=\"M14 55 Q36 45 55 55 T96 55 A44 44 0 0 1 14 55 Z\" fill=\"#C96A42\"/>\n              <path d=\"M20 72 Q42 64 60 72 T90 72 A44 44 0 0 1 20 72 Z\" fill=\"#359E91\"/>\n              <circle cx=\"55\" cy=\"34\" r=\"10\" fill=\"#FFE885\"/>\n            </svg>\n            <h2 style=\"margin: 16px 0 8px; font-size: 1.35rem; color: #FAF6EE;\">脚下的世界，比想象更精彩</h2>\n            <p style=\"margin: 0 auto; max-width: 320px; font-size: 0.84rem; line-height: 1.7; color: #C5D0DF;\">\n              从 1 米深的蚯蚓花园，到 25 米深的地铁隧道，再到 100 米深的溶洞化石——每一次翻页，都是一场无声却充满触感的地下漫游。\n            </p>\n          </div>\n\n          <div class=\"book-made-by\" style=\"color:#B4C4D8;\">Made by kids-flipbook-maker Skills</div>\n        </div>\n      "}]};
+    const INITIAL_ENGINE = "curl";
+
+    // Built-in generic interactive mechanics (Lift-the-flap works automatically on any [data-flap] button)
+    function bindDefaultMechanics(rootEl) {
+      rootEl.querySelectorAll('[data-flap]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+        });
+      });
+    }
+
+    function runBookMount(rootEl) {
+      bindDefaultMechanics(rootEl);
+      try {
+        const lampBtn = rootEl.querySelector("[data-lamp-toggle]");
+const caveStage = rootEl.querySelector("[data-cave-stage]");
+const lampNote = rootEl.querySelector("[data-lamp-note]");
+if (lampBtn && caveStage && lampNote) {
+  lampBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const nextLit = lampBtn.getAttribute("aria-pressed") !== "true";
+    lampBtn.setAttribute("aria-pressed", String(nextLit));
+    caveStage.classList.toggle("pc-cave-lit", nextLit);
+    lampBtn.textContent = nextLit ? "关闭头灯" : "打开头灯";
+    lampNote.textContent = nextLit
+      ? "哇！发现了 1.5 亿年前的菊石化石——说明这里曾经是一片大海！"
+      : "岩壁太暗啦，点按头灯按钮照亮亿年前的海洋密码！";
+  });
+}
+      } catch (err) {
+        console.error('Book mountScript error:', err);
+      }
+    }
+
+    // Dynamic spread mapping supporting ANY even page count (4, 6, 8, 10, 12, 16...)
+    function buildSpreadStops(totalPages) {
+      const stops = [{ label: '封面', pageIndex: 0 }];
+      for (let p = 1; p < totalPages - 1; p += 2) {
+        const rightNum = Math.min(p + 2, totalPages);
+        stops.push({ label: `第 ${p + 1}–${rightNum} 页`, pageIndex: p });
+      }
+      stops.push({ label: '封底', pageIndex: totalPages - 1 });
+      return stops;
+    }
+
+    function pageToSpreadStep(pageIdx, stops) {
+      if (pageIdx <= 0) return 0;
+      const last = stops[stops.length - 1];
+      if (pageIdx >= last.pageIndex) return stops.length - 1;
+      for (let i = 1; i < stops.length - 1; i++) {
+        if (pageIdx <= stops[i].pageIndex + 1) return i;
+      }
+      return 0;
+    }
+
+    function formatCounter(pageIdx, totalPages) {
+      if (pageIdx <= 0) return `封面 · 1 / ${totalPages}`;
+      if (pageIdx >= totalPages - 1) return `封底 · ${totalPages} / ${totalPages}`;
+      const left = pageIdx % 2 === 1 ? pageIdx + 1 : pageIdx;
+      const right = Math.min(left + 1, totalPages);
+      return `第 ${left}–${right} 页 / 共 ${totalPages} 页`;
+    }
+
+    class StandaloneBookController {
+      constructor(stageEl, onPageChange) {
+        this.stageEl = stageEl;
+        this.onPageChange = onPageChange;
+        this.engine = INITIAL_ENGINE;
+        this.pageFlip = null;
+        this.currentPage = 0;
+        this.pageCount = BOOK_DATA.pages.length;
+        this.stops = buildSpreadStops(this.pageCount);
+        this.hard3d = { flippedCount: 0, totalSheets: 0 };
+        this._cleanups = [];
+      }
+
+      destroy() {
+        this._cleanups.forEach((fn) => fn());
+        this._cleanups = [];
+        if (this.pageFlip) {
+          try { this.pageFlip.destroy(); } catch {}
+          this.pageFlip = null;
+        }
+        this.stageEl.innerHTML = '';
+      }
+
+      mount(engineMode, initialPage = 0) {
+        this.destroy();
+        const useCurl = engineMode === 'curl' && window.St && window.St.PageFlip;
+        this.engine = useCurl ? 'curl' : 'hard3d';
+        if (this.engine === 'curl') {
+          this._mountCurl(initialPage);
+        } else {
+          this._mountHard3D(initialPage);
+        }
+      }
+
+      _computeBookMetrics() {
+        const isPortrait = window.innerWidth < 820;
+        const maxH = Math.max(460, Math.min(860, window.innerHeight - 118));
+        const horizontalChrome = window.innerWidth >= 980 ? 148 : 32;
+        const maxSpreadW = Math.max(320, Math.min(1320, window.innerWidth - horizontalChrome));
+        const maxSingleW = isPortrait ? maxSpreadW : Math.floor(maxSpreadW / 2);
+
+        const scaleByH = maxH / 610;
+        const scaleByW = maxSingleW / 470;
+        const scale = Math.max(0.68, Math.min(scaleByH, scaleByW, 1.42));
+        const singleW = Math.round(470 * scale);
+        const pageH = Math.round(610 * scale);
+        return { isPortrait, scale, singleW, pageH };
+      }
+
+      _buildPageEl(pageDef, idx) {
+        const el = document.createElement('section');
+        el.className = `book-page ${pageDef.className || ''}`.trim();
+        el.dataset.pageIndex = String(idx);
+        el.dataset.density = pageDef.density || (idx === 0 || idx === this.pageCount - 1 ? 'hard' : 'soft');
+        el.setAttribute('aria-label', pageDef.label || `第 ${idx + 1} 页`);
+
+        const scaler = document.createElement('div');
+        scaler.className = 'page-scaler';
+        scaler.innerHTML = pageDef.html;
+        el.appendChild(scaler);
+
+        if (!pageDef.noGrain) {
+          const grain = document.createElement('div');
+          grain.className = 'paper-grain-overlay';
+          grain.setAttribute('aria-hidden', 'true');
+          el.appendChild(grain);
+        }
+        return el;
+      }
+
+      _guardInteractive(rootEl) {
+        const stopIfInteractive = (event) => {
+          if (event.target.closest('button, a, [data-interactive], input, summary')) {
+            event.stopPropagation();
+          }
+        };
+        const pages = rootEl.querySelectorAll('.book-page');
+        pages.forEach((p) => {
+          p.addEventListener('mousedown', stopIfInteractive, false);
+          p.addEventListener('touchstart', stopIfInteractive, false);
+          p.addEventListener('click', stopIfInteractive, false);
+        });
+        this._cleanups.push(() => {
+          pages.forEach((p) => {
+            p.removeEventListener('mousedown', stopIfInteractive, false);
+            p.removeEventListener('touchstart', stopIfInteractive, false);
+            p.removeEventListener('click', stopIfInteractive, false);
+          });
+        });
+      }
+
+      _mountCurl(initialPage) {
+        const { isPortrait, scale, singleW, pageH } = this._computeBookMetrics();
+        this.stageEl.style.setProperty('--book-scale', scale.toFixed(4));
+
+        const host = document.createElement('div');
+        host.className = 'flipbook-host';
+        host.style.width = `${isPortrait ? singleW : singleW * 2}px`;
+        host.style.height = `${pageH}px`;
+
+        const bookEl = document.createElement('div');
+        bookEl.className = 'st-book-root';
+        BOOK_DATA.pages.forEach((p, idx) => bookEl.appendChild(this._buildPageEl(p, idx)));
+
+        host.appendChild(bookEl);
+        this.stageEl.appendChild(host);
+        this._guardInteractive(bookEl);
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        this.pageFlip = new window.St.PageFlip(bookEl, {
+          width: singleW,
+          height: pageH,
+          size: 'fixed',
+          minWidth: 310,
+          maxWidth: 720,
+          minHeight: 400,
+          maxHeight: 920,
+          drawShadow: true,
+          maxShadowOpacity: 0.42,
+          showCover: true,
+          usePortrait: isPortrait,
+          mobileScrollSupport: false,
+          flippingTime: prefersReduced ? 160 : 760,
+          useMouseEvents: true,
+          swipeDistance: 28,
+          clickEventForward: true,
+          showPageCorners: true,
+          disableFlipByClick: false,
+        });
+
+        this.pageFlip.loadFromHTML(bookEl.querySelectorAll('.book-page'));
+        runBookMount(bookEl);
+
+        this.pageFlip.on('flip', (e) => {
+          this.currentPage = e.data;
+          this.onPageChange(this.currentPage);
+        });
+
+        const safeIdx = Math.max(0, Math.min(initialPage, this.pageCount - 1));
+        this.currentPage = safeIdx;
+        if (safeIdx > 0) {
+          requestAnimationFrame(() => { if (this.pageFlip) this.pageFlip.turnToPage(safeIdx); });
+        }
+        this.onPageChange(this.currentPage);
+      }
+
+      _mountHard3D(initialPage) {
+        const { scale } = this._computeBookMetrics();
+        this.stageEl.style.setProperty('--book-scale', scale.toFixed(4));
+
+        const wrap = document.createElement('div');
+        wrap.className = 'hard3d-book-wrap';
+
+        const bookEl = document.createElement('div');
+        bookEl.className = 'hard3d-book';
+
+        const totalSheets = Math.ceil(this.pageCount / 2);
+        const sheets = [];
+
+        for (let s = 0; s < totalSheets; s++) {
+          const frontIdx = s * 2;
+          const backIdx = s * 2 + 1;
+          const sheet = document.createElement('div');
+          sheet.className = 'hard3d-sheet';
+
+          const frontFace = document.createElement('div');
+          frontFace.className = 'sheet-face sheet-front';
+          if (BOOK_DATA.pages[frontIdx]) frontFace.appendChild(this._buildPageEl(BOOK_DATA.pages[frontIdx], frontIdx));
+
+          const backFace = document.createElement('div');
+          backFace.className = 'sheet-face sheet-back';
+          if (BOOK_DATA.pages[backIdx]) backFace.appendChild(this._buildPageEl(BOOK_DATA.pages[backIdx], backIdx));
+
+          sheet.appendChild(frontFace);
+          sheet.appendChild(backFace);
+
+          sheet.addEventListener('click', (e) => {
+            if (e.target.closest('button, a, [data-interactive], input, summary')) return;
+            if (sheet.classList.contains('is-flipped')) this.flipPrev();
+            else this.flipNext();
+          });
+
+          sheets.push(sheet);
+          bookEl.appendChild(sheet);
+        }
+
+        wrap.appendChild(bookEl);
+        this.stageEl.appendChild(wrap);
+        runBookMount(bookEl);
+
+        const initFlipped = initialPage <= 0
+          ? 0
+          : initialPage >= this.pageCount - 1
+            ? totalSheets
+            : Math.ceil(initialPage / 2);
+
+        this.hard3d = {
+          bookEl,
+          sheets,
+          totalSheets,
+          flippedCount: Math.max(0, Math.min(initFlipped, totalSheets)),
+        };
+        this._syncHard3D();
+      }
+
+      _syncHard3D() {
+        const { bookEl, sheets, totalSheets, flippedCount } = this.hard3d;
+        bookEl.classList.toggle('is-front-closed', flippedCount === 0);
+        bookEl.classList.toggle('is-back-closed', flippedCount === totalSheets);
+
+        sheets.forEach((sheet, idx) => {
+          const isFlipped = idx < flippedCount;
+          sheet.classList.toggle('is-flipped', isFlipped);
+          sheet.style.zIndex = String(isFlipped ? idx + 1 : totalSheets - idx + 2);
+        });
+
+        this.currentPage = flippedCount === 0
+          ? 0
+          : flippedCount === totalSheets
+            ? this.pageCount - 1
+            : flippedCount * 2 - 1;
+        this.onPageChange(this.currentPage);
+      }
+
+      flipNext() {
+        if (this.engine === 'curl' && this.pageFlip) this.pageFlip.flipNext('bottom');
+        else if (this.engine === 'hard3d' && this.hard3d.flippedCount < this.hard3d.totalSheets) {
+          this.hard3d.flippedCount += 1;
+          this._syncHard3D();
+        }
+      }
+
+      flipPrev() {
+        if (this.engine === 'curl' && this.pageFlip) this.pageFlip.flipPrev('bottom');
+        else if (this.engine === 'hard3d' && this.hard3d.flippedCount > 0) {
+          this.hard3d.flippedCount -= 1;
+          this._syncHard3D();
+        }
+      }
+
+      goToSpread(stepIdx) {
+        const target = this.stops[stepIdx];
+        if (!target) return;
+        if (this.engine === 'curl' && this.pageFlip) {
+          this.pageFlip.flip(target.pageIndex, 'bottom');
+        } else if (this.engine === 'hard3d') {
+          this.hard3d.flippedCount = Math.max(0, Math.min(stepIdx, this.hard3d.totalSheets));
+          this._syncHard3D();
+        }
+      }
+    }
+
+    // Wire UI
+    const stageEl = document.getElementById('book-stage');
+    const pageDotsEl = document.getElementById('page-dots');
+    const pageCounterEl = document.getElementById('page-counter');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnSidePrev = document.getElementById('btn-side-prev');
+    const btnSideNext = document.getElementById('btn-side-next');
+    const btnPinyin = document.getElementById('btn-pinyin');
+    const btnMotion = document.getElementById('btn-motion-toggle');
+    const motionLabel = document.getElementById('motion-label');
+    const iconPause = btnMotion.querySelector('.icon-pause');
+    const iconPlay = btnMotion.querySelector('.icon-play');
+    const btnPrint = document.getElementById('btn-print');
+    const printContainer = document.getElementById('print-export-container');
+
+    const totalPages = BOOK_DATA.pages.length;
+    const stops = buildSpreadStops(totalPages);
+
+    function updateNav(pageIdx) {
+      pageCounterEl.textContent = formatCounter(pageIdx, totalPages);
+      const atStart = pageIdx <= 0;
+      const atEnd = pageIdx >= totalPages - 1;
+      btnPrev.disabled = atStart;
+      btnSidePrev.disabled = atStart;
+      btnNext.disabled = atEnd;
+      btnSideNext.disabled = atEnd;
+
+      const activeStep = pageToSpreadStep(pageIdx, stops);
+      pageDotsEl.querySelectorAll('.page-dot').forEach((dot, idx) => {
+        dot.classList.toggle('is-current', idx === activeStep);
+        dot.setAttribute('aria-current', idx === activeStep ? 'step' : 'false');
+      });
+    }
+
+    const controller = new StandaloneBookController(stageEl, updateNav);
+
+    // Render spread dots
+    stops.forEach((stop, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'page-dot';
+      dot.setAttribute('aria-label', `跳转到${stop.label}`);
+      dot.addEventListener('click', () => controller.goToSpread(idx));
+      pageDotsEl.appendChild(dot);
+    });
+
+    btnPrev.addEventListener('click', () => controller.flipPrev());
+    btnSidePrev.addEventListener('click', () => controller.flipPrev());
+    btnNext.addEventListener('click', () => controller.flipNext());
+    btnSideNext.addEventListener('click', () => controller.flipNext());
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); controller.flipNext(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); controller.flipPrev(); }
+    });
+
+    // Optional engine switcher
+    const engineBtns = Array.from(document.querySelectorAll('[data-engine]'));
+    engineBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.engine;
+        if (!mode || mode === controller.engine) return;
+        engineBtns.forEach((b) => {
+          const on = b.dataset.engine === mode;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        controller.mount(mode, controller.currentPage);
+      });
+    });
+
+    // Pinyin toggle
+    if (btnPinyin) {
+      btnPinyin.addEventListener('click', () => {
+        const nextOn = document.body.dataset.pinyin !== 'on';
+        document.body.dataset.pinyin = nextOn ? 'on' : 'off';
+        btnPinyin.setAttribute('aria-pressed', String(nextOn));
+      });
+    }
+
+    // Motion pause/play
+    btnMotion.addEventListener('click', () => {
+      const nextPaused = document.body.dataset.motion !== 'paused';
+      document.body.dataset.motion = nextPaused ? 'paused' : 'running';
+      motionLabel.textContent = nextPaused ? '恢复动效' : '暂停动效';
+      btnMotion.setAttribute('aria-label', nextPaused ? '恢复页内微动效' : '暂停页内微动效');
+      iconPause.hidden = nextPaused;
+      iconPlay.hidden = !nextPaused;
+    });
+
+    // Print / Export PDF builder (clones live rendered pages including Rough.js SVGs)
+    function preparePrintPages() {
+      printContainer.innerHTML = '';
+      const livePages = Array.from(stageEl.querySelectorAll('.book-page'))
+        .sort((a, b) => Number(a.dataset.pageIndex) - Number(b.dataset.pageIndex));
+      livePages.forEach((p) => {
+        const clone = p.cloneNode(true);
+        clone.removeAttribute('style');
+        printContainer.appendChild(clone);
+      });
+    }
+
+    window.addEventListener('beforeprint', preparePrintPages);
+    window.addEventListener('afterprint', () => { printContainer.innerHTML = ''; });
+    btnPrint.addEventListener('click', () => {
+      preparePrintPages();
+      window.print();
+    });
+
+    // Responsive remount on viewport/container resize for both engines
+    let resizeTimer = null;
+    let lastDeskW = 0;
+    let lastDeskH = 0;
+    const deskEl = document.querySelector('.reading-desk');
+    const scheduleRefit = () => {
+      const w = deskEl ? deskEl.clientWidth : window.innerWidth;
+      const h = deskEl ? deskEl.clientHeight : window.innerHeight;
+      if (Math.abs(w - lastDeskW) < 16 && Math.abs(h - lastDeskH) < 16) return;
+      lastDeskW = w;
+      lastDeskH = h;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        controller.mount(controller.engine, controller.currentPage);
+      }, 120);
+    };
+    window.addEventListener('resize', scheduleRefit);
+    if (window.ResizeObserver && deskEl) {
+      new ResizeObserver(scheduleRefit).observe(deskEl);
+    }
+
+    lastDeskW = deskEl ? deskEl.clientWidth : window.innerWidth;
+    lastDeskH = deskEl ? deskEl.clientHeight : window.innerHeight;
+    controller.mount(INITIAL_ENGINE, 0);
+  })();
+  </script>
+</body>
+</html>

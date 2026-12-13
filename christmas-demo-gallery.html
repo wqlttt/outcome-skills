@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>圣诞互动 Skills 展厅 · 5 合 1 实时定制 Demo</title>
+<style>
+  :root {
+    --bg: #0c1613;
+    --surface: #13231e;
+    --surface-2: #192d27;
+    --border: rgba(232, 197, 116, 0.2);
+    --border-strong: rgba(232, 197, 116, 0.45);
+    --gold: #e8c574;
+    --gold-soft: #f5dfaa;
+    --crimson: #b5343f;
+    --text: #f6efe2;
+    --muted: rgba(246, 239, 226, 0.68);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --font-serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    overflow: hidden;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    width: 100%;
+  }
+
+  /* Header studio bar */
+  .studio-header {
+    flex: 0 0 auto;
+    background: linear-gradient(180deg, #13241f 0%, #0e1b17 100%);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    z-index: 20;
+  }
+
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 16px;
+    border-bottom: 1px solid rgba(232, 197, 116, 0.1);
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .brand-emblem {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: radial-gradient(circle at 30% 25%, #f5dfaa 0%, #cfa14a 55%, #8a5e1d 100%);
+    color: #1a1207;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    box-shadow: 0 2px 10px rgba(232, 197, 116, 0.28);
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand-title {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold-soft);
+    letter-spacing: 0.04em;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* 4 Skill tabs */
+  .skill-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 2px;
+  }
+
+  .skill-tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 140ms var(--ease-out);
+  }
+
+  .tab-btn:hover {
+    background: rgba(232, 197, 116, 0.12);
+    color: var(--text);
+  }
+
+  .tab-btn:active {
+    transform: scale(0.97);
+  }
+
+  .tab-btn:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .tab-btn[aria-selected="true"] {
+    background: linear-gradient(135deg, rgba(232, 197, 116, 0.24), rgba(181, 52, 63, 0.24));
+    border-color: var(--border-strong);
+    color: var(--gold-soft);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  }
+
+  .tab-badge {
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(232, 197, 116, 0.16);
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .action-link, .action-btn {
+    appearance: none;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--gold-soft);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 140ms var(--ease-out);
+  }
+
+  .action-link:hover, .action-btn:hover {
+    background: rgba(232, 197, 116, 0.14);
+    border-color: var(--border-strong);
+  }
+
+  .action-link:active, .action-btn:active {
+    transform: scale(0.97);
+  }
+
+  .action-link:focus-visible, .action-btn:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  /* Personalization & Theme control row */
+  .controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 16px;
+    background: rgba(8, 15, 13, 0.55);
+    flex-wrap: wrap;
+  }
+
+  .controls-row.is-collapsed {
+    display: none;
+  }
+
+  .personalize-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .group-label {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .field {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0 8px;
+    height: 29px;
+    transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+  }
+
+  .field:focus-within {
+    border-color: var(--gold);
+    background: rgba(232, 197, 116, 0.08);
+  }
+
+  .field label {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-right: 6px;
+    white-space: nowrap;
+  }
+
+  .field input {
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    width: 74px;
+    outline: none;
+  }
+
+  .field input#input-monogram {
+    width: 44px;
+    text-transform: uppercase;
+  }
+
+  .presets {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .preset-chip {
+    appearance: none;
+    border: 1px solid rgba(232, 197, 116, 0.18);
+    background: transparent;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 140ms var(--ease-out);
+  }
+
+  .preset-chip:hover {
+    background: rgba(232, 197, 116, 0.12);
+    color: var(--gold-soft);
+    border-color: var(--border-strong);
+  }
+
+  .preset-chip:active { transform: scale(0.96); }
+  .preset-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  .theme-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .theme-pills {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .theme-pill {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11.5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 140ms var(--ease-out);
+  }
+
+  .theme-pill:hover { color: var(--text); }
+  .theme-pill:active { transform: scale(0.96); }
+  .theme-pill:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  .theme-pill[aria-pressed="true"] {
+    background: var(--gold);
+    color: #1b1307;
+    font-weight: 600;
+  }
+
+  /* Stage */
+  .stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    background: #09120f;
+  }
+
+  .demo-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+    background: #09120f;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms var(--ease-out);
+  }
+
+  .demo-frame.is-active {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 2;
+  }
+
+  .live-toast {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    background: rgba(19, 36, 31, 0.94);
+    border: 1px solid var(--border-strong);
+    color: var(--gold-soft);
+    font-size: 12px;
+    padding: 8px 13px;
+    border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    z-index: 40;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+  }
+
+  .live-toast.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tab-btn, .action-link, .action-btn, .preset-chip, .theme-pill, .demo-frame, .live-toast {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .brand-sub { display: none; }
+    .top-row { padding: 7px 10px; gap: 8px; }
+    .controls-row { padding: 6px 10px; gap: 8px; }
+    .field input { width: 58px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="studio-header">
+    <div class="top-row">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">✦</div>
+        <div class="brand-text">
+          <span class="brand-title">圣诞互动 Skills 工坊</span>
+          <span class="brand-sub">5 套零生图单文件离线 HTML 成品 · 支持实时署名与换图自克隆导出</span>
+        </div>
+      </div>
+
+      <nav class="skill-tabs" role="tablist" aria-label="选择圣诞互动 Skill Demo">
+        <button type="button" class="tab-btn" role="tab" id="tab-popup" aria-selected="true" data-skill="popup">
+          <span>立体弹窗贺卡</span>
+          <span class="tab-badge">八音盒</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-advent" aria-selected="false" data-skill="advent">
+          <span>倒数盲盒日历</span>
+          <span class="tab-badge">12窗</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-globe" aria-selected="false" data-skill="globe">
+          <span>掌心雪景水晶球</span>
+          <span class="tab-badge">摇雪</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-letter" aria-selected="false" data-skill="letter">
+          <span>火漆密信与车票</span>
+          <span class="tab-badge">烤墨</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-tree" aria-selected="false" data-skill="tree">
+          <span>3D 星光圣诞树</span>
+          <span class="tab-badge">Three.js</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="action-btn" id="btn-toggle-bar" aria-expanded="true">收起定制栏</button>
+        <a class="action-link" id="link-standalone" href="./skills/xmas-popup-card-maker/examples/dist/demo.html" target="_blank" rel="noopener">独立窗口打开 ↗</a>
+      </div>
+    </div>
+
+    <div class="controls-row" id="controls-row">
+      <div class="personalize-group">
+        <span class="group-label">✦ 个人定制</span>
+        <span class="field">
+          <label for="input-to">送给</label>
+          <input id="input-to" type="text" value="小鹿" maxlength="16" placeholder="收件人">
+        </span>
+        <span class="field">
+          <label for="input-from">落款</label>
+          <input id="input-from" type="text" value="阿林" maxlength="16" placeholder="寄件人">
+        </span>
+        <span class="field">
+          <label for="input-monogram">印记</label>
+          <input id="input-monogram" type="text" value="L&amp;A" maxlength="5" placeholder="字母">
+        </span>
+        <div class="presets" aria-label="快速预设对象">
+          <button type="button" class="preset-chip" data-to="小鹿" data-from="阿林" data-monogram="L&amp;A">送恋人</button>
+          <button type="button" class="preset-chip" data-to="妈妈" data-from="宝贝" data-monogram="M">送家人</button>
+          <button type="button" class="preset-chip" data-to="阿泽" data-from="老友小陈" data-monogram="Z">送挚友</button>
+          <button type="button" class="preset-chip" data-to="设计组伙伴" data-from="2026圣诞老人" data-monogram="26">送团队</button>
+        </div>
+      </div>
+
+      <div class="theme-group">
+        <span class="group-label">画风</span>
+        <div class="theme-pills" id="theme-pills" role="group" aria-label="切换当前 Skill 视觉主题"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage" id="stage" aria-live="polite">
+    <iframe class="demo-frame is-active" id="frame-popup" title="圣诞立体弹窗贺卡与手摇八音盒 Demo" src="./skills/xmas-popup-card-maker/examples/dist/demo.html"></iframe>
+    <iframe class="demo-frame" id="frame-advent" title="圣诞倒数盲盒日历 Demo" data-src="./skills/xmas-advent-calendar-maker/examples/dist/demo.html"></iframe>
+    <iframe class="demo-frame" id="frame-globe" title="掌心圣诞雪景水晶球 Demo" data-src="./skills/xmas-snowglobe-maker/examples/dist/demo.html"></iframe>
+    <iframe class="demo-frame" id="frame-letter" title="圣诞火漆密信与极地特快车票 Demo" data-src="./skills/xmas-wax-seal-letter-maker/examples/dist/demo.html"></iframe>
+    <iframe class="demo-frame" id="frame-tree" title="Three.js 3D 星光换图圣诞树 Demo" data-src="./skills/xmas-3d-tree-maker/examples/dist/demo.html"></iframe>
+  </main>
+</div>
+
+<div class="live-toast" id="live-toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const SKILLS = {
+    popup: {
+      id: 'popup',
+      frameId: 'frame-popup',
+      path: './skills/xmas-popup-card-maker/examples/dist/demo.html',
+      themes: [
+        { id: 'victorian', label: '维多利亚烫金' },
+        { id: 'nordic', label: '北欧雪白木刻' },
+        { id: 'gingerbread', label: '姜饼可可手绘' }
+      ],
+      activeTheme: 'victorian'
+    },
+    advent: {
+      id: 'advent',
+      frameId: 'frame-advent',
+      path: './skills/xmas-advent-calendar-maker/examples/dist/demo.html',
+      themes: [
+        { id: 'manor', label: '雪夜老洋房' },
+        { id: 'mahogany', label: '红木百宝格' },
+        { id: 'nordic-wood', label: '北欧松木盒' }
+      ],
+      activeTheme: 'manor'
+    },
+    globe: {
+      id: 'globe',
+      frameId: 'frame-globe',
+      path: './skills/xmas-snowglobe-maker/examples/dist/demo.html',
+      themes: [
+        { id: 'brass', label: '古典黄铜球' },
+        { id: 'felt', label: '温暖毛毡球' },
+        { id: 'aurora', label: '极光星辉球' }
+      ],
+      activeTheme: 'brass'
+    },
+    letter: {
+      id: 'letter',
+      frameId: 'frame-letter',
+      path: './skills/xmas-wax-seal-letter-maker/examples/dist/demo.html',
+      themes: [
+        { id: 'burgundy', label: '酒红火漆信' },
+        { id: 'pine', label: '松林极地信' },
+        { id: 'ivory', label: '暖白炉火信' }
+      ],
+      activeTheme: 'burgundy'
+    },
+    tree: {
+      id: 'tree',
+      frameId: 'frame-tree',
+      path: './skills/xmas-3d-tree-maker/examples/dist/demo.html',
+      themes: [
+        { id: 'starlight', label: '星辉流金' },
+        { id: 'aurora', label: '极光冰蓝' },
+        { id: 'sakura', label: '粉雪玫瑰' },
+        { id: 'emerald', label: '翡翠森夜' },
+        { id: 'nebula', label: '星云幻紫' },
+        { id: 'crimson', label: '炽金圣诞' }
+      ],
+      activeTheme: 'starlight'
+    }
+  };
+
+  let activeSkillKey = 'popup';
+  const loadedFrames = new Set(['popup']);
+
+  const inputTo = document.getElementById('input-to');
+  const inputFrom = document.getElementById('input-from');
+  const inputMonogram = document.getElementById('input-monogram');
+  const themePillsEl = document.getElementById('theme-pills');
+  const linkStandalone = document.getElementById('link-standalone');
+  const controlsRow = document.getElementById('controls-row');
+  const btnToggleBar = document.getElementById('btn-toggle-bar');
+  const toastEl = document.getElementById('live-toast');
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2000);
+  }
+
+  function getPersonalState(skillKey) {
+    const skill = SKILLS[skillKey];
+    return {
+      recipient: (inputTo.value || '').trim() || '小鹿',
+      sender: (inputFrom.value || '').trim() || '阿林',
+      monogram: (inputMonogram.value || '').trim() || 'L',
+      theme: skill.activeTheme
+    };
+  }
+
+  function buildUrl(skillKey) {
+    const skill = SKILLS[skillKey];
+    const st = getPersonalState(skillKey);
+    const params = new URLSearchParams({
+      to: st.recipient,
+      from: st.sender,
+      monogram: st.monogram,
+      theme: st.theme
+    });
+    return `${skill.path}?${params.toString()}`;
+  }
+
+  function postPersonalizeToFrame(skillKey) {
+    const skill = SKILLS[skillKey];
+    const frame = document.getElementById(skill.frameId);
+    if (!frame || !frame.contentWindow || !loadedFrames.has(skillKey)) return;
+    const st = getPersonalState(skillKey);
+    try {
+      frame.contentWindow.postMessage({
+        type: 'xmas-personalize',
+        recipient: st.recipient,
+        sender: st.sender,
+        monogram: st.monogram,
+        theme: st.theme
+      }, '*');
+    } catch (_) {
+      // ignore cross-origin restriction if any
+    }
+  }
+
+  function updateStandaloneLink() {
+    linkStandalone.href = buildUrl(activeSkillKey);
+  }
+
+  function broadcastAll() {
+    Object.keys(SKILLS).forEach((k) => postPersonalizeToFrame(k));
+    updateStandaloneLink();
+  }
+
+  function renderThemePills() {
+    const skill = SKILLS[activeSkillKey];
+    themePillsEl.textContent = '';
+    skill.themes.forEach((t) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'theme-pill';
+      btn.textContent = t.label;
+      btn.setAttribute('aria-pressed', String(skill.activeTheme === t.id));
+      btn.addEventListener('click', () => {
+        skill.activeTheme = t.id;
+        renderThemePills();
+        postPersonalizeToFrame(activeSkillKey);
+        updateStandaloneLink();
+        showToast(`已切换画风：${t.label}`);
+      });
+      themePillsEl.appendChild(btn);
+    });
+  }
+
+  function switchSkill(skillKey) {
+    if (!SKILLS[skillKey]) return;
+    activeSkillKey = skillKey;
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.setAttribute('aria-selected', String(btn.dataset.skill === skillKey));
+    });
+
+    Object.values(SKILLS).forEach((skill) => {
+      const frame = document.getElementById(skill.frameId);
+      const isCurrent = skill.id === skillKey;
+      frame.classList.toggle('is-active', isCurrent);
+      if (isCurrent && !loadedFrames.has(skill.id)) {
+        frame.src = buildUrl(skill.id);
+        loadedFrames.add(skill.id);
+      }
+    });
+
+    renderThemePills();
+    postPersonalizeToFrame(skillKey);
+    updateStandaloneLink();
+  }
+
+  // Re-sync personalization when any iframe finishes loading
+  Object.values(SKILLS).forEach((skill) => {
+    const frame = document.getElementById(skill.frameId);
+    frame.addEventListener('load', () => {
+      loadedFrames.add(skill.id);
+      postPersonalizeToFrame(skill.id);
+    });
+  });
+
+  // Tab clicks
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => switchSkill(btn.dataset.skill));
+  });
+
+  // Live typing sync (debounced minimally for crisp typing)
+  let syncTimer = null;
+  function scheduleBroadcast() {
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => {
+      broadcastAll();
+    }, 90);
+  }
+
+  [inputTo, inputFrom, inputMonogram].forEach((el) => {
+    el.addEventListener('input', scheduleBroadcast);
+  });
+
+  // Preset chips
+  document.querySelectorAll('.preset-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      inputTo.value = chip.dataset.to || '小鹿';
+      inputFrom.value = chip.dataset.from || '阿林';
+      inputMonogram.value = chip.dataset.monogram || 'L';
+      broadcastAll();
+      showToast(`已切换为「送给 ${inputTo.value}」`);
+    });
+  });
+
+  // Collapse/expand bar for max immersion
+  btnToggleBar.addEventListener('click', () => {
+    const collapsed = controlsRow.classList.toggle('is-collapsed');
+    btnToggleBar.setAttribute('aria-expanded', String(!collapsed));
+    btnToggleBar.textContent = collapsed ? '展开定制栏' : '收起定制栏';
+  });
+
+  // Initialize
+  renderThemePills();
+  updateStandaloneLink();
+})();
+</script>
+</body>
+</html>

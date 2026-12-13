@@ -1,0 +1,212 @@
+{
+  "id": "xiaolu-2026-xmas-advent",
+  "year": 2026,
+  "title": "2026 圣诞倒数盲盒",
+  "subtitle": "来自 {sender} 的 12 份冬日心意 · 推开每扇亮灯的小窗",
+  "theme": "manor",
+  "recipient": "小鹿",
+  "sender": "阿林",
+  "monogram": "L",
+  "unlockAllByDefault": true,
+  "decemberStartDay": 1,
+  "doors": [
+    {
+      "day": 1,
+      "dateLabel": "12月1日",
+      "motif": "holly",
+      "mechanic": "tear",
+      "type": "memory",
+      "content": {
+        "title": "鼓楼初雪与糖炒栗子",
+        "date": "2026.01.18",
+        "location": "鼓楼东大街 · 傍晚六点半",
+        "scene": "snow-walk",
+        "caption": "雪落在围巾上，手心却一直滚烫",
+        "body": "今年第一场大雪来得毫无防备，街灯刚亮起来，整个胡同就被照成暖金色。{recipient}一边喊着好冷，一边把刚出锅的糖炒栗子硬塞进{sender}的大衣口袋里。其实那天晚上我偷偷记下了一个愿望：以后每一个下雪天，都要一起慢慢走回家。"
+      }
+    },
+    {
+      "day": 2,
+      "dateLabel": "12月2日",
+      "motif": "cocoa",
+      "mechanic": "scratch",
+      "type": "coupon",
+      "content": {
+        "title": "热红酒微醺夜兑换券",
+        "subtitle": "肉桂橙皮慢炖 + 老电影连映两部",
+        "description": "凭此券随时召唤{sender}切好甜橙与苹果、放入肉桂和丁香，慢火煮一锅香气扑鼻的热红酒；沙发、毛毯和{recipient}钦点的两部冬日电影全部就位。",
+        "validity": "永久有效 · 随时核销 · 可无限续杯",
+        "code": "XMAS-2026-02",
+        "stampText": "已核销 · 永久有效",
+        "icon": "cocoa"
+      }
+    },
+    {
+      "day": 3,
+      "dateLabel": "12月3日",
+      "motif": "sleigh",
+      "mechanic": "shutter",
+      "type": "riddle",
+      "content": {
+        "title": "雪夜铃铛小猜谜",
+        "question": "它没有炉火，却总能在零下的夜晚把指尖捂热；顶着一层松软的“白雪”，轻轻吹一口气就会飘出甜甜的冬日香气。它是什么？",
+        "options": [
+          "一杯飘着烤棉花糖的热可可",
+          "屋檐下会发光的冰棱风铃",
+          "圣诞袜里藏着的松木香薰"
+        ],
+        "answerIndex": 0,
+        "hint": "提示：捧在手里暖呼呼的，喝完嘴角还会沾到一点奶泡哦～",
+        "explanation": "叮咚，{recipient}答对啦！就像这杯棉花糖热可可一样，愿你整个冬天都有触手可及的甜与暖。"
+      }
+    },
+    {
+      "day": 4,
+      "dateLabel": "12月4日",
+      "motif": "mitten",
+      "mechanic": "tear",
+      "type": "coupon",
+      "content": {
+        "title": "周末免洗碗特权券",
+        "subtitle": "饭后直接窝进沙发 · 厨房全权托管",
+        "description": "本券授予{recipient}至高无上的“饭后躺平权”！从刷锅洗碗到擦灶台倒垃圾，全部由{sender}愉快承包，顺便附赠一杯温热柚子茶送到手边。",
+        "validity": "永久有效 · 任意周末生效",
+        "code": "XMAS-2026-04",
+        "stampText": "已核销 · 永久有效",
+        "icon": "mitten"
+      }
+    },
+    {
+      "day": 5,
+      "dateLabel": "12月5日",
+      "motif": "star",
+      "mechanic": "scratch",
+      "type": "whisper",
+      "content": {
+        "title": "冬夜的秘密偏爱",
+        "quote": "世界很大、冬天很长，但只要想到灯火阑珊处有你并肩走着，凛冽的北风也就变成了温柔的背景音。",
+        "postscript": "P.S. 谢谢{recipient}这一年所有的耐心、笑声和毫无保留的信任。圣诞季快乐。—— {sender}"
+      }
+    },
+    {
+      "day": 6,
+      "dateLabel": "12月6日",
+      "motif": "deer",
+      "mechanic": "shutter",
+      "type": "memory",
+      "content": {
+        "title": "凌晨零点的热气铜锅",
+        "date": "2026.05.22",
+        "location": "街角老火锅馆 · 靠窗 3 号桌",
+        "scene": "hotpot-night",
+        "caption": "加班后的第一口麻酱，瞬间把疲惫清零",
+        "body": "记得那晚雨下得很大，我们两个都忙到很晚才汇合。玻璃窗被锅里升腾的白雾蒙得朦朦胧胧，{recipient}抢着帮{sender}涮第一筷嫩牛肉，笑着说“今天辛苦啦”。那一刻突然觉得，再普通的夜晚，和你一起吃顿热饭就是节日的模样。"
+      }
+    },
+    {
+      "day": 7,
+      "dateLabel": "12月7日",
+      "motif": "wreath",
+      "mechanic": "tear",
+      "type": "riddle",
+      "content": {
+        "title": "森林邮局的加密明信片",
+        "question": "冬天所有树叶都悄悄睡去，只有它依然披着深绿外衣，挂满金色星星、红果子和叮当铃铛，在平安夜守护着大家的愿望。它是谁？",
+        "options": [
+          "屋顶上的红砖烟囱",
+          "客厅角落亮灯的圣诞冷杉树",
+          "挂在门把手上的毛线手套"
+        ],
+        "answerIndex": 1,
+        "hint": "提示：它一年四季都是绿油油的，而且树梢顶端最喜欢戴一颗亮晶晶的星星！",
+        "explanation": "答对啦！据说在圣诞冷杉树下许的愿最灵验，{sender}已经悄悄把{recipient}的名字挂在最高的那根树枝上了。"
+      }
+    },
+    {
+      "day": 8,
+      "dateLabel": "12月8日",
+      "motif": "bell",
+      "mechanic": "scratch",
+      "type": "coupon",
+      "content": {
+        "title": "冬季烤红薯投喂券",
+        "subtitle": "焦糖流蜜红心薯 + 零距离专送上门",
+        "description": "无论外面刮风还是下雪，只要{recipient}想吃一口焦香软糯的烤红薯，立刻盖章召唤{sender}！保证挑最甜最流油的那一只，揣在怀里热腾腾地送到你面前。",
+        "validity": "整个冬天有效 · 随时响应",
+        "code": "XMAS-2026-08",
+        "stampText": "已核销 · 永久有效",
+        "icon": "bell"
+      }
+    },
+    {
+      "day": 9,
+      "dateLabel": "12月9日",
+      "motif": "candle",
+      "mechanic": "shutter",
+      "type": "memory",
+      "content": {
+        "title": "开往海边的秋末晚班列车",
+        "date": "2026.10.19",
+        "location": "K 次列车 · 7 车靠窗双人座",
+        "scene": "midnight-train",
+        "caption": "一副耳机分两边，窗外全是流动的星河",
+        "body": "那趟临时起意的短途旅行，我们一人分了一只耳机，听着同一首歌单看远方的灯火掠过车窗。{recipient}靠在窗边打了个短短的盹，醒来时刚好看见海边第一缕橘粉色的晨光。2026 年最自由的风，就吹在那一天的站台上。"
+      }
+    },
+    {
+      "day": 10,
+      "dateLabel": "12月10日",
+      "motif": "snowflake",
+      "mechanic": "tear",
+      "type": "riddle",
+      "content": {
+        "title": "北极快车的终极考题",
+        "question": "每逢冬日从天空轻轻降落，世界上几乎找不到完全相同的两片；它们在路灯下闪着微光，却一碰到你的鼻尖就会害羞地化作小水珠。它是什么？",
+        "options": [
+          "六角形的冬夜雪花",
+          "橱窗上的彩绘霜花贴纸",
+          "刚洒在曲奇上的细糖粉"
+        ],
+        "answerIndex": 0,
+        "hint": "提示：仔细看的话，每一片都是大自然精心雕刻的六瓣几何艺术品～",
+        "explanation": "全对啦！每一片雪花都是独一无二的，就像在{sender}心里独一无二的{recipient}一样。"
+      }
+    },
+    {
+      "day": 11,
+      "dateLabel": "12月11日",
+      "motif": "tree",
+      "mechanic": "scratch",
+      "type": "whisper",
+      "content": {
+        "title": "平安夜前夕的小小预告",
+        "quote": "把今年所有的闪光时刻折成纸星星放进玻璃罐，留给未来的无数个冬夜，一边烤火一边慢慢数。",
+        "postscript": "明天就是最后一扇窗啦，{recipient}，提前祝你平安喜乐，好梦连连。—— {sender}"
+      }
+    },
+    {
+      "day": 12,
+      "dateLabel": "12月12日",
+      "motif": "gift",
+      "mechanic": "shutter",
+      "type": "coupon",
+      "content": {
+        "title": "愿望直通车免审券",
+        "subtitle": "全年最高权限 · 无条件偏爱一次",
+        "description": "这是 2026 圣诞盲盒的压轴王牌！无论是一场说走就走的短途出游、一家想吃很久的餐厅，还是一个异想天开的小心愿，只要{recipient}盖下红章，{sender}零秒审核、即刻出发！",
+        "validity": "永久有效 · 全年最高优先级",
+        "code": "XMAS-2026-12",
+        "stampText": "已核销 · 永久有效",
+        "icon": "gift"
+      }
+    }
+  ],
+  "finale": {
+    "badge": "2026 圣诞全收集纪念 · 屋顶星光已点亮",
+    "title": "致 {recipient} 的平安夜终极回信",
+    "salutation": "亲爱的 {recipient}：",
+    "body": "当你推开第 12 扇亮灯的小窗、把屋顶的圣诞星彻底点亮时，我藏在这个小小圣诞屋里的全部心意，就都稳稳交到你手上了。\n回看 2026 这一整年，最让我庆幸的事，不是完成了多少宏大的计划，而是无论是大雪纷飞的鼓楼、热气腾腾的深夜火锅，还是安静听歌的晚班列车，抬头总能看见你在身边笑。\n愿这 12 份冬日碎片与 4 张永远有效的专属兑换券，能替我陪你度过每一个微凉的夜晚。新的一年，我们继续一起去看更大的世界、吃更多热乎乎的烤红薯吧！",
+    "closing": "圣诞快乐，岁岁常安。\n永远偏爱你的 {sender}",
+    "ps": "所有兑换券的核销记录都已安全保存在本地；如果你想重温拆盲盒的手感，随时可以点击顶部的「重新封装盲盒」。"
+  }
+}

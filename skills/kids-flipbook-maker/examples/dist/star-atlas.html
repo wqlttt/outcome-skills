@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《星海图鉴：夜空里的隐形地图》</title>
+  <!-- Optional online typography enhancement; fully legible offline via local CJK book font fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Long+Cang&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@500;700;900&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+  <style>
+/* =========================================================
+   Kids Flipbook Maker — Standalone Deliverable Core Styles
+   Reading desk + StPageFlip + CSS 3D Hardflip + Print PDF
+   ========================================================= */
+
+:root {
+  --desk-bg: #EFEAE0;
+  --desk-accent-tint: rgba(47, 143, 131, 0.08);
+  --surface-bar: rgba(252, 249, 243, 0.9);
+  --surface-border: rgba(42, 34, 24, 0.12);
+  --ink-primary: #221D17;
+  --ink-secondary: #5E554B;
+  --accent-primary: #2F8F83;
+  --accent-hover: #247369;
+  --focus-ring: #1F6F65;
+  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
+  --font-hand: 'Long Cang', 'ZCOOL XiaoWei', 'Kaiti SC', 'STKaiti', 'KaiTi', cursive;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background-color: var(--desk-bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent-primary) 26%, transparent);
+  color: var(--ink-primary);
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2.5px solid var(--focus-ring);
+  outline-offset: 2.5px;
+}
+
+.svg-defs-host {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Studio Shell */
+.reader-app {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background-image:
+    radial-gradient(circle at 50% 44%, var(--desk-accent-tint) 0%, transparent 64%),
+    radial-gradient(circle at 15% 85%, rgba(0, 0, 0, 0.04) 0%, transparent 50%);
+}
+
+/* Compact Book Header */
+.reader-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 18px;
+  background: var(--surface-bar);
+  border-bottom: 1px solid var(--surface-border);
+  backdrop-filter: blur(10px);
+  z-index: 30;
+  flex-wrap: wrap;
+}
+
+.book-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-mark {
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.book-header-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.book-age-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  white-space: nowrap;
+}
+
+.reader-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.engine-segmented {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--ink-primary) 6%, transparent);
+  border: 1px solid var(--surface-border);
+}
+
+.seg-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.seg-btn:hover { color: var(--ink-primary); }
+
+.seg-btn.is-active {
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+}
+
+body[data-theme="atlas"] .seg-btn.is-active {
+  color: #151F30;
+}
+
+.tool-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--surface-border);
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, scale 140ms ease;
+}
+
+.tool-pill * { pointer-events: none; }
+
+.tool-pill:hover {
+  background: color-mix(in srgb, var(--ink-primary) 7%, transparent);
+}
+
+.tool-pill:active { scale: 0.97; }
+
+.tool-pill[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent-primary) 16%, transparent);
+  border-color: color-mix(in srgb, var(--accent-primary) 50%, transparent);
+  color: var(--accent-primary);
+}
+
+/* Reading Desk Center Stage */
+.reading-desk {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.book-stage-wrap {
+  width: 100%;
+  max-width: 1480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  position: relative;
+}
+
+.book-stage {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 520px;
+  position: relative;
+}
+
+.side-nav-btn {
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface-bar);
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  transition: transform 160ms ease, background-color 160ms ease, opacity 160ms ease, box-shadow 160ms ease;
+  z-index: 15;
+}
+
+.side-nav-btn * { pointer-events: none; }
+
+.side-nav-btn:hover:not(:disabled) {
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+}
+
+body[data-theme="atlas"] .side-nav-btn:hover:not(:disabled) {
+  color: #162338;
+}
+
+.side-nav-btn:active:not(:disabled) { transform: scale(0.94); }
+
+.side-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Footer Pager */
+.reader-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 20px;
+  background: var(--surface-bar);
+  border-top: 1px solid var(--surface-border);
+  backdrop-filter: blur(10px);
+  flex-wrap: wrap;
+  z-index: 25;
+}
+
+.book-hint {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.pager-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pager-btn {
+  appearance: none;
+  border: 1px solid var(--surface-border);
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 160ms ease, scale 140ms ease, opacity 160ms ease;
+}
+
+.pager-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ink-primary) 8%, transparent);
+}
+
+.pager-btn:active:not(:disabled) { scale: 0.97; }
+
+.pager-btn:disabled {
+  opacity: 0.34;
+  cursor: not-allowed;
+}
+
+.page-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-dot {
+  appearance: none;
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink-secondary);
+  background: transparent;
+  cursor: pointer;
+  transition: width 200ms ease, background-color 200ms ease, border-color 200ms ease;
+}
+
+.page-dot:hover { border-color: var(--accent-primary); }
+
+.page-dot.is-current {
+  width: 22px;
+  border-color: var(--accent-primary);
+  background: var(--accent-primary);
+}
+
+.page-counter {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+  min-width: 96px;
+  text-align: center;
+}
+
+/* =========================================================
+   StPageFlip Base + Physical Book Pages + CSS 3D Hardflip
+   ========================================================= */
+.stf__parent {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  transform: translateZ(0);
+  touch-action: pan-y;
+}
+
+.sft__wrapper,
+.stf__wrapper {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.stf__parent canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+}
+
+.stf__block {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  perspective: 2200px;
+}
+
+.stf__item {
+  display: none;
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.stf__outerShadow,
+.stf__innerShadow,
+.stf__hardShadow,
+.stf__hardInnerShadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+.flipbook-host {
+  position: relative;
+  margin: 0 auto;
+  filter: drop-shadow(0 22px 34px rgba(18, 14, 10, 0.24));
+}
+
+body[data-theme="atlas"] .flipbook-host {
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.56));
+}
+
+.book-page {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  background-color: #FAF6EE;
+  box-shadow: inset 0 0 0 1px rgba(45, 35, 22, 0.08);
+}
+
+/* Crisp vector-resolution page scaler: authors always design at 470x610, scaled to fill viewport */
+.page-scaler {
+  width: 470px;
+  height: 610px;
+  position: relative;
+  zoom: var(--book-scale, 1);
+}
+
+@supports not (zoom: 1.1) {
+  .page-scaler {
+    transform: scale(var(--book-scale, 1));
+    transform-origin: top left;
+  }
+}
+
+.book-made-by {
+  margin-top: auto;
+  padding-top: 10px;
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  opacity: 0.62;
+  font-family: var(--font-sans);
+}
+
+.book-page.--left::after,
+.sheet-back .book-page::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 34px;
+  background: linear-gradient(to left, rgba(24, 18, 12, 0.2) 0%, rgba(24, 18, 12, 0.07) 40%, transparent 100%);
+  pointer-events: none;
+  z-index: 12;
+}
+
+.book-page.--right::after,
+.sheet-front .book-page::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 34px;
+  background: linear-gradient(to right, rgba(24, 18, 12, 0.2) 0%, rgba(24, 18, 12, 0.07) 40%, transparent 100%);
+  pointer-events: none;
+  z-index: 12;
+}
+
+.book-page.is-cover::after {
+  width: 20px;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.16) 0%, rgba(0, 0, 0, 0.22) 28%, rgba(255, 255, 255, 0.12) 45%, transparent 100%);
+  inset: 0 auto 0 0;
+}
+
+.book-page.is-back-cover::after {
+  width: 20px;
+  background: linear-gradient(to left, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.22) 28%, rgba(255, 255, 255, 0.1) 45%, transparent 100%);
+  inset: 0 0 0 auto;
+}
+
+.paper-grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.36;
+  background-image:
+    radial-gradient(rgba(82, 66, 44, 0.06) 1px, transparent 0),
+    radial-gradient(rgba(82, 66, 44, 0.04) 1px, transparent 0);
+  background-size: 24px 24px, 13px 13px;
+  background-position: 0 0, 6px 6px;
+  z-index: 10;
+}
+
+.page-canvas {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 26px 20px;
+}
+
+.page-canvas.is-fullbleed { padding: 0; }
+
+.page-folio {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.78;
+}
+
+.cover-turn-cue {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.colophon-box {
+  margin-top: auto;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+
+/* CSS 3D Hardcover Engine */
+.hard3d-book-wrap {
+  position: relative;
+  width: calc(940px * var(--book-scale, 1));
+  height: calc(610px * var(--book-scale, 1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 2600px;
+}
+
+.hard3d-book {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hard3d-book.is-front-closed { transform: translateX(-25%); }
+.hard3d-book.is-back-closed { transform: translateX(25%); }
+
+.hard3d-sheet {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 760ms cubic-bezier(0.25, 0.9, 0.32, 1);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hard3d-sheet,
+  .hard3d-book { transition-duration: 180ms; }
+}
+
+.hard3d-sheet.is-flipped { transform: rotateY(-180deg); }
+
+.sheet-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(18, 14, 10, 0.22);
+}
+
+.sheet-front { border-radius: 0 10px 10px 0; }
+.sheet-back { transform: rotateY(180deg); border-radius: 10px 0 0 10px; }
+.sheet-face .book-page { width: 100%; height: 100%; }
+
+.hard3d-book:not(.is-front-closed):not(.is-back-closed) .popup-elevate {
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), filter 520ms ease;
+  transform: translateZ(12px) translateY(-2px);
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.18));
+}
+
+/* Interactive Paper Mechanics */
+[data-interactive] { cursor: pointer; }
+[data-interactive] * { pointer-events: none; }
+
+.paper-flap-btn {
+  appearance: none;
+  border: none;
+  padding: 0;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  position: relative;
+  perspective: 900px;
+  cursor: pointer;
+}
+
+.flap-card {
+  position: relative;
+  border-radius: 10px;
+  overflow: visible;
+}
+
+.flap-under {
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.76rem;
+  line-height: 1.48;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.16);
+}
+
+.flap-cover {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform-origin: top center;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease, box-shadow 260ms ease;
+  z-index: 3;
+}
+
+.paper-flap-btn[aria-expanded="true"] .flap-cover {
+  transform: perspective(700px) rotateX(88deg) scaleY(0.12);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flap-close-hint {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #2F8F83;
+}
+
+/* Ambient Motion Opt-in & Pause */
+body[data-motion="paused"] * { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-float-slow { animation: float-slow 5.2s ease-in-out infinite; }
+  .anim-twinkle { animation: star-twinkle 3.8s ease-in-out infinite; }
+  .anim-metro { animation: metro-glide 7s ease-in-out infinite; }
+  .anim-pulse-pin { animation: pin-bob 2.6s ease-in-out infinite; }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes metro-glide {
+  0%, 100% { transform: translateX(-8px); }
+  50% { transform: translateX(10px); }
+}
+
+@keyframes pin-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* Pinyin ruby toggle */
+body[data-pinyin="off"] rt { display: none; }
+ruby { ruby-position: over; }
+rt {
+  font-size: 0.56em;
+  font-weight: 500;
+  color: #8C4A2F;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 980px) {
+  .side-nav-btn { display: none; }
+  .book-stage { min-height: 500px; }
+}
+
+@media (max-width: 680px) {
+  .reader-header { padding: 10px 14px; }
+  .reader-footer { justify-content: center; }
+  .book-hint { text-align: center; }
+}
+
+/* =========================================================
+   Print / Export PDF Layout (Clean Book Sheets, Zero Chrome)
+   ========================================================= */
+.print-export-container {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A5 portrait;
+    margin: 8mm;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .reader-app {
+    display: none !important;
+  }
+
+  .print-export-container {
+    display: block !important;
+  }
+
+  .print-export-container .book-page {
+    display: block !important;
+    position: relative !important;
+    width: 470px !important;
+    height: 610px !important;
+    margin: 0 auto 12mm !important;
+    transform: none !important;
+    page-break-after: always;
+    break-after: page;
+    box-shadow: none !important;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+  }
+
+  .print-export-container .page-scaler {
+    zoom: 1 !important;
+    transform: none !important;
+  }
+
+  .print-export-container .book-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .print-export-container .cover-turn-cue {
+    display: none !important;
+  }
+}
+
+/* =========================================================
+   Theme 3: 复古博物版画风 (atlas)
+   ========================================================= */
+body[data-theme="atlas"] {
+  --desk-bg: #1B2331;
+  --desk-accent-tint: rgba(200, 155, 60, 0.12);
+  --surface-bar: rgba(22, 30, 44, 0.92);
+  --surface-border: rgba(226, 200, 135, 0.18);
+  --ink-primary: #F3ECDD;
+  --ink-secondary: #C6BEAD;
+  --accent-primary: #D4A94A;
+  --accent-hover: #E5BC60;
+  --focus-ring: #F0CB72;
+}
+
+.page-atlas {
+  background-color: #F5EFE2;
+  color: #1D2430;
+  font-family: var(--font-serif);
+}
+
+.page-atlas-plate {
+  background-color: #142136;
+  color: #F3EAD6;
+  font-family: var(--font-serif);
+}
+
+.page-atlas-cover,
+.page-atlas-back {
+  background: radial-gradient(circle at 50% 44%, #1E3150 0%, #121D30 76%, #0D1524 100%);
+  color: #EBD8A7;
+  font-family: var(--font-serif);
+}
+
+.at-frame {
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid rgba(168, 128, 52, 0.55);
+  padding: 14px 16px 12px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.at-frame::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 0.75px solid rgba(168, 128, 52, 0.35);
+  pointer-events: none;
+}
+
+.at-cover-title {
+  margin: 0;
+  font-size: 2.3rem;
+  letter-spacing: 0.16em;
+  font-weight: 900;
+  color: #EED596;
+  text-align: center;
+}
+
+.at-cover-sub {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  color: #CBB98F;
+  text-align: center;
+}
+
+.at-plate-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8E6928;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.page-atlas-plate .at-plate-label { color: #D7B362; }
+
+.at-heading {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: center;
+  color: #162235;
+}
+
+.at-body {
+  margin: 0 0 9px;
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  line-height: 1.72;
+  color: #2D3440;
+}
+
+.at-rule {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(168, 128, 52, 0.65), transparent);
+  margin: 6px 0 10px;
+}
+
+.at-plate-toolbar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  position: relative;
+  z-index: 6;
+}
+
+.at-brass-btn {
+  appearance: none;
+  border: 1px solid rgba(215, 179, 98, 0.65);
+  background: rgba(20, 33, 54, 0.85);
+  color: #EBD8A7;
+  padding: 5px 11px;
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.at-brass-btn:hover { background: rgba(215, 179, 98, 0.22); }
+
+.at-brass-btn[aria-pressed="true"] {
+  background: #D4A94A;
+  color: #121D30;
+  border-color: #F2DC9B;
+}
+
+.at-constellation-lines,
+.at-polaris-guide {
+  opacity: 0;
+  transition: opacity 380ms ease;
+}
+
+.at-show-lines .at-constellation-lines { opacity: 1; }
+.at-show-polaris .at-polaris-guide { opacity: 1; }
+
+.at-moon-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.at-moon-chip {
+  appearance: none;
+  border: 1px solid rgba(168, 128, 52, 0.45);
+  background: #FAF5E8;
+  color: #1D2430;
+  border-radius: 5px;
+  padding: 5px 4px;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.at-moon-chip:hover { background: #EFE4CA; }
+
+.at-moon-chip.is-selected {
+  background: #162338;
+  color: #F2DC9B;
+  border-color: #C89B3C;
+}
+
+.at-moon-card {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid rgba(168, 128, 52, 0.45);
+  background: #FBF8F0;
+  border-radius: 5px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1.56;
+  color: #272E3B;
+}
+
+.at-moon-card strong {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  color: #162338;
+  display: block;
+  margin-bottom: 3px;
+}
+
+
+  </style>
+</head>
+<body data-theme="atlas" data-motion="running" data-pinyin="off">
+  <!-- Shared SVG Filters & Gradients (Single Definition Host) -->
+  <svg width="0" height="0" class="svg-defs-host" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" stitchTiles="stitch" result="noise" />
+        <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.18  0 0 0 0.055 0" in="noise" result="tinted" />
+        <feComposite in="tinted" in2="SourceGraphic" operator="atop" />
+      </filter>
+      <filter id="cut-shadow-sm" x="-15%" y="-15%" width="135%" height="140%">
+        <feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#1A1510" flood-opacity="0.22" />
+      </filter>
+      <filter id="cut-shadow-md" x="-18%" y="-18%" width="140%" height="145%">
+        <feDropShadow dx="1" dy="5" stdDeviation="4.5" flood-color="#1A1510" flood-opacity="0.26" />
+      </filter>
+      <filter id="cut-shadow-lg" x="-20%" y="-20%" width="145%" height="150%">
+        <feDropShadow dx="2" dy="8" stdDeviation="7" flood-color="#14100B" flood-opacity="0.32" />
+      </filter>
+      <linearGradient id="gold-foil" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#E8C97A" />
+        <stop offset="45%" stop-color="#C89B3C" />
+        <stop offset="75%" stop-color="#F2DC9B" />
+        <stop offset="100%" stop-color="#9E7423" />
+      </linearGradient>
+      <linearGradient id="headlamp-beam" x1="0%" y1="50%" x2="100%" y2="50%">
+        <stop offset="0%" stop-color="#FFE885" stop-opacity="0.62" />
+        <stop offset="65%" stop-color="#FFE885" stop-opacity="0.22" />
+        <stop offset="100%" stop-color="#FFE885" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="cave-water" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#53D2DC" />
+        <stop offset="100%" stop-color="#165C75" />
+      </linearGradient>
+      
+    </defs>
+  </svg>
+
+  <div class="reader-app">
+    <header class="reader-header">
+      <div class="book-identity">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 28 28" aria-hidden="true">
+          <path d="M3 6.5C3 5.4 3.9 4.5 5 4.5H12.5C13.3 4.5 14 5.2 14 6V23.5C14 22.7 13.3 22 12.5 22H5C3.9 22 3 21.1 3 20V6.5Z" fill="currentColor" opacity="0.9"/>
+          <path d="M25 6.5C25 5.4 24.1 4.5 23 4.5H15.5C14.7 4.5 14 5.2 14 6V23.5C14 22.7 14.7 22 15.5 22H23C24.1 22 25 21.1 25 20V6.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <h1 class="book-header-title">《星海图鉴：夜空里的隐形地图》</h1>
+        <span class="book-age-tag">7–12 岁 · 复古博物风</span>
+      </div>
+
+      <div class="reader-tools">
+        <div class="engine-segmented" role="group" aria-label="翻页手感切换"><button type="button" class="seg-btn is-active" data-engine="curl" aria-pressed="true">拟真卷页</button><button type="button" class="seg-btn" data-engine="hard3d" aria-pressed="false">立体硬翻</button></div>
+
+        <button type="button" class="tool-pill" id="btn-pinyin" aria-pressed="false" hidden>
+          <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true">
+            <text x="3" y="8" font-size="7" font-weight="700" fill="currentColor">pīn</text>
+            <text x="4.5" y="17.5" font-size="10" font-weight="700" fill="currentColor">拼</text>
+          </svg>
+          <span>注音</span>
+        </button>
+
+        <button type="button" class="tool-pill" id="btn-motion-toggle" aria-label="暂停页内微动效">
+          <svg class="icon-pause" width="14" height="14" viewBox="0 0 20 20" aria-hidden="true">
+            <rect x="4" y="3.5" width="4" height="13" rx="1" fill="currentColor"/>
+            <rect x="12" y="3.5" width="4" height="13" rx="1" fill="currentColor"/>
+          </svg>
+          <svg class="icon-play" width="14" height="14" viewBox="0 0 20 20" aria-hidden="true" hidden>
+            <path d="M5 3.8L16.5 10L5 16.2Z" fill="currentColor"/>
+          </svg>
+          <span id="motion-label">暂停动效</span>
+        </button>
+
+        <button type="button" class="tool-pill" id="btn-print" aria-label="打印或导出 PDF 绘本">
+          <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M5 7V3H15V7M5 14H3.5C2.7 14 2 13.3 2 12.5V8.5C2 7.7 2.7 7 3.5 7H16.5C17.3 7 18 7.7 18 8.5V12.5C18 13.3 17.3 14 16.5 14H15M5 11H15V17H5V11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span>打印 / PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="reading-desk">
+      <div class="book-stage-wrap">
+        <button type="button" class="side-nav-btn" id="btn-side-prev" aria-label="翻到上一页">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 5L8 12L15 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="book-stage" id="book-stage" aria-live="polite"></div>
+
+        <button type="button" class="side-nav-btn" id="btn-side-next" aria-label="翻到下一页">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 5L16 12L9 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </main>
+
+    <footer class="reader-footer">
+      <div class="book-hint">拖拽书角翻页 · 第 3 页可开关星官连线与寻北线，第 5 页可切换 8 种月相</div>
+      <div class="pager-controls">
+        <button type="button" class="pager-btn" id="btn-prev">上一页</button>
+        <div class="page-dots" id="page-dots" role="group" aria-label="快速跳转书页"></div>
+        <span class="page-counter" id="page-counter">封面 · 1 / 6</span>
+        <button type="button" class="pager-btn" id="btn-next">下一页</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Populated cleanly only during print / Save-as-PDF -->
+  <div class="print-export-container" id="print-export-container" aria-hidden="true"></div>
+
+  <!-- Optional Offline Bundled Libraries -->
+  <script>
+!function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"function"==typeof define&&define.amd?define(["exports"],e):e((t=t||self).St={})}(this,(function(t){"use strict";class e{constructor(t,e){this.state={angle:0,area:[],position:{x:0,y:0},hardAngle:0,hardDrawingAngle:0},this.createdDensity=e,this.nowDrawingDensity=this.createdDensity,this.render=t}setDensity(t){this.createdDensity=t,this.nowDrawingDensity=t}setDrawingDensity(t){this.nowDrawingDensity=t}setPosition(t){this.state.position=t}setAngle(t){this.state.angle=t}setArea(t){this.state.area=t}setHardDrawingAngle(t){this.state.hardDrawingAngle=t}setHardAngle(t){this.state.hardAngle=t,this.state.hardDrawingAngle=t}setOrientation(t){this.orientation=t}getDrawingDensity(){return this.nowDrawingDensity}getDensity(){return this.createdDensity}getHardAngle(){return this.state.hardAngle}}class i extends e{constructor(t,e,i){super(t,i),this.image=null,this.isLoad=!1,this.loadingAngle=0,this.image=new Image,this.image.src=e}draw(t){const e=this.render.getContext(),i=this.render.convertToGlobal(this.state.position),s=this.render.getRect().pageWidth,n=this.render.getRect().height;e.save(),e.translate(i.x,i.y),e.beginPath();for(let t of this.state.area)null!==t&&(t=this.render.convertToGlobal(t),e.lineTo(t.x-i.x,t.y-i.y));e.rotate(this.state.angle),e.clip(),this.isLoad?e.drawImage(this.image,0,0,s,n):this.drawLoader(e,{x:0,y:0},s,n),e.restore()}simpleDraw(t){const e=this.render.getRect(),i=this.render.getContext(),s=e.pageWidth,n=e.height,h=1===t?e.left+e.pageWidth:e.left,r=e.top;this.isLoad?i.drawImage(this.image,h,r,s,n):this.drawLoader(i,{x:h,y:r},s,n)}drawLoader(t,e,i,s){t.beginPath(),t.strokeStyle="rgb(200, 200, 200)",t.fillStyle="rgb(255, 255, 255)",t.lineWidth=1,t.rect(e.x+1,e.y+1,i-1,s-1),t.stroke(),t.fill();const n={x:e.x+i/2,y:e.y+s/2};t.beginPath(),t.lineWidth=10,t.arc(n.x,n.y,20,this.loadingAngle,3*Math.PI/2+this.loadingAngle),t.stroke(),t.closePath(),this.loadingAngle+=.07,this.loadingAngle>=2*Math.PI&&(this.loadingAngle=0)}load(){this.isLoad||(this.image.onload=()=>{this.isLoad=!0})}newTemporaryCopy(){return this}getTemporaryCopy(){return this}hideTemporaryCopy(){}}class s{constructor(t,e){this.pages=[],this.currentPageIndex=0,this.currentSpreadIndex=0,this.landscapeSpread=[],this.portraitSpread=[],this.render=e,this.app=t,this.currentPageIndex=0,this.isShowCover=this.app.getSettings().showCover}destroy(){this.pages=[]}createSpread(){this.landscapeSpread=[],this.portraitSpread=[];for(let t=0;t<this.pages.length;t++)this.portraitSpread.push([t]);let t=0;this.isShowCover&&(this.pages[0].setDensity("hard"),this.landscapeSpread.push([t]),t++);for(let e=t;e<this.pages.length;e+=2)e<this.pages.length-1?this.landscapeSpread.push([e,e+1]):(this.landscapeSpread.push([e]),this.pages[e].setDensity("hard"))}getSpread(){return"landscape"===this.render.getOrientation()?this.landscapeSpread:this.portraitSpread}getSpreadIndexByPage(t){const e=this.getSpread();for(let i=0;i<e.length;i++)if(t===e[i][0]||t===e[i][1])return i;return null}getPageCount(){return this.pages.length}getPages(){return this.pages}getPage(t){if(t>=0&&t<this.pages.length)return this.pages[t];throw new Error("Invalid page number")}nextBy(t){const e=this.pages.indexOf(t);return e<this.pages.length-1?this.pages[e+1]:null}prevBy(t){const e=this.pages.indexOf(t);return e>0?this.pages[e-1]:null}getFlippingPage(t){const e=this.currentSpreadIndex;if("portrait"===this.render.getOrientation())return 0===t?this.pages[e].newTemporaryCopy():this.pages[e-1];{const i=0===t?this.getSpread()[e+1]:this.getSpread()[e-1];return 1===i.length||0===t?this.pages[i[0]]:this.pages[i[1]]}}getBottomPage(t){const e=this.currentSpreadIndex;if("portrait"===this.render.getOrientation())return 0===t?this.pages[e+1]:this.pages[e-1];{const i=0===t?this.getSpread()[e+1]:this.getSpread()[e-1];return 1===i.length?this.pages[i[0]]:0===t?this.pages[i[1]]:this.pages[i[0]]}}showNext(){this.currentSpreadIndex<this.getSpread().length&&(this.currentSpreadIndex++,this.showSpread())}showPrev(){this.currentSpreadIndex>0&&(this.currentSpreadIndex--,this.showSpread())}getCurrentPageIndex(){return this.currentPageIndex}show(t=null){if(null===t&&(t=this.currentPageIndex),t<0||t>=this.pages.length)return;const e=this.getSpreadIndexByPage(t);null!==e&&(this.currentSpreadIndex=e,this.showSpread())}getCurrentSpreadIndex(){return this.currentSpreadIndex}setCurrentSpreadIndex(t){if(!(t>=0&&t<this.getSpread().length))throw new Error("Invalid page");this.currentSpreadIndex=t}showSpread(){const t=this.getSpread()[this.currentSpreadIndex];2===t.length?(this.render.setLeftPage(this.pages[t[0]]),this.render.setRightPage(this.pages[t[1]])):"landscape"===this.render.getOrientation()&&t[0]===this.pages.length-1?(this.render.setLeftPage(this.pages[t[0]]),this.render.setRightPage(null)):(this.render.setLeftPage(null),this.render.setRightPage(this.pages[t[0]])),this.currentPageIndex=t[0],this.app.updatePageIndex(this.currentPageIndex)}}class n extends s{constructor(t,e,i){super(t,e),this.imagesHref=i}load(){for(const t of this.imagesHref){const e=new i(this.render,t,"soft");e.load(),this.pages.push(e)}this.createSpread()}}class h{static GetDistanceBetweenTwoPoint(t,e){return null===t||null===e?1/0:Math.sqrt(Math.pow(e.x-t.x,2)+Math.pow(e.y-t.y,2))}static GetSegmentLength(t){return h.GetDistanceBetweenTwoPoint(t[0],t[1])}static GetAngleBetweenTwoLine(t,e){const i=t[0].y-t[1].y,s=e[0].y-e[1].y,n=t[1].x-t[0].x,h=e[1].x-e[0].x;return Math.acos((i*s+n*h)/(Math.sqrt(i*i+n*n)*Math.sqrt(s*s+h*h)))}static PointInRect(t,e){return null===e?null:e.x>=t.left&&e.x<=t.width+t.left&&e.y>=t.top&&e.y<=t.top+t.height?e:null}static GetRotatedPoint(t,e,i){return{x:t.x*Math.cos(i)+t.y*Math.sin(i)+e.x,y:t.y*Math.cos(i)-t.x*Math.sin(i)+e.y}}static LimitPointToCircle(t,e,i){if(h.GetDistanceBetweenTwoPoint(t,i)<=e)return i;const s=t.x,n=t.y,r=i.x,o=i.y;let a=Math.sqrt(Math.pow(e,2)*Math.pow(s-r,2)/(Math.pow(s-r,2)+Math.pow(n-o,2)))+s;i.x<0&&(a*=-1);let g=(a-s)*(n-o)/(s-r)+n;return s-r+n===0&&(g=e),{x:a,y:g}}static GetIntersectBetweenTwoSegment(t,e,i){return h.PointInRect(t,h.GetIntersectBeetwenTwoLine(e,i))}static GetIntersectBeetwenTwoLine(t,e){const i=t[0].y-t[1].y,s=e[0].y-e[1].y,n=t[1].x-t[0].x,h=e[1].x-e[0].x,r=t[0].x*t[1].y-t[1].x*t[0].y,o=e[0].x*e[1].y-e[1].x*e[0].y,a=i*o-s*r,g=n*o-h*r,l=-(r*h-o*n)/(i*h-s*n),d=-(i*o-s*r)/(i*h-s*n);if(isFinite(l)&&isFinite(d))return{x:l,y:d};if(Math.abs(a-g)<.1)throw new Error("Segment included");return null}static GetCordsFromTwoPoint(t,e){const i=Math.abs(t.x-e.x),s=Math.abs(t.y-e.y),n=Math.max(i,s),h=[t];function r(t,e,i,s,n){return e>t?t+n*(i/s):e<t?t-n*(i/s):t}for(let o=1;o<=n;o+=1)h.push({x:r(t.x,e.x,i,n,o),y:r(t.y,e.y,s,n,o)});return h}}class r extends e{constructor(t,e,i){super(t,i),this.copiedElement=null,this.temporaryCopy=null,this.isLoad=!1,this.element=e,this.element.classList.add("stf__item"),this.element.classList.add("--"+i)}newTemporaryCopy(){return"hard"===this.nowDrawingDensity?this:(null===this.temporaryCopy&&(this.copiedElement=this.element.cloneNode(!0),this.element.parentElement.appendChild(this.copiedElement),this.temporaryCopy=new r(this.render,this.copiedElement,this.nowDrawingDensity)),this.getTemporaryCopy())}getTemporaryCopy(){return this.temporaryCopy}hideTemporaryCopy(){null!==this.temporaryCopy&&(this.copiedElement.remove(),this.copiedElement=null,this.temporaryCopy=null)}draw(t){const e=t||this.nowDrawingDensity,i=this.render.convertToGlobal(this.state.position),s=this.render.getRect().pageWidth,n=this.render.getRect().height;this.element.classList.remove("--simple");const h=`\n            display: block;\n            z-index: ${this.element.style.zIndex};\n            left: 0;\n            top: 0;\n            width: ${s}px;\n            height: ${n}px;\n        `;"hard"===e?this.drawHard(h):this.drawSoft(i,h)}drawHard(t=""){const e=this.render.getRect().left+this.render.getRect().width/2,i=this.state.hardDrawingAngle,s=t+"\n                backface-visibility: hidden;\n                -webkit-backface-visibility: hidden;\n                clip-path: none;\n                -webkit-clip-path: none;\n            "+(0===this.orientation?`transform-origin: ${this.render.getRect().pageWidth}px 0; \n                   transform: translate3d(0, 0, 0) rotateY(${i}deg);`:`transform-origin: 0 0; \n                   transform: translate3d(${e}px, 0, 0) rotateY(${i}deg);`);this.element.style.cssText=s}drawSoft(t,e=""){let i="polygon( ";for(const t of this.state.area)if(null!==t){let e=1===this.render.getDirection()?{x:-t.x+this.state.position.x,y:t.y-this.state.position.y}:{x:t.x-this.state.position.x,y:t.y-this.state.position.y};e=h.GetRotatedPoint(e,{x:0,y:0},this.state.angle),i+=e.x+"px "+e.y+"px, "}i=i.slice(0,-2),i+=")";const s=e+`transform-origin: 0 0; clip-path: ${i}; -webkit-clip-path: ${i};`+(this.render.isSafari()&&0===this.state.angle?`transform: translate(${t.x}px, ${t.y}px);`:`transform: translate3d(${t.x}px, ${t.y}px, 0) rotate(${this.state.angle}rad);`);this.element.style.cssText=s}simpleDraw(t){const e=this.render.getRect(),i=e.pageWidth,s=e.height,n=1===t?e.left+e.pageWidth:e.left,h=e.top;this.element.classList.add("--simple"),this.element.style.cssText=`\n            position: absolute; \n            display: block; \n            height: ${s}px; \n            left: ${n}px; \n            top: ${h}px; \n            width: ${i}px; \n            z-index: ${this.render.getSettings().startZIndex+1};`}getElement(){return this.element}load(){this.isLoad=!0}setOrientation(t){super.setOrientation(t),this.element.classList.remove("--left","--right"),this.element.classList.add(1===t?"--right":"--left")}setDrawingDensity(t){this.element.classList.remove("--soft","--hard"),this.element.classList.add("--"+t),super.setDrawingDensity(t)}}class o extends s{constructor(t,e,i,s){super(t,e),this.element=i,this.pagesElement=s}load(){for(const t of this.pagesElement){const e=new r(this.render,t,"hard"===t.dataset.density?"hard":"soft");e.load(),this.pages.push(e)}this.createSpread()}}class a{constructor(t,e,i,s){this.direction=t,this.corner=e,this.topIntersectPoint=null,this.sideIntersectPoint=null,this.bottomIntersectPoint=null,this.pageWidth=parseInt(i,10),this.pageHeight=parseInt(s,10)}calc(t){try{return this.position=this.calcAngleAndPosition(t),this.calculateIntersectPoint(this.position),!0}catch(t){return!1}}getFlippingClipArea(){const t=[];let e=!1;return t.push(this.rect.topLeft),t.push(this.topIntersectPoint),null===this.sideIntersectPoint?e=!0:(t.push(this.sideIntersectPoint),null===this.bottomIntersectPoint&&(e=!1)),t.push(this.bottomIntersectPoint),(e||"bottom"===this.corner)&&t.push(this.rect.bottomLeft),t}getBottomClipArea(){const t=[];return t.push(this.topIntersectPoint),"top"===this.corner?t.push({x:this.pageWidth,y:0}):(null!==this.topIntersectPoint&&t.push({x:this.pageWidth,y:0}),t.push({x:this.pageWidth,y:this.pageHeight})),null!==this.sideIntersectPoint?h.GetDistanceBetweenTwoPoint(this.sideIntersectPoint,this.topIntersectPoint)>=10&&t.push(this.sideIntersectPoint):"top"===this.corner&&t.push({x:this.pageWidth,y:this.pageHeight}),t.push(this.bottomIntersectPoint),t.push(this.topIntersectPoint),t}getAngle(){return 0===this.direction?-this.angle:this.angle}getRect(){return this.rect}getPosition(){return this.position}getActiveCorner(){return 0===this.direction?this.rect.topLeft:this.rect.topRight}getDirection(){return this.direction}getFlippingProgress(){return Math.abs((this.position.x-this.pageWidth)/(2*this.pageWidth)*100)}getCorner(){return this.corner}getBottomPagePosition(){return 1===this.direction?{x:this.pageWidth,y:0}:{x:0,y:0}}getShadowStartPoint(){return"top"===this.corner?this.topIntersectPoint:null!==this.sideIntersectPoint?this.sideIntersectPoint:this.topIntersectPoint}getShadowAngle(){const t=h.GetAngleBetweenTwoLine(this.getSegmentToShadowLine(),[{x:0,y:0},{x:this.pageWidth,y:0}]);return 0===this.direction?t:Math.PI-t}calcAngleAndPosition(t){let e=t;if(this.updateAngleAndGeometry(e),e="top"===this.corner?this.checkPositionAtCenterLine(e,{x:0,y:0},{x:0,y:this.pageHeight}):this.checkPositionAtCenterLine(e,{x:0,y:this.pageHeight},{x:0,y:0}),Math.abs(e.x-this.pageWidth)<1&&Math.abs(e.y)<1)throw new Error("Point is too small");return e}updateAngleAndGeometry(t){this.angle=this.calculateAngle(t),this.rect=this.getPageRect(t)}calculateAngle(t){const e=this.pageWidth-t.x+1,i="bottom"===this.corner?this.pageHeight-t.y:t.y;let s=2*Math.acos(e/Math.sqrt(i*i+e*e));i<0&&(s=-s);const n=Math.PI-s;if(!isFinite(s)||n>=0&&n<.003)throw new Error("The G point is too small");return"bottom"===this.corner&&(s=-s),s}getPageRect(t){return"top"===this.corner?this.getRectFromBasePoint([{x:0,y:0},{x:this.pageWidth,y:0},{x:0,y:this.pageHeight},{x:this.pageWidth,y:this.pageHeight}],t):this.getRectFromBasePoint([{x:0,y:-this.pageHeight},{x:this.pageWidth,y:-this.pageHeight},{x:0,y:0},{x:this.pageWidth,y:0}],t)}getRectFromBasePoint(t,e){return{topLeft:this.getRotatedPoint(t[0],e),topRight:this.getRotatedPoint(t[1],e),bottomLeft:this.getRotatedPoint(t[2],e),bottomRight:this.getRotatedPoint(t[3],e)}}getRotatedPoint(t,e){return{x:t.x*Math.cos(this.angle)+t.y*Math.sin(this.angle)+e.x,y:t.y*Math.cos(this.angle)-t.x*Math.sin(this.angle)+e.y}}calculateIntersectPoint(t){const e={left:-1,top:-1,width:this.pageWidth+2,height:this.pageHeight+2};"top"===this.corner?(this.topIntersectPoint=h.GetIntersectBetweenTwoSegment(e,[t,this.rect.topRight],[{x:0,y:0},{x:this.pageWidth,y:0}]),this.sideIntersectPoint=h.GetIntersectBetweenTwoSegment(e,[t,this.rect.bottomLeft],[{x:this.pageWidth,y:0},{x:this.pageWidth,y:this.pageHeight}]),this.bottomIntersectPoint=h.GetIntersectBetweenTwoSegment(e,[this.rect.bottomLeft,this.rect.bottomRight],[{x:0,y:this.pageHeight},{x:this.pageWidth,y:this.pageHeight}])):(this.topIntersectPoint=h.GetIntersectBetweenTwoSegment(e,[this.rect.topLeft,this.rect.topRight],[{x:0,y:0},{x:this.pageWidth,y:0}]),this.sideIntersectPoint=h.GetIntersectBetweenTwoSegment(e,[t,this.rect.topLeft],[{x:this.pageWidth,y:0},{x:this.pageWidth,y:this.pageHeight}]),this.bottomIntersectPoint=h.GetIntersectBetweenTwoSegment(e,[this.rect.bottomLeft,this.rect.bottomRight],[{x:0,y:this.pageHeight},{x:this.pageWidth,y:this.pageHeight}]))}checkPositionAtCenterLine(t,e,i){let s=t;const n=h.LimitPointToCircle(e,this.pageWidth,s);s!==n&&(s=n,this.updateAngleAndGeometry(s));const r=Math.sqrt(Math.pow(this.pageWidth,2)+Math.pow(this.pageHeight,2));let o=this.rect.bottomRight,a=this.rect.topLeft;if("bottom"===this.corner&&(o=this.rect.topRight,a=this.rect.bottomLeft),o.x<=0){const t=h.LimitPointToCircle(i,r,a);t!==s&&(s=t,this.updateAngleAndGeometry(s))}return s}getSegmentToShadowLine(){const t=this.getShadowStartPoint();return[t,t!==this.sideIntersectPoint&&null!==this.sideIntersectPoint?this.sideIntersectPoint:this.bottomIntersectPoint]}}class g{constructor(t,e){this.flippingPage=null,this.bottomPage=null,this.calc=null,this.state="read",this.render=t,this.app=e}fold(t){this.setState("user_fold"),null===this.calc&&this.start(t),this.do(this.render.convertToPage(t))}flip(t){if(this.app.getSettings().disableFlipByClick&&!this.isPointOnCorners(t))return;if(null!==this.calc&&this.render.finishAnimation(),!this.start(t))return;const e=this.getBoundsRect();this.setState("flipping");const i=e.height/10,s="bottom"===this.calc.getCorner()?e.height-i:i,n="bottom"===this.calc.getCorner()?e.height:0;this.calc.calc({x:e.pageWidth-i,y:s}),this.animateFlippingTo({x:e.pageWidth-i,y:s},{x:-e.pageWidth,y:n},!0)}start(t){this.reset();const e=this.render.convertToBook(t),i=this.getBoundsRect(),s=this.getDirectionByPoint(e),n=e.y>=i.height/2?"bottom":"top";if(!this.checkDirection(s))return!1;try{if(this.flippingPage=this.app.getPageCollection().getFlippingPage(s),this.bottomPage=this.app.getPageCollection().getBottomPage(s),"landscape"===this.render.getOrientation())if(1===s){const t=this.app.getPageCollection().nextBy(this.flippingPage);null!==t&&this.flippingPage.getDensity()!==t.getDensity()&&(this.flippingPage.setDrawingDensity("hard"),t.setDrawingDensity("hard"))}else{const t=this.app.getPageCollection().prevBy(this.flippingPage);null!==t&&this.flippingPage.getDensity()!==t.getDensity()&&(this.flippingPage.setDrawingDensity("hard"),t.setDrawingDensity("hard"))}return this.render.setDirection(s),this.calc=new a(s,n,i.pageWidth.toString(10),i.height.toString(10)),!0}catch(t){return!1}}do(t){if(null!==this.calc&&this.calc.calc(t)){const t=this.calc.getFlippingProgress();this.bottomPage.setArea(this.calc.getBottomClipArea()),this.bottomPage.setPosition(this.calc.getBottomPagePosition()),this.bottomPage.setAngle(0),this.bottomPage.setHardAngle(0),this.flippingPage.setArea(this.calc.getFlippingClipArea()),this.flippingPage.setPosition(this.calc.getActiveCorner()),this.flippingPage.setAngle(this.calc.getAngle()),0===this.calc.getDirection()?this.flippingPage.setHardAngle(90*(200-2*t)/100):this.flippingPage.setHardAngle(-90*(200-2*t)/100),this.render.setPageRect(this.calc.getRect()),this.render.setBottomPage(this.bottomPage),this.render.setFlippingPage(this.flippingPage),this.render.setShadowData(this.calc.getShadowStartPoint(),this.calc.getShadowAngle(),t,this.calc.getDirection())}}flipToPage(t,e){const i=this.app.getPageCollection().getCurrentSpreadIndex(),s=this.app.getPageCollection().getSpreadIndexByPage(t);try{s>i&&(this.app.getPageCollection().setCurrentSpreadIndex(s-1),this.flipNext(e)),s<i&&(this.app.getPageCollection().setCurrentSpreadIndex(s+1),this.flipPrev(e))}catch(t){}}flipNext(t){this.flip({x:this.render.getRect().left+2*this.render.getRect().pageWidth-10,y:"top"===t?1:this.render.getRect().height-2})}flipPrev(t){this.flip({x:10,y:"top"===t?1:this.render.getRect().height-2})}stopMove(){if(null===this.calc)return;const t=this.calc.getPosition(),e=this.getBoundsRect(),i="bottom"===this.calc.getCorner()?e.height:0;t.x<=0?this.animateFlippingTo(t,{x:-e.pageWidth,y:i},!0):this.animateFlippingTo(t,{x:e.pageWidth,y:i},!1)}showCorner(t){if(!this.checkState("read","fold_corner"))return;const e=this.getBoundsRect(),i=e.pageWidth;if(this.isPointOnCorners(t))if(null===this.calc){if(!this.start(t))return;this.setState("fold_corner"),this.calc.calc({x:i-1,y:1});const s=50,n="bottom"===this.calc.getCorner()?e.height-1:1,h="bottom"===this.calc.getCorner()?e.height-s:s;this.animateFlippingTo({x:i-1,y:n},{x:i-s,y:h},!1,!1)}else this.do(this.render.convertToPage(t));else this.setState("read"),this.render.finishAnimation(),this.stopMove()}animateFlippingTo(t,e,i,s=!0){const n=h.GetCordsFromTwoPoint(t,e),r=[];for(const t of n)r.push(()=>this.do(t));const o=this.getAnimationDuration(n.length);this.render.startAnimation(r,o,()=>{this.calc&&(i&&(1===this.calc.getDirection()?this.app.turnToPrevPage():this.app.turnToNextPage()),s&&(this.render.setBottomPage(null),this.render.setFlippingPage(null),this.render.clearShadow(),this.setState("read"),this.reset()))})}getCalculation(){return this.calc}getState(){return this.state}setState(t){this.state!==t&&(this.app.updateState(t),this.state=t)}getDirectionByPoint(t){const e=this.getBoundsRect();if("portrait"===this.render.getOrientation()){if(t.x-e.pageWidth<=e.width/5)return 1}else if(t.x<e.width/2)return 1;return 0}getAnimationDuration(t){const e=this.app.getSettings().flippingTime;return t>=1e3?e:t/1e3*e}checkDirection(t){return 0===t?this.app.getCurrentPageIndex()<this.app.getPageCount()-1:this.app.getCurrentPageIndex()>=1}reset(){this.calc=null,this.flippingPage=null,this.bottomPage=null}getBoundsRect(){return this.render.getRect()}checkState(...t){for(const e of t)if(this.state===e)return!0;return!1}isPointOnCorners(t){const e=this.getBoundsRect(),i=e.pageWidth,s=Math.sqrt(Math.pow(i,2)+Math.pow(e.height,2))/5,n=this.render.convertToBook(t);return n.x>0&&n.y>0&&n.x<e.width&&n.y<e.height&&(n.x<s||n.x>e.width-s)&&(n.y<s||n.y>e.height-s)}}class l{constructor(t,e){this.leftPage=null,this.rightPage=null,this.flippingPage=null,this.bottomPage=null,this.direction=null,this.orientation=null,this.shadow=null,this.animation=null,this.pageRect=null,this.boundsRect=null,this.timer=0,this.safari=!1,this.setting=e,this.app=t;const i=new RegExp("Version\\/[\\d\\.]+.*Safari/");this.safari=null!==i.exec(window.navigator.userAgent)}render(t){if(null!==this.animation){const e=Math.round((t-this.animation.startedAt)/this.animation.durationFrame);e<this.animation.frames.length?this.animation.frames[e]():(this.animation.onAnimateEnd(),this.animation=null)}this.timer=t,this.drawFrame()}start(){this.update();const t=e=>{this.render(e),requestAnimationFrame(t)};requestAnimationFrame(t)}startAnimation(t,e,i){this.finishAnimation(),this.animation={frames:t,duration:e,durationFrame:e/t.length,onAnimateEnd:i,startedAt:this.timer}}finishAnimation(){null!==this.animation&&(this.animation.frames[this.animation.frames.length-1](),null!==this.animation.onAnimateEnd&&this.animation.onAnimateEnd()),this.animation=null}update(){this.boundsRect=null;const t=this.calculateBoundsRect();this.orientation!==t&&(this.orientation=t,this.app.updateOrientation(t))}calculateBoundsRect(){let t="landscape";const e=this.getBlockWidth(),i=e/2,s=this.getBlockHeight()/2,n=this.setting.width/this.setting.height;let h=this.setting.width,r=this.setting.height,o=i-h;return"stretch"===this.setting.size?(e<2*this.setting.minWidth&&this.app.getSettings().usePortrait&&(t="portrait"),h="portrait"===t?this.getBlockWidth():this.getBlockWidth()/2,h>this.setting.maxWidth&&(h=this.setting.maxWidth),r=h/n,r>this.getBlockHeight()&&(r=this.getBlockHeight(),h=r*n),o="portrait"===t?i-h/2-h:i-h):e<2*h&&this.app.getSettings().usePortrait&&(t="portrait",o=i-h/2-h),this.boundsRect={left:o,top:s-r/2,width:2*h,height:r,pageWidth:h},t}setShadowData(t,e,i,s){if(!this.app.getSettings().drawShadow)return;const n=100*this.getSettings().maxShadowOpacity;this.shadow={pos:t,angle:e,width:3*this.getRect().pageWidth/4*i/100,opacity:(100-i)*n/100/100,direction:s,progress:2*i}}clearShadow(){this.shadow=null}getBlockWidth(){return this.app.getUI().getDistElement().offsetWidth}getBlockHeight(){return this.app.getUI().getDistElement().offsetHeight}getDirection(){return this.direction}getRect(){return null===this.boundsRect&&this.calculateBoundsRect(),this.boundsRect}getSettings(){return this.app.getSettings()}getOrientation(){return this.orientation}setPageRect(t){this.pageRect=t}setDirection(t){this.direction=t}setRightPage(t){null!==t&&t.setOrientation(1),this.rightPage=t}setLeftPage(t){null!==t&&t.setOrientation(0),this.leftPage=t}setBottomPage(t){null!==t&&t.setOrientation(1===this.direction?0:1),this.bottomPage=t}setFlippingPage(t){null!==t&&t.setOrientation(0===this.direction&&"portrait"!==this.orientation?0:1),this.flippingPage=t}convertToBook(t){const e=this.getRect();return{x:t.x-e.left,y:t.y-e.top}}isSafari(){return this.safari}convertToPage(t,e){e||(e=this.direction);const i=this.getRect();return{x:0===e?t.x-i.left-i.width/2:i.width/2-t.x+i.left,y:t.y-i.top}}convertToGlobal(t,e){if(e||(e=this.direction),null==t)return null;const i=this.getRect();return{x:0===e?t.x+i.left+i.width/2:i.width/2-t.x+i.left,y:t.y+i.top}}convertRectToGlobal(t,e){return e||(e=this.direction),{topLeft:this.convertToGlobal(t.topLeft,e),topRight:this.convertToGlobal(t.topRight,e),bottomLeft:this.convertToGlobal(t.bottomLeft,e),bottomRight:this.convertToGlobal(t.bottomRight,e)}}}class d extends l{constructor(t,e,i){super(t,e),this.canvas=i,this.ctx=i.getContext("2d")}getContext(){return this.ctx}reload(){}drawFrame(){this.clear(),"portrait"!==this.orientation&&null!=this.leftPage&&this.leftPage.simpleDraw(0),null!=this.rightPage&&this.rightPage.simpleDraw(1),null!=this.bottomPage&&this.bottomPage.draw(),this.drawBookShadow(),null!=this.flippingPage&&this.flippingPage.draw(),null!=this.shadow&&(this.drawOuterShadow(),this.drawInnerShadow());const t=this.getRect();"portrait"===this.orientation&&(this.ctx.beginPath(),this.ctx.rect(t.left+t.pageWidth,t.top,t.width,t.height),this.ctx.clip())}drawBookShadow(){const t=this.getRect();this.ctx.save(),this.ctx.beginPath();const e=t.width/20;this.ctx.rect(t.left,t.top,t.width,t.height);const i={x:t.left+t.width/2-e/2,y:0};this.ctx.translate(i.x,i.y);const s=this.ctx.createLinearGradient(0,0,e,0);s.addColorStop(0,"rgba(0, 0, 0, 0)"),s.addColorStop(.4,"rgba(0, 0, 0, 0.2)"),s.addColorStop(.49,"rgba(0, 0, 0, 0.1)"),s.addColorStop(.5,"rgba(0, 0, 0, 0.5)"),s.addColorStop(.51,"rgba(0, 0, 0, 0.4)"),s.addColorStop(1,"rgba(0, 0, 0, 0)"),this.ctx.clip(),this.ctx.fillStyle=s,this.ctx.fillRect(0,0,e,2*t.height),this.ctx.restore()}drawOuterShadow(){const t=this.getRect();this.ctx.save(),this.ctx.beginPath(),this.ctx.rect(t.left,t.top,t.width,t.height);const e=this.convertToGlobal({x:this.shadow.pos.x,y:this.shadow.pos.y});this.ctx.translate(e.x,e.y),this.ctx.rotate(Math.PI+this.shadow.angle+Math.PI/2);const i=this.ctx.createLinearGradient(0,0,this.shadow.width,0);0===this.shadow.direction?(this.ctx.translate(0,-100),i.addColorStop(0,"rgba(0, 0, 0, "+this.shadow.opacity+")"),i.addColorStop(1,"rgba(0, 0, 0, 0)")):(this.ctx.translate(-this.shadow.width,-100),i.addColorStop(0,"rgba(0, 0, 0, 0)"),i.addColorStop(1,"rgba(0, 0, 0, "+this.shadow.opacity+")")),this.ctx.clip(),this.ctx.fillStyle=i,this.ctx.fillRect(0,0,this.shadow.width,2*t.height),this.ctx.restore()}drawInnerShadow(){const t=this.getRect();this.ctx.save(),this.ctx.beginPath();const e=this.convertToGlobal({x:this.shadow.pos.x,y:this.shadow.pos.y}),i=this.convertRectToGlobal(this.pageRect);this.ctx.moveTo(i.topLeft.x,i.topLeft.y),this.ctx.lineTo(i.topRight.x,i.topRight.y),this.ctx.lineTo(i.bottomRight.x,i.bottomRight.y),this.ctx.lineTo(i.bottomLeft.x,i.bottomLeft.y),this.ctx.translate(e.x,e.y),this.ctx.rotate(Math.PI+this.shadow.angle+Math.PI/2);const s=3*this.shadow.width/4,n=this.ctx.createLinearGradient(0,0,s,0);0===this.shadow.direction?(this.ctx.translate(-s,-100),n.addColorStop(1,"rgba(0, 0, 0, "+this.shadow.opacity+")"),n.addColorStop(.9,"rgba(0, 0, 0, 0.05)"),n.addColorStop(.7,"rgba(0, 0, 0, "+this.shadow.opacity+")"),n.addColorStop(0,"rgba(0, 0, 0, 0)")):(this.ctx.translate(0,-100),n.addColorStop(0,"rgba(0, 0, 0, "+this.shadow.opacity+")"),n.addColorStop(.1,"rgba(0, 0, 0, 0.05)"),n.addColorStop(.3,"rgba(0, 0, 0, "+this.shadow.opacity+")"),n.addColorStop(1,"rgba(0, 0, 0, 0)")),this.ctx.clip(),this.ctx.fillStyle=n,this.ctx.fillRect(0,0,s,2*t.height),this.ctx.restore()}clear(){this.ctx.fillStyle="white",this.ctx.fillRect(0,0,this.canvas.width,this.canvas.height)}}class p{constructor(t,e,i){this.touchPoint=null,this.swipeTimeout=250,this.onResize=()=>{this.update()},this.onMouseDown=t=>{if(this.checkTarget(t.target)){const e=this.getMousePos(t.clientX,t.clientY);this.app.startUserTouch(e),t.preventDefault()}},this.onTouchStart=t=>{if(this.checkTarget(t.target)&&t.changedTouches.length>0){const e=t.changedTouches[0],i=this.getMousePos(e.clientX,e.clientY);this.touchPoint={point:i,time:Date.now()},setTimeout(()=>{null!==this.touchPoint&&this.app.startUserTouch(i)},this.swipeTimeout),this.app.getSettings().mobileScrollSupport||t.preventDefault()}},this.onMouseUp=t=>{const e=this.getMousePos(t.clientX,t.clientY);this.app.userStop(e)},this.onMouseMove=t=>{const e=this.getMousePos(t.clientX,t.clientY);this.app.userMove(e,!1)},this.onTouchMove=t=>{if(t.changedTouches.length>0){const e=t.changedTouches[0],i=this.getMousePos(e.clientX,e.clientY);this.app.getSettings().mobileScrollSupport?(null!==this.touchPoint&&(Math.abs(this.touchPoint.point.x-i.x)>10||"read"!==this.app.getState())&&t.cancelable&&this.app.userMove(i,!0),"read"!==this.app.getState()&&t.preventDefault()):this.app.userMove(i,!0)}},this.onTouchEnd=t=>{if(t.changedTouches.length>0){const e=t.changedTouches[0],i=this.getMousePos(e.clientX,e.clientY);let s=!1;if(null!==this.touchPoint){const t=i.x-this.touchPoint.point.x,e=Math.abs(i.y-this.touchPoint.point.y);Math.abs(t)>this.swipeDistance&&e<2*this.swipeDistance&&Date.now()-this.touchPoint.time<this.swipeTimeout&&(t>0?this.app.flipPrev(this.touchPoint.point.y<this.app.getRender().getRect().height/2?"top":"bottom"):this.app.flipNext(this.touchPoint.point.y<this.app.getRender().getRect().height/2?"top":"bottom"),s=!0),this.touchPoint=null}this.app.userStop(i,s)}},this.parentElement=t,t.classList.add("stf__parent"),t.insertAdjacentHTML("afterbegin",'<div class="stf__wrapper"></div>'),this.wrapper=t.querySelector(".stf__wrapper"),this.app=e;const s=this.app.getSettings().usePortrait?1:2;t.style.minWidth=i.minWidth*s+"px",t.style.minHeight=i.minHeight+"px","fixed"===i.size&&(t.style.minWidth=i.width*s+"px",t.style.minHeight=i.height+"px"),i.autoSize&&(t.style.width="100%",t.style.maxWidth=2*i.maxWidth+"px"),t.style.display="block",window.addEventListener("resize",this.onResize,!1),this.swipeDistance=i.swipeDistance}destroy(){this.app.getSettings().useMouseEvents&&this.removeHandlers(),this.distElement.remove(),this.wrapper.remove()}getDistElement(){return this.distElement}getWrapper(){return this.wrapper}setOrientationStyle(t){this.wrapper.classList.remove("--portrait","--landscape"),"portrait"===t?(this.app.getSettings().autoSize&&(this.wrapper.style.paddingBottom=this.app.getSettings().height/this.app.getSettings().width*100+"%"),this.wrapper.classList.add("--portrait")):(this.app.getSettings().autoSize&&(this.wrapper.style.paddingBottom=this.app.getSettings().height/(2*this.app.getSettings().width)*100+"%"),this.wrapper.classList.add("--landscape")),this.update()}removeHandlers(){window.removeEventListener("resize",this.onResize),this.distElement.removeEventListener("mousedown",this.onMouseDown),this.distElement.removeEventListener("touchstart",this.onTouchStart),window.removeEventListener("mousemove",this.onMouseMove),window.removeEventListener("touchmove",this.onTouchMove),window.removeEventListener("mouseup",this.onMouseUp),window.removeEventListener("touchend",this.onTouchEnd)}setHandlers(){window.addEventListener("resize",this.onResize,!1),this.app.getSettings().useMouseEvents&&(this.distElement.addEventListener("mousedown",this.onMouseDown),this.distElement.addEventListener("touchstart",this.onTouchStart),window.addEventListener("mousemove",this.onMouseMove),window.addEventListener("touchmove",this.onTouchMove,{passive:!this.app.getSettings().mobileScrollSupport}),window.addEventListener("mouseup",this.onMouseUp),window.addEventListener("touchend",this.onTouchEnd))}getMousePos(t,e){const i=this.distElement.getBoundingClientRect();return{x:t-i.left,y:e-i.top}}checkTarget(t){return!this.app.getSettings().clickEventForward||!["a","button"].includes(t.tagName.toLowerCase())}}class c extends p{constructor(t,e,i,s){super(t,e,i),this.wrapper.insertAdjacentHTML("afterbegin",'<div class="stf__block"></div>'),this.distElement=t.querySelector(".stf__block"),this.items=s;for(const t of s)this.distElement.appendChild(t);this.setHandlers()}clear(){for(const t of this.items)this.parentElement.appendChild(t)}updateItems(t){this.removeHandlers(),this.distElement.innerHTML="";for(const e of t)this.distElement.appendChild(e);this.items=t,this.setHandlers()}update(){this.app.getRender().update()}}class u extends p{constructor(t,e,i){super(t,e,i),this.wrapper.innerHTML='<canvas class="stf__canvas"></canvas>',this.canvas=t.querySelectorAll("canvas")[0],this.distElement=this.canvas,this.resizeCanvas(),this.setHandlers()}resizeCanvas(){const t=getComputedStyle(this.canvas),e=parseInt(t.getPropertyValue("width"),10),i=parseInt(t.getPropertyValue("height"),10);this.canvas.width=e,this.canvas.height=i}getCanvas(){return this.canvas}update(){this.resizeCanvas(),this.app.getRender().update()}}class w extends l{constructor(t,e,i){super(t,e),this.outerShadow=null,this.innerShadow=null,this.hardShadow=null,this.hardInnerShadow=null,this.element=i,this.createShadows()}createShadows(){this.element.insertAdjacentHTML("beforeend",'<div class="stf__outerShadow"></div>\n             <div class="stf__innerShadow"></div>\n             <div class="stf__hardShadow"></div>\n             <div class="stf__hardInnerShadow"></div>'),this.outerShadow=this.element.querySelector(".stf__outerShadow"),this.innerShadow=this.element.querySelector(".stf__innerShadow"),this.hardShadow=this.element.querySelector(".stf__hardShadow"),this.hardInnerShadow=this.element.querySelector(".stf__hardInnerShadow")}clearShadow(){super.clearShadow(),this.outerShadow.style.cssText="display: none",this.innerShadow.style.cssText="display: none",this.hardShadow.style.cssText="display: none",this.hardInnerShadow.style.cssText="display: none"}reload(){this.element.querySelector(".stf__outerShadow")||this.createShadows()}drawHardInnerShadow(){const t=this.getRect(),e=this.shadow.progress>100?200-this.shadow.progress:this.shadow.progress;let i=(100-e)*(2.5*t.pageWidth)/100+20;i>t.pageWidth&&(i=t.pageWidth);let s=`\n            display: block;\n            z-index: ${(this.getSettings().startZIndex+5).toString(10)};\n            width: ${i}px;\n            height: ${t.height}px;\n            background: linear-gradient(to right,\n                rgba(0, 0, 0, ${this.shadow.opacity*e/100}) 5%,\n                rgba(0, 0, 0, 0) 100%);\n            left: ${t.left+t.width/2}px;\n            transform-origin: 0 0;\n        `;s+=0===this.getDirection()&&this.shadow.progress>100||1===this.getDirection()&&this.shadow.progress<=100?"transform: translate3d(0, 0, 0);":"transform: translate3d(0, 0, 0) rotateY(180deg);",this.hardInnerShadow.style.cssText=s}drawHardOuterShadow(){const t=this.getRect();let e=(100-(this.shadow.progress>100?200-this.shadow.progress:this.shadow.progress))*(2.5*t.pageWidth)/100+20;e>t.pageWidth&&(e=t.pageWidth);let i=`\n            display: block;\n            z-index: ${(this.getSettings().startZIndex+4).toString(10)};\n            width: ${e}px;\n            height: ${t.height}px;\n            background: linear-gradient(to left, rgba(0, 0, 0, ${this.shadow.opacity}) 5%, rgba(0, 0, 0, 0) 100%);\n            left: ${t.left+t.width/2}px;\n            transform-origin: 0 0;\n        `;i+=0===this.getDirection()&&this.shadow.progress>100||1===this.getDirection()&&this.shadow.progress<=100?"transform: translate3d(0, 0, 0) rotateY(180deg);":"transform: translate3d(0, 0, 0);",this.hardShadow.style.cssText=i}drawInnerShadow(){const t=this.getRect(),e=3*this.shadow.width/4,i=0===this.getDirection()?e:0,s=0===this.getDirection()?"to left":"to right",n=this.convertToGlobal(this.shadow.pos),r=this.shadow.angle+3*Math.PI/2,o=[this.pageRect.topLeft,this.pageRect.topRight,this.pageRect.bottomRight,this.pageRect.bottomLeft];let a="polygon( ";for(const t of o){let e=1===this.getDirection()?{x:-t.x+this.shadow.pos.x,y:t.y-this.shadow.pos.y}:{x:t.x-this.shadow.pos.x,y:t.y-this.shadow.pos.y};e=h.GetRotatedPoint(e,{x:i,y:100},r),a+=e.x+"px "+e.y+"px, "}a=a.slice(0,-2),a+=")";const g=`\n            display: block;\n            z-index: ${(this.getSettings().startZIndex+10).toString(10)};\n            width: ${e}px;\n            height: ${2*t.height}px;\n            background: linear-gradient(${s},\n                rgba(0, 0, 0, ${this.shadow.opacity}) 5%,\n                rgba(0, 0, 0, 0.05) 15%,\n                rgba(0, 0, 0, ${this.shadow.opacity}) 35%,\n                rgba(0, 0, 0, 0) 100%);\n            transform-origin: ${i}px 100px;\n            transform: translate3d(${n.x-i}px, ${n.y-100}px, 0) rotate(${r}rad);\n            clip-path: ${a};\n            -webkit-clip-path: ${a};\n        `;this.innerShadow.style.cssText=g}drawOuterShadow(){const t=this.getRect(),e=this.convertToGlobal({x:this.shadow.pos.x,y:this.shadow.pos.y}),i=this.shadow.angle+3*Math.PI/2,s=1===this.getDirection()?this.shadow.width:0,n=0===this.getDirection()?"to right":"to left",r=[{x:0,y:0},{x:t.pageWidth,y:0},{x:t.pageWidth,y:t.height},{x:0,y:t.height}];let o="polygon( ";for(const t of r)if(null!==t){let e=1===this.getDirection()?{x:-t.x+this.shadow.pos.x,y:t.y-this.shadow.pos.y}:{x:t.x-this.shadow.pos.x,y:t.y-this.shadow.pos.y};e=h.GetRotatedPoint(e,{x:s,y:100},i),o+=e.x+"px "+e.y+"px, "}o=o.slice(0,-2),o+=")";const a=`\n            display: block;\n            z-index: ${(this.getSettings().startZIndex+10).toString(10)};\n            width: ${this.shadow.width}px;\n            height: ${2*t.height}px;\n            background: linear-gradient(${n}, rgba(0, 0, 0, ${this.shadow.opacity}), rgba(0, 0, 0, 0));\n            transform-origin: ${s}px 100px;\n            transform: translate3d(${e.x-s}px, ${e.y-100}px, 0) rotate(${i}rad);\n            clip-path: ${o};\n            -webkit-clip-path: ${o};\n        `;this.outerShadow.style.cssText=a}drawLeftPage(){"portrait"!==this.orientation&&null!==this.leftPage&&(1===this.direction&&null!==this.flippingPage&&"hard"===this.flippingPage.getDrawingDensity()?(this.leftPage.getElement().style.zIndex=(this.getSettings().startZIndex+5).toString(10),this.leftPage.setHardDrawingAngle(180+this.flippingPage.getHardAngle()),this.leftPage.draw(this.flippingPage.getDrawingDensity())):this.leftPage.simpleDraw(0))}drawRightPage(){null!==this.rightPage&&(0===this.direction&&null!==this.flippingPage&&"hard"===this.flippingPage.getDrawingDensity()?(this.rightPage.getElement().style.zIndex=(this.getSettings().startZIndex+5).toString(10),this.rightPage.setHardDrawingAngle(180+this.flippingPage.getHardAngle()),this.rightPage.draw(this.flippingPage.getDrawingDensity())):this.rightPage.simpleDraw(1))}drawBottomPage(){if(null===this.bottomPage)return;const t=null!=this.flippingPage?this.flippingPage.getDrawingDensity():null;"portrait"===this.orientation&&1===this.direction||(this.bottomPage.getElement().style.zIndex=(this.getSettings().startZIndex+3).toString(10),this.bottomPage.draw(t))}drawFrame(){this.clear(),this.drawLeftPage(),this.drawRightPage(),this.drawBottomPage(),null!=this.flippingPage&&(this.flippingPage.getElement().style.zIndex=(this.getSettings().startZIndex+5).toString(10),this.flippingPage.draw()),null!=this.shadow&&null!==this.flippingPage&&("soft"===this.flippingPage.getDrawingDensity()?(this.drawOuterShadow(),this.drawInnerShadow()):(this.drawHardOuterShadow(),this.drawHardInnerShadow()))}clear(){for(const t of this.app.getPageCollection().getPages())t!==this.leftPage&&t!==this.rightPage&&t!==this.flippingPage&&t!==this.bottomPage&&(t.getElement().style.cssText="display: none"),t.getTemporaryCopy()!==this.flippingPage&&t.hideTemporaryCopy()}update(){super.update(),null!==this.rightPage&&this.rightPage.setOrientation(1),null!==this.leftPage&&this.leftPage.setOrientation(0)}}class x{constructor(){this._default={startPage:0,size:"fixed",width:0,height:0,minWidth:0,maxWidth:0,minHeight:0,maxHeight:0,drawShadow:!0,flippingTime:1e3,usePortrait:!0,startZIndex:0,autoSize:!0,maxShadowOpacity:1,showCover:!1,mobileScrollSupport:!0,swipeDistance:30,clickEventForward:!0,useMouseEvents:!0,showPageCorners:!0,disableFlipByClick:!1}}getSettings(t){const e=this._default;if(Object.assign(e,t),"stretch"!==e.size&&"fixed"!==e.size)throw new Error('Invalid size type. Available only "fixed" and "stretch" value');if(e.width<=0||e.height<=0)throw new Error("Invalid width or height");if(e.flippingTime<=0)throw new Error("Invalid flipping time");return"stretch"===e.size?(e.minWidth<=0&&(e.minWidth=100),e.maxWidth<e.minWidth&&(e.maxWidth=2e3),e.minHeight<=0&&(e.minHeight=100),e.maxHeight<e.minHeight&&(e.maxHeight=2e3)):(e.minWidth=e.width,e.maxWidth=e.width,e.minHeight=e.height,e.maxHeight=e.height),e}}!function(t,e){void 0===e&&(e={});var i=e.insertAt;if(t&&"undefined"!=typeof document){var s=document.head||document.getElementsByTagName("head")[0],n=document.createElement("style");n.type="text/css","top"===i&&s.firstChild?s.insertBefore(n,s.firstChild):s.appendChild(n),n.styleSheet?n.styleSheet.cssText=t:n.appendChild(document.createTextNode(t))}}(".stf__parent {\n  position: relative;\n  display: block;\n  box-sizing: border-box;\n  transform: translateZ(0);\n\n  -ms-touch-action: pan-y;\n  touch-action: pan-y;\n}\n\n.sft__wrapper {\n  position: relative;\n  width: 100%;\n  box-sizing: border-box;\n}\n\n.stf__parent canvas {\n  position: absolute;\n  width: 100%;\n  height: 100%;\n  left: 0;\n  top: 0;\n}\n\n.stf__block {\n  position: absolute;\n  width: 100%;\n  height: 100%;\n  box-sizing: border-box;\n  perspective: 2000px;\n}\n\n.stf__item {\n  display: none;\n  position: absolute;\n  transform-style: preserve-3d;\n}\n\n.stf__outerShadow {\n  position: absolute;\n  left: 0;\n  top: 0;\n}\n\n.stf__innerShadow {\n  position: absolute;\n  left: 0;\n  top: 0;\n}\n\n.stf__hardShadow {\n  position: absolute;\n  left: 0;\n  top: 0;\n}\n\n.stf__hardInnerShadow {\n  position: absolute;\n  left: 0;\n  top: 0;\n}");t.PageFlip=class extends class{constructor(){this.events=new Map}on(t,e){return this.events.has(t)?this.events.get(t).push(e):this.events.set(t,[e]),this}off(t){this.events.delete(t)}trigger(t,e,i=null){if(this.events.has(t))for(const s of this.events.get(t))s({data:i,object:e})}}{constructor(t,e){super(),this.isUserTouch=!1,this.isUserMove=!1,this.setting=null,this.pages=null,this.setting=(new x).getSettings(e),this.block=t}destroy(){this.ui.destroy(),this.block.remove()}update(){this.render.update(),this.pages.show()}loadFromImages(t){this.ui=new u(this.block,this,this.setting);const e=this.ui.getCanvas();this.render=new d(this,this.setting,e),this.flipController=new g(this.render,this),this.pages=new n(this,this.render,t),this.pages.load(),this.render.start(),this.pages.show(this.setting.startPage),setTimeout(()=>{this.ui.update(),this.trigger("init",this,{page:this.setting.startPage,mode:this.render.getOrientation()})},1)}loadFromHTML(t){this.ui=new c(this.block,this,this.setting,t),this.render=new w(this,this.setting,this.ui.getDistElement()),this.flipController=new g(this.render,this),this.pages=new o(this,this.render,this.ui.getDistElement(),t),this.pages.load(),this.render.start(),this.pages.show(this.setting.startPage),setTimeout(()=>{this.ui.update(),this.trigger("init",this,{page:this.setting.startPage,mode:this.render.getOrientation()})},1)}updateFromImages(t){const e=this.pages.getCurrentPageIndex();this.pages.destroy(),this.pages=new n(this,this.render,t),this.pages.load(),this.pages.show(e),this.trigger("update",this,{page:e,mode:this.render.getOrientation()})}updateFromHtml(t){const e=this.pages.getCurrentPageIndex();this.pages.destroy(),this.pages=new o(this,this.render,this.ui.getDistElement(),t),this.pages.load(),this.ui.updateItems(t),this.render.reload(),this.pages.show(e),this.trigger("update",this,{page:e,mode:this.render.getOrientation()})}clear(){this.pages.destroy(),this.ui.clear()}turnToPrevPage(){this.pages.showPrev()}turnToNextPage(){this.pages.showNext()}turnToPage(t){this.pages.show(t)}flipNext(t="top"){this.flipController.flipNext(t)}flipPrev(t="top"){this.flipController.flipPrev(t)}flip(t,e="top"){this.flipController.flipToPage(t,e)}updateState(t){this.trigger("changeState",this,t)}updatePageIndex(t){this.trigger("flip",this,t)}updateOrientation(t){this.ui.setOrientationStyle(t),this.update(),this.trigger("changeOrientation",this,t)}getPageCount(){return this.pages.getPageCount()}getCurrentPageIndex(){return this.pages.getCurrentPageIndex()}getPage(t){return this.pages.getPage(t)}getRender(){return this.render}getFlipController(){return this.flipController}getOrientation(){return this.render.getOrientation()}getBoundsRect(){return this.render.getRect()}getSettings(){return this.setting}getUI(){return this.ui}getState(){return this.flipController.getState()}getPageCollection(){return this.pages}startUserTouch(t){this.mousePosition=t,this.isUserTouch=!0,this.isUserMove=!1}userMove(t,e){this.isUserTouch||e||!this.setting.showPageCorners?this.isUserTouch&&h.GetDistanceBetweenTwoPoint(this.mousePosition,t)>5&&(this.isUserMove=!0,this.flipController.fold(t)):this.flipController.showCorner(t)}userStop(t,e=!1){this.isUserTouch&&(this.isUserTouch=!1,e||(this.isUserMove?this.flipController.stopMove():this.flipController.flip(t)))}},Object.defineProperty(t,"__esModule",{value:!0})}));
+
+</script>
+  
+
+  <script>
+  (function () {
+    'use strict';
+
+    // Shared Rough.js SVG convenience helper (available when rough.js is bundled)
+    window.FlipbookRough = {
+      create(svgEl, baseSeed = 42) {
+        if (!window.rough || !svgEl) return null;
+        const rc = window.rough.svg(svgEl);
+        let seedCounter = baseSeed;
+        const withSeed = (opts = {}) => ({
+          seed: opts.seed ?? seedCounter++,
+          roughness: 1.5,
+          bowing: 1.3,
+          strokeWidth: 1.7,
+          stroke: '#2B2D34',
+          ...opts,
+        });
+        const add = (node) => { svgEl.appendChild(node); return node; };
+        return {
+          rect: (x, y, w, h, o) => add(rc.rectangle(x, y, w, h, withSeed(o))),
+          circle: (cx, cy, d, o) => add(rc.circle(cx, cy, d, withSeed(o))),
+          ellipse: (cx, cy, w, h, o) => add(rc.ellipse(cx, cy, w, h, withSeed(o))),
+          line: (x1, y1, x2, y2, o) => add(rc.line(x1, y1, x2, y2, withSeed(o))),
+          polygon: (pts, o) => add(rc.polygon(pts, withSeed(o))),
+          path: (d, o) => add(rc.path(d, withSeed(o))),
+          curve: (pts, o) => add(rc.curve(pts, withSeed(o))),
+          text(x, y, content, attrs = {}) {
+            const el = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            el.setAttribute('x', String(x));
+            el.setAttribute('y', String(y));
+            Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+            el.textContent = content;
+            return add(el);
+          },
+        };
+      },
+    };
+
+    const BOOK_DATA = {"title": "《星海图鉴：夜空里的隐形地图》", "style": "atlas", "ageRange": "7–12 岁", "pages": [{"density": "hard", "className": "is-cover page-atlas-cover", "noGrain": true, "label": "封面：星海图鉴 夜空里的隐形地图", "html": "\n        <div class=\"page-canvas\" style=\"padding: 18px;\">\n          <div class=\"at-frame\" style=\"border-color: rgba(215,179,98,0.68);\">\n            <div style=\"text-align:center; margin-top:10px;\">\n              <div style=\"font-size:0.7rem; letter-spacing:0.24em; color:#C8A659; margin-bottom:8px;\">ATLAS COELESTIS · 博物天文图鉴</div>\n              <h2 class=\"at-cover-title\">星海图鉴</h2>\n              <p class=\"at-cover-sub\">夜空里的隐形地图 · 7–12 岁</p>\n            </div>\n\n            <!-- 精密几何金箔星盘 SVG -->\n            <div style=\"flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:8px 0;\">\n              <svg viewBox=\"0 0 340 340\" style=\"width:94%; height:94%; max-height:330px;\" role=\"img\" aria-label=\"复古金箔几何星盘与罗盘指针封面插画\">\n                <circle cx=\"170\" cy=\"170\" r=\"152\" fill=\"none\" stroke=\"url(#gold-foil)\" stroke-width=\"2.2\"/>\n                <circle cx=\"170\" cy=\"170\" r=\"138\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"0.9\" opacity=\"0.7\"/>\n                <circle cx=\"170\" cy=\"170\" r=\"102\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"1\" stroke-dasharray=\"3 4\" opacity=\"0.7\"/>\n                <circle cx=\"170\" cy=\"170\" r=\"64\" fill=\"none\" stroke=\"url(#gold-foil)\" stroke-width=\"1.2\"/>\n                <!-- 偏心黄道环 -->\n                <circle cx=\"186\" cy=\"154\" r=\"96\" fill=\"none\" stroke=\"#E5C576\" stroke-width=\"1.2\" opacity=\"0.82\"/>\n                <line x1=\"322.0\" y1=\"170.0\" x2=\"309.0\" y2=\"170.0\" stroke=\"#D9B462\" stroke-width=\"1.4\" opacity=\"0.9\"/><line x1=\"321.4\" y1=\"183.2\" x2=\"316.9\" y2=\"182.9\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"319.7\" y1=\"196.4\" x2=\"315.3\" y2=\"195.6\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"316.8\" y1=\"209.3\" x2=\"309.1\" y2=\"207.3\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"312.8\" y1=\"222.0\" x2=\"308.6\" y2=\"220.4\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"307.8\" y1=\"234.2\" x2=\"303.7\" y2=\"232.3\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"301.6\" y1=\"246.0\" x2=\"290.4\" y2=\"239.5\" stroke=\"#D9B462\" stroke-width=\"1.4\" opacity=\"0.9\"/><line x1=\"294.5\" y1=\"257.2\" x2=\"290.8\" y2=\"254.6\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"286.4\" y1=\"267.7\" x2=\"283.0\" y2=\"264.8\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"277.5\" y1=\"277.5\" x2=\"271.8\" y2=\"271.8\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"267.7\" y1=\"286.4\" x2=\"264.8\" y2=\"283.0\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"257.2\" y1=\"294.5\" x2=\"254.6\" y2=\"290.8\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"246.0\" y1=\"301.6\" x2=\"239.5\" y2=\"290.4\" stroke=\"#D9B462\" stroke-width=\"1.4\" opacity=\"0.9\"/><line x1=\"234.2\" y1=\"307.8\" x2=\"232.3\" y2=\"303.7\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"222.0\" y1=\"312.8\" x2=\"220.4\" y2=\"308.6\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"209.3\" y1=\"316.8\" x2=\"207.3\" y2=\"309.1\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"196.4\" y1=\"319.7\" x2=\"195.6\" y2=\"315.3\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"183.2\" y1=\"321.4\" x2=\"182.9\" y2=\"316.9\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"170.0\" y1=\"322.0\" x2=\"170.0\" y2=\"309.0\" stroke=\"#D9B462\" stroke-width=\"1.4\" opacity=\"0.9\"/><line x1=\"156.8\" y1=\"321.4\" x2=\"157.1\" y2=\"316.9\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"143.6\" y1=\"319.7\" x2=\"144.4\" y2=\"315.3\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"130.7\" y1=\"316.8\" x2=\"132.7\" y2=\"309.1\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"118.0\" y1=\"312.8\" x2=\"119.6\" y2=\"308.6\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"105.8\" y1=\"307.8\" x2=\"107.7\" y2=\"303.7\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"94.0\" y1=\"301.6\" x2=\"100.5\" y2=\"290.4\" stroke=\"#D9B462\" stroke-width=\"1.4\" opacity=\"0.9\"/><line x1=\"82.8\" y1=\"294.5\" x2=\"85.4\" y2=\"290.8\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"72.3\" y1=\"286.4\" x2=\"75.2\" y2=\"283.0\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"62.5\" y1=\"277.5\" x2=\"68.2\" y2=\"271.8\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"53.6\" y1=\"267.7\" x2=\"57.0\" y2=\"264.8\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"45.5\" y1=\"257.2\" x2=\"49.2\" y2=\"254.6\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"38.4\" y1=\"246.0\" x2=\"49.6\" y2=\"239.5\" stroke=\"#D9B462\" stroke-width=\"1.4\" opacity=\"0.9\"/><line x1=\"32.2\" y1=\"234.2\" x2=\"36.3\" y2=\"232.3\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"27.2\" y1=\"222.0\" x2=\"31.4\" y2=\"220.4\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"23.2\" y1=\"209.3\" x2=\"30.9\" y2=\"207.3\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"20.3\" y1=\"196.4\" x2=\"24.7\" y2=\"195.6\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"18.6\" y1=\"183.2\" x2=\"23.1\" y2=\"182.9\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"18.0\" y1=\"170.0\" x2=\"31.0\" y2=\"170.0\" stroke=\"#D9B462\" stroke-width=\"1.4\" opacity=\"0.9\"/><line x1=\"18.6\" y1=\"156.8\" x2=\"23.1\" y2=\"157.1\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"20.3\" y1=\"143.6\" x2=\"24.7\" y2=\"144.4\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"23.2\" y1=\"130.7\" x2=\"30.9\" y2=\"132.7\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"27.2\" y1=\"118.0\" x2=\"31.4\" y2=\"119.6\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"32.2\" y1=\"105.8\" x2=\"36.3\" y2=\"107.7\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"38.4\" y1=\"94.0\" x2=\"49.6\" y2=\"100.5\" stroke=\"#D9B462\" stroke-width=\"1.4\" opacity=\"0.9\"/><line x1=\"45.5\" y1=\"82.8\" x2=\"49.2\" y2=\"85.4\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"53.6\" y1=\"72.3\" x2=\"57.0\" y2=\"75.2\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"62.5\" y1=\"62.5\" x2=\"68.2\" y2=\"68.2\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"72.3\" y1=\"53.6\" x2=\"75.2\" y2=\"57.0\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"82.8\" y1=\"45.5\" x2=\"85.4\" y2=\"49.2\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"94.0\" y1=\"38.4\" x2=\"100.5\" y2=\"49.6\" stroke=\"#D9B462\" stroke-width=\"1.4\" opacity=\"0.9\"/><line x1=\"105.8\" y1=\"32.2\" x2=\"107.7\" y2=\"36.3\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"118.0\" y1=\"27.2\" x2=\"119.6\" y2=\"31.4\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"130.7\" y1=\"23.2\" x2=\"132.7\" y2=\"30.9\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"143.6\" y1=\"20.3\" x2=\"144.4\" y2=\"24.7\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"156.8\" y1=\"18.6\" x2=\"157.1\" y2=\"23.1\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"170.0\" y1=\"18.0\" x2=\"170.0\" y2=\"31.0\" stroke=\"#D9B462\" stroke-width=\"1.4\" opacity=\"0.9\"/><line x1=\"183.2\" y1=\"18.6\" x2=\"182.9\" y2=\"23.1\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"196.4\" y1=\"20.3\" x2=\"195.6\" y2=\"24.7\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"209.3\" y1=\"23.2\" x2=\"207.3\" y2=\"30.9\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"222.0\" y1=\"27.2\" x2=\"220.4\" y2=\"31.4\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"234.2\" y1=\"32.2\" x2=\"232.3\" y2=\"36.3\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"246.0\" y1=\"38.4\" x2=\"239.5\" y2=\"49.6\" stroke=\"#D9B462\" stroke-width=\"1.4\" opacity=\"0.9\"/><line x1=\"257.2\" y1=\"45.5\" x2=\"254.6\" y2=\"49.2\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"267.7\" y1=\"53.6\" x2=\"264.8\" y2=\"57.0\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"277.5\" y1=\"62.5\" x2=\"271.8\" y2=\"68.2\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"286.4\" y1=\"72.3\" x2=\"283.0\" y2=\"75.2\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"294.5\" y1=\"82.8\" x2=\"290.8\" y2=\"85.4\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"301.6\" y1=\"94.0\" x2=\"290.4\" y2=\"100.5\" stroke=\"#D9B462\" stroke-width=\"1.4\" opacity=\"0.9\"/><line x1=\"307.8\" y1=\"105.8\" x2=\"303.7\" y2=\"107.7\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"312.8\" y1=\"118.0\" x2=\"308.6\" y2=\"119.6\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"316.8\" y1=\"130.7\" x2=\"309.1\" y2=\"132.7\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"319.7\" y1=\"143.6\" x2=\"315.3\" y2=\"144.4\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"321.4\" y1=\"156.8\" x2=\"316.9\" y2=\"157.1\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/>\n\n                <!-- 十字天球经纬线 -->\n                <line x1=\"18\" y1=\"170\" x2=\"322\" y2=\"170\" stroke=\"#C89B3C\" stroke-width=\"0.7\" opacity=\"0.45\"/>\n                <line x1=\"170\" y1=\"18\" x2=\"170\" y2=\"322\" stroke=\"#C89B3C\" stroke-width=\"0.7\" opacity=\"0.45\"/>\n                <line x1=\"62\" y1=\"62\" x2=\"278\" y2=\"278\" stroke=\"#C89B3C\" stroke-width=\"0.6\" opacity=\"0.35\"/>\n                <line x1=\"278\" y1=\"62\" x2=\"62\" y2=\"278\" stroke=\"#C89B3C\" stroke-width=\"0.6\" opacity=\"0.35\"/>\n\n                <!-- 中央八芒罗盘金星 -->\n                <polygon points=\"170,74 182,158 266,170 182,182 170,266 158,182 74,170 158,158\" fill=\"url(#gold-foil)\"/>\n                <polygon points=\"170,118 179,161 222,170 179,179 170,222 161,179 118,170 161,161\" fill=\"#162338\"/>\n                <circle cx=\"170\" cy=\"170\" r=\"10\" fill=\"url(#gold-foil)\"/>\n\n                <!-- 四角小型月相点缀 -->\n                \n    <g>\n      <circle cx=\"52\" cy=\"52\" r=\"13\" fill=\"#192942\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n      <path d=\"M 52 39 A 13 13 0 0 1 52 65 A 6.8 13 0 0 0 52 39 Z\" fill=\"#F4E3B2\"/>\n      <circle cx=\"52\" cy=\"52\" r=\"13\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n    </g>\n  \n                \n    <g>\n      <circle cx=\"288\" cy=\"52\" r=\"13\" fill=\"#192942\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n      <circle cx=\"288\" cy=\"52\" r=\"13\" fill=\"#F4E3B2\"/>\n        <circle cx=\"284.75\" cy=\"49.66\" r=\"2.86\" fill=\"#D6C08A\" opacity=\"0.5\"/>\n        <circle cx=\"290.86\" cy=\"53.82\" r=\"3.6400000000000006\" fill=\"#D6C08A\" opacity=\"0.45\"/>\n        <circle cx=\"286.96\" cy=\"56.42\" r=\"1.95\" fill=\"#D6C08A\" opacity=\"0.4\"/>\n      <circle cx=\"288\" cy=\"52\" r=\"13\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n    </g>\n  \n                \n    <g>\n      <circle cx=\"52\" cy=\"288\" r=\"13\" fill=\"#192942\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n      <path d=\"M 52 275 A 13 13 0 0 1 52 301 L 52 275 Z\" fill=\"#F4E3B2\"/>\n      <circle cx=\"52\" cy=\"288\" r=\"13\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n    </g>\n  \n                \n    <g>\n      <circle cx=\"288\" cy=\"288\" r=\"13\" fill=\"#192942\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n      <path d=\"M 288 275 A 13 13 0 0 0 288 301 L 288 275 Z\" fill=\"#F4E3B2\"/>\n      <circle cx=\"288\" cy=\"288\" r=\"13\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n    </g>\n  \n              </svg>\n            </div>\n\n            <div style=\"display:flex; justify-content:space-between; align-items:center; font-size:0.7rem; color:#C9B484; padding:0 4px;\">\n              <span>天文博物图鉴 · PLATE I–II</span>\n            </div>\n          </div>\n\n          <div class=\"cover-turn-cue\" style=\"right:28px; bottom:26px; background:linear-gradient(135deg,#E4C272,#B88A30); color:#131E31;\">开启星图 →</div>\n        </div>\n      "}, {"density": "soft", "className": "page-atlas", "label": "第 2 页：把群星连成永不迷路的地图", "html": "\n        <div class=\"page-canvas\" style=\"padding: 18px 20px;\">\n          <div class=\"at-frame\">\n            <div class=\"at-plate-label\">CHAPTER I · 寻星之法</div>\n            <h2 class=\"at-heading\">古人如何把星星连成地图？</h2>\n            <div class=\"at-rule\"></div>\n\n            <p class=\"at-body\">\n              在没有手机导航的年代，航海家只要抬头望向北方夜空，就能立刻知道方向。古人把明亮的恒星想象成勺子、国王与大熊，并用假想的线条将它们连成<strong>星官与星座</strong>。\n            </p>\n            <p class=\"at-body\">\n              北天最著名的向导是<strong>北斗七星</strong>。只要把勺口最外侧的两颗星——<strong>天璇</strong>与<strong>天枢</strong>连成一条直线，再向勺口外侧延长约 <strong>5 倍距离</strong>，就会稳稳指向几乎纹丝不动的<strong>北极星</strong>！\n            </p>\n\n            <!-- 铜版画：星等大小比例尺 -->\n            <div style=\"margin:8px 0; padding:10px 12px; border:1px solid rgba(168,128,52,0.42); border-radius:4px; background:#FBF7EC;\">\n              <div style=\"font-size:0.72rem; font-weight:700; color:#8A6523; text-align:center; letter-spacing:0.1em; margin-bottom:6px;\">\n                视星等比例尺（数字越小，星星越亮）\n              </div>\n              <svg viewBox=\"0 0 340 62\" style=\"width:100%; height:56px; display:block;\" role=\"img\" aria-label=\"一等星到五等星亮度圆点对比比例尺\">\n                <line x1=\"20\" y1=\"26\" x2=\"320\" y2=\"26\" stroke=\"#C89B3C\" stroke-width=\"0.9\" stroke-dasharray=\"2 3\"/>\n                <g text-anchor=\"middle\" font-family=\"Noto Sans SC, sans-serif\" font-size=\"10.5\" fill=\"#2A3342\">\n                  <circle cx=\"46\" cy=\"26\" r=\"8.5\" fill=\"#162338\" stroke=\"#C89B3C\" stroke-width=\"1.5\"/>\n                  <text x=\"46\" y=\"52\">1 等星</text>\n                  <circle cx=\"110\" cy=\"26\" r=\"6.5\" fill=\"#162338\" stroke=\"#C89B3C\" stroke-width=\"1.2\"/>\n                  <text x=\"110\" y=\"52\">2 等星</text>\n                  <circle cx=\"174\" cy=\"26\" r=\"5\" fill=\"#162338\"/>\n                  <text x=\"174\" y=\"52\">3 等星</text>\n                  <circle cx=\"236\" cy=\"26\" r=\"3.6\" fill=\"#162338\"/>\n                  <text x=\"236\" y=\"52\">4 等星</text>\n                  <circle cx=\"294\" cy=\"26\" r=\"2.3\" fill=\"#162338\"/>\n                  <text x=\"294\" y=\"52\">5 等星</text>\n                </g>\n              </svg>\n            </div>\n\n            <!-- 底部精致铜版罗盘图解 -->\n            <div style=\"flex:1; min-height:0; display:flex; align-items:center; gap:12px; margin-top:4px;\">\n              <svg width=\"96\" height=\"96\" viewBox=\"0 0 110 110\" style=\"flex-shrink:0;\" aria-hidden=\"true\">\n                <circle cx=\"55\" cy=\"55\" r=\"46\" fill=\"none\" stroke=\"#8F6E32\" stroke-width=\"1.3\"/>\n                <circle cx=\"55\" cy=\"55\" r=\"38\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"0.8\" stroke-dasharray=\"2 2\"/>\n                <polygon points=\"55,10 62,55 55,100 48,55\" fill=\"#162338\"/>\n                <polygon points=\"55,10 62,55 55,55\" fill=\"#C89B3C\"/>\n                <polygon points=\"10,55 55,48 100,55 55,62\" fill=\"#8F6E32\" opacity=\"0.5\"/>\n                <text x=\"55\" y=\"9\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#A8643B\">N</text>\n              </svg>\n              <div style=\"font-family:var(--font-sans); font-size:0.76rem; line-height:1.6; color:#3B424F;\">\n                <strong style=\"color:#162338; display:block; margin-bottom:2px;\">观测实验提示：</strong>\n                请观察右侧《图版 I》深蓝星图。先试试不借助连线，你能在满天星斗中直接认出北斗七星的勺子吗？再点击下方黄铜按钮开启透视层验证！\n              </div>\n            </div>\n\n            <div class=\"page-folio\" style=\"color:#6E5A35;\">\n              <span>星海图鉴</span>\n              <span>II</span>\n            </div>\n          </div>\n        </div>\n      "}, {"density": "soft", "className": "page-atlas-plate", "noGrain": true, "label": "第 3 页：北天星海铜版图版与互动连线透视", "html": "\n        <div class=\"page-canvas\" style=\"padding: 18px 20px;\">\n          <div class=\"at-frame\" style=\"border-color: rgba(215,179,98,0.58);\">\n            <div class=\"at-plate-label\">PLATE I · 北天恒星与寻北星图</div>\n\n            <div style=\"flex:1; min-height:0; position:relative;\" data-star-plate class=\"at-show-lines\">\n              <svg viewBox=\"0 0 384 390\" style=\"width:100%; height:100%; display:block;\" role=\"img\" aria-label=\"普鲁士蓝底金线北天星图：包含北斗七星、北极星与仙后座，可切换星官连线和五倍寻北线\">\n                <!-- 天球极坐标网格 -->\n                <g stroke=\"#C89B3C\" opacity=\"0.22\" fill=\"none\">\n                  <circle cx=\"204\" cy=\"140\" r=\"56\" stroke-width=\"0.8\"/>\n                  <circle cx=\"204\" cy=\"140\" r=\"118\" stroke-width=\"0.9\"/>\n                  <circle cx=\"204\" cy=\"140\" r=\"178\" stroke-width=\"0.8\" stroke-dasharray=\"3 4\"/>\n                  <line x1=\"204\" y1=\"8\" x2=\"204\" y2=\"382\" stroke-width=\"0.7\"/>\n                  <line x1=\"10\" y1=\"140\" x2=\"374\" y2=\"140\" stroke-width=\"0.7\"/>\n                  <line x1=\"60\" y1=\"16\" x2=\"348\" y2=\"264\" stroke-width=\"0.6\"/>\n                  <line x1=\"348\" y1=\"16\" x2=\"60\" y2=\"264\" stroke-width=\"0.6\"/>\n                </g>\n\n                <!-- 背景闪烁微星 -->\n                <circle cx=\"42\" cy=\"56\" r=\"1.1\" fill=\"#F3E5BE\" opacity=\"0.55\" class=\"anim-twinkle\"/><circle cx=\"86\" cy=\"34\" r=\"1.3\" fill=\"#F3E5BE\" opacity=\"0.55\" class=\"\"/><circle cx=\"148\" cy=\"42\" r=\"0.9\" fill=\"#F3E5BE\" opacity=\"0.55\" class=\"\"/><circle cx=\"284\" cy=\"38\" r=\"1.2\" fill=\"#F3E5BE\" opacity=\"0.55\" class=\"anim-twinkle\"/><circle cx=\"352\" cy=\"62\" r=\"1\" fill=\"#F3E5BE\" opacity=\"0.55\" class=\"\"/><circle cx=\"32\" cy=\"148\" r=\"1\" fill=\"#F3E5BE\" opacity=\"0.55\" class=\"\"/><circle cx=\"74\" cy=\"212\" r=\"1.2\" fill=\"#F3E5BE\" opacity=\"0.55\" class=\"anim-twinkle\"/><circle cx=\"44\" cy=\"286\" r=\"1.4\" fill=\"#F3E5BE\" opacity=\"0.55\" class=\"\"/><circle cx=\"116\" cy=\"314\" r=\"1\" fill=\"#F3E5BE\" opacity=\"0.55\" class=\"\"/><circle cx=\"218\" cy=\"336\" r=\"1.1\" fill=\"#F3E5BE\" opacity=\"0.55\" class=\"anim-twinkle\"/><circle cx=\"336\" cy=\"268\" r=\"1.3\" fill=\"#F3E5BE\" opacity=\"0.55\" class=\"\"/><circle cx=\"362\" cy=\"184\" r=\"1\" fill=\"#F3E5BE\" opacity=\"0.55\" class=\"\"/><circle cx=\"310\" cy=\"128\" r=\"1.1\" fill=\"#F3E5BE\" opacity=\"0.55\" class=\"anim-twinkle\"/><circle cx=\"190\" cy=\"96\" r=\"0.9\" fill=\"#F3E5BE\" opacity=\"0.55\" class=\"\"/><circle cx=\"254\" cy=\"218\" r=\"1\" fill=\"#F3E5BE\" opacity=\"0.55\" class=\"\"/><circle cx=\"136\" cy=\"128\" r=\"1.2\" fill=\"#F3E5BE\" opacity=\"0.55\" class=\"anim-twinkle\"/><circle cx=\"294\" cy=\"318\" r=\"1.2\" fill=\"#F3E5BE\" opacity=\"0.55\" class=\"\"/><circle cx=\"68\" cy=\"92\" r=\"0.9\" fill=\"#F3E5BE\" opacity=\"0.55\" class=\"\"/><circle cx=\"344\" cy=\"326\" r=\"1\" fill=\"#F3E5BE\" opacity=\"0.55\" class=\"anim-twinkle\"/><circle cx=\"164\" cy=\"298\" r=\"1.1\" fill=\"#F3E5BE\" opacity=\"0.55\" class=\"\"/>\n\n                <!-- 可切换图层 1：金色星官连线与星名 -->\n                <g class=\"at-constellation-lines\">\n                  <!-- 北斗七星连线 -->\n                  <polyline points=\"62,256 102,248 134,264 166,282 178,322 228,314 220,270 166,282\"\n                    fill=\"none\" stroke=\"#E5C068\" stroke-width=\"1.5\" opacity=\"0.9\"/>\n                  <!-- 小熊座简线 -->\n                  <polyline points=\"204,140 232,164 252,188 274,198 290,180 278,162 252,188\"\n                    fill=\"none\" stroke=\"#9FC2DE\" stroke-width=\"1.1\" stroke-dasharray=\"3 3\" opacity=\"0.78\"/>\n                  <!-- 仙后座 W 连线 -->\n                  <polyline points=\"242,46 274,76 306,62 332,94 360,72\"\n                    fill=\"none\" stroke=\"#E5C068\" stroke-width=\"1.4\" opacity=\"0.85\"/>\n\n                  <g font-family=\"Noto Sans SC, sans-serif\" font-size=\"10.5\" fill=\"#F2DC9B\">\n                    <text x=\"48\" y=\"244\">摇光</text>\n                    <text x=\"90\" y=\"236\">开阳</text>\n                    <text x=\"128\" y=\"252\">玉衡</text>\n                    <text x=\"148\" y=\"298\">天权</text>\n                    <text x=\"164\" y=\"340\">天玑</text>\n                    <text x=\"234\" y=\"330\">天璇</text>\n                    <text x=\"232\" y=\"272\">天枢</text>\n                    <text x=\"218\" y=\"132\" font-size=\"12\" font-weight=\"700\" fill=\"#FFE79E\">★ 北极星（勾陈一）</text>\n                    <text x=\"268\" y=\"42\" font-size=\"11\" fill=\"#D9B972\">仙后座（W 形）</text>\n                    <text x=\"78\" y=\"362\" font-size=\"11.5\" font-weight=\"700\" fill=\"#E5C068\">大熊座 · 北斗七星</text>\n                  </g>\n                </g>\n\n                <!-- 可切换图层 2：5 倍延长寻北辅助线（天璇 → 天枢 → 北极星） -->\n                <g class=\"at-polaris-guide\">\n                  <line x1=\"228\" y1=\"314\" x2=\"204\" y2=\"140\" stroke=\"#F49D56\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/>\n                  <circle cx=\"204\" cy=\"140\" r=\"18\" fill=\"none\" stroke=\"#F49D56\" stroke-width=\"1.5\" stroke-dasharray=\"3 2\"/>\n                  <rect x=\"220\" y=\"200\" width=\"108\" height=\"24\" rx=\"4\" fill=\"rgba(20,33,54,0.9)\" stroke=\"#F49D56\" stroke-width=\"1\"/>\n                  <text x=\"274\" y=\"216\" text-anchor=\"middle\" font-family=\"Noto Sans SC, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#FFD3A8\">延长约 5 倍距离 ↑</text>\n                </g>\n\n                <!-- 核心恒星发光星点（始终常亮） -->\n                <!-- 北极星（主焦点） -->\n                <g>\n                  <circle cx=\"204\" cy=\"140\" r=\"9\" fill=\"#FFE89E\" opacity=\"0.22\"/>\n                  <polygon points=\"204,131 206.5,137.5 213,140 206.5,142.5 204,149 201.5,142.5 195,140 201.5,137.5\" fill=\"#FFF2BF\"/>\n                </g>\n                <!-- 北斗七星 7 颗亮星 -->\n                <g fill=\"#FFF5D6\">\n                  <circle cx=\"62\" cy=\"256\" r=\"4\"/>\n                  <circle cx=\"102\" cy=\"248\" r=\"4.2\"/>\n                  <circle cx=\"134\" cy=\"264\" r=\"4.5\"/>\n                  <circle cx=\"166\" cy=\"282\" r=\"3.4\"/>\n                  <circle cx=\"178\" cy=\"322\" r=\"3.9\"/>\n                  <circle cx=\"228\" cy=\"314\" r=\"4.3\"/>\n                  <circle cx=\"220\" cy=\"270\" r=\"4.8\"/>\n                </g>\n                <!-- 小熊座其余星点 -->\n                <g fill=\"#C9E0F2\">\n                  <circle cx=\"232\" cy=\"164\" r=\"2.4\"/>\n                  <circle cx=\"252\" cy=\"188\" r=\"2.6\"/>\n                  <circle cx=\"274\" cy=\"198\" r=\"3.2\"/>\n                  <circle cx=\"290\" cy=\"180\" r=\"3.4\"/>\n                  <circle cx=\"278\" cy=\"162\" r=\"2.6\"/>\n                </g>\n                <!-- 仙后座 5 颗星 -->\n                <g fill=\"#FFECC0\">\n                  <circle cx=\"242\" cy=\"46\" r=\"3.4\"/>\n                  <circle cx=\"274\" cy=\"76\" r=\"3.8\"/>\n                  <circle cx=\"306\" cy=\"62\" r=\"3.6\"/>\n                  <circle cx=\"332\" cy=\"94\" r=\"3.8\"/>\n                  <circle cx=\"360\" cy=\"72\" r=\"3.2\"/>\n                </g>\n              </svg>\n            </div>\n\n            <div class=\"at-plate-toolbar\">\n              <button type=\"button\" class=\"at-brass-btn\" data-interactive data-star-lines aria-pressed=\"true\">星官连线：开</button>\n              <button type=\"button\" class=\"at-brass-btn\" data-interactive data-polaris-line aria-pressed=\"false\">5 倍寻北线：关</button>\n            </div>\n\n            <div class=\"page-folio\" style=\"color:#E2CFA0; opacity:0.95;\">\n              <span>点击黄铜按钮切换星图图层</span>\n              <span>III</span>\n            </div>\n          </div>\n        </div>\n      "}, {"density": "soft", "className": "page-atlas", "label": "第 4 页：月亮的 29.5 天变形记", "html": "\n        <div class=\"page-canvas\" style=\"padding: 18px 20px;\">\n          <div class=\"at-frame\">\n            <div class=\"at-plate-label\">CHAPTER II · 月相盈亏</div>\n            <h2 class=\"at-heading\">月亮真的会“缺一块”吗？</h2>\n            <div class=\"at-rule\"></div>\n\n            <p class=\"at-body\">\n              月亮自己并不发光，它像一面在太空漫步的银白色大镜子，反射太阳的光芒。无论哪一天，月球其实永远有<strong>整整一半</strong>被太阳照亮！\n            </p>\n            <p class=\"at-body\">\n              我们之所以看到弯弓、半圆和满盘，是因为月球绕地球公转一周需要 <strong>29.5 天</strong>，我们从地球观察它“被照亮那一半”的角度每天都在悄悄变化。\n            </p>\n\n            <div style=\"flex:1; min-height:0; margin-top:4px; border:1px solid rgba(168,128,52,0.35); border-radius:4px; background:#FBF7EC; padding:6px;\">\n              \n    <svg viewBox=\"0 0 384 296\" style=\"width:100%; height:100%; display:block;\" role=\"img\" aria-label=\"太阳光线、地球与八个月相公转位置精密版画图\">\n      <!-- 右侧太阳平行光束 -->\n      <g stroke=\"#C89B3C\" stroke-width=\"1\" stroke-dasharray=\"3 3\" opacity=\"0.65\">\n        <line x1=\"336\" y1=\"54\" x2=\"380\" y2=\"54\"/>\n        <line x1=\"342\" y1=\"100\" x2=\"380\" y2=\"100\"/>\n        <line x1=\"344\" y1=\"148\" x2=\"380\" y2=\"148\"/>\n        <line x1=\"342\" y1=\"196\" x2=\"380\" y2=\"196\"/>\n        <line x1=\"336\" y1=\"242\" x2=\"380\" y2=\"242\"/>\n      </g>\n      <text x=\"364\" y=\"34\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#A8643B\">太阳光</text>\n      <text x=\"364\" y=\"47\" text-anchor=\"middle\" font-size=\"10\" fill=\"#A8643B\">←←←</text>\n\n      <!-- 轨道双虚线圆 -->\n      <circle cx=\"192\" cy=\"148\" r=\"104\" fill=\"none\" stroke=\"#8F6E32\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/>\n      <circle cx=\"192\" cy=\"148\" r=\"68\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"0.7\" opacity=\"0.5\"/>\n\n      <!-- 中心地球铜版画 -->\n      <circle cx=\"192\" cy=\"148\" r=\"24\" fill=\"#295978\" stroke=\"#162338\" stroke-width=\"1.4\"/>\n      <path d=\"M 180 140 Q 190 134 197 144 Q 204 153 188 162 Q 176 154 180 140 Z\" fill=\"#6F9A78\" opacity=\"0.9\"/>\n      <!-- 地球背光夜半球半影 -->\n      <path d=\"M 192 124 A 24 24 0 0 0 192 172 Z\" fill=\"#111C2E\" opacity=\"0.46\"/>\n      <text x=\"192\" y=\"187\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#162338\">地球 · 北极俯视</text>\n\n      \n    <g>\n      <circle cx=\"296\" cy=\"148\" r=\"14\" fill=\"#192942\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n      \n      <circle cx=\"296\" cy=\"148\" r=\"14\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n    </g>\n  <text x=\"322.0\" y=\"152.0\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#2A3342\">新月</text>\n    <g>\n      <circle cx=\"265.53910524340097\" cy=\"74.46089475659906\" r=\"14\" fill=\"#192942\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n      <path d=\"M 265.53910524340097 60.46089475659906 A 14 14 0 0 1 265.53910524340097 88.46089475659906 A 7.3 14 0 0 0 265.53910524340097 60.46089475659906 Z\" fill=\"#F4E3B2\"/>\n      <circle cx=\"265.53910524340097\" cy=\"74.46089475659906\" r=\"14\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n    </g>\n  <text x=\"283.9\" y=\"60.8\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#2A3342\">蛾眉月</text>\n    <g>\n      <circle cx=\"192\" cy=\"44\" r=\"14\" fill=\"#192942\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n      <path d=\"M 192 30 A 14 14 0 0 1 192 58 L 192 30 Z\" fill=\"#F4E3B2\"/>\n      <circle cx=\"192\" cy=\"44\" r=\"14\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n    </g>\n  <text x=\"192.0\" y=\"23.0\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#2A3342\">上弦月</text>\n    <g>\n      <circle cx=\"118.46089475659906\" cy=\"74.46089475659905\" r=\"14\" fill=\"#192942\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n      <path d=\"M 118.46089475659906 60.460894756599046 A 14 14 0 0 1 118.46089475659906 88.46089475659905 A 7.3 14 0 0 1 118.46089475659906 60.460894756599046 Z\" fill=\"#F4E3B2\"/>\n      <circle cx=\"118.46089475659906\" cy=\"74.46089475659905\" r=\"14\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n    </g>\n  <text x=\"100.1\" y=\"60.8\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#2A3342\">盈凸月</text>\n    <g>\n      <circle cx=\"88\" cy=\"148\" r=\"14\" fill=\"#192942\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n      <circle cx=\"88\" cy=\"148\" r=\"14\" fill=\"#F4E3B2\"/>\n        <circle cx=\"84.5\" cy=\"145.48\" r=\"3.08\" fill=\"#D6C08A\" opacity=\"0.5\"/>\n        <circle cx=\"91.08\" cy=\"149.96\" r=\"3.9200000000000004\" fill=\"#D6C08A\" opacity=\"0.45\"/>\n        <circle cx=\"86.88\" cy=\"152.76\" r=\"2.1\" fill=\"#D6C08A\" opacity=\"0.4\"/>\n      <circle cx=\"88\" cy=\"148\" r=\"14\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n    </g>\n  <text x=\"62.0\" y=\"152.0\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#2A3342\">满月</text>\n    <g>\n      <circle cx=\"118.46089475659905\" cy=\"221.53910524340094\" r=\"14\" fill=\"#192942\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n      <path d=\"M 118.46089475659905 207.53910524340094 A 14 14 0 0 0 118.46089475659905 235.53910524340094 A 7.3 14 0 0 0 118.46089475659905 207.53910524340094 Z\" fill=\"#F4E3B2\"/>\n      <circle cx=\"118.46089475659905\" cy=\"221.53910524340094\" r=\"14\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n    </g>\n  <text x=\"100.1\" y=\"243.2\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#2A3342\">亏凸月</text>\n    <g>\n      <circle cx=\"191.99999999999997\" cy=\"252\" r=\"14\" fill=\"#192942\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n      <path d=\"M 191.99999999999997 238 A 14 14 0 0 0 191.99999999999997 266 L 191.99999999999997 238 Z\" fill=\"#F4E3B2\"/>\n      <circle cx=\"191.99999999999997\" cy=\"252\" r=\"14\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n    </g>\n  <text x=\"192.0\" y=\"281.0\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#2A3342\">下弦月</text>\n    <g>\n      <circle cx=\"265.5391052434009\" cy=\"221.53910524340097\" r=\"14\" fill=\"#192942\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n      <path d=\"M 265.5391052434009 207.53910524340097 A 14 14 0 0 0 265.5391052434009 235.53910524340097 A 7.3 14 0 0 1 265.5391052434009 207.53910524340097 Z\" fill=\"#F4E3B2\"/>\n      <circle cx=\"265.5391052434009\" cy=\"221.53910524340097\" r=\"14\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n    </g>\n  <text x=\"283.9\" y=\"243.2\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#2A3342\">残月</text>\n    </svg>\n  \n            </div>\n\n            <div class=\"page-folio\" style=\"color:#6E5A35;\">\n              <span>星海图鉴</span>\n              <span>IV</span>\n            </div>\n          </div>\n        </div>\n      "}, {"density": "soft", "className": "page-atlas", "label": "第 5 页：互动月相观测仪", "html": "\n        <div class=\"page-canvas\" style=\"padding: 18px 20px;\">\n          <div class=\"at-frame\">\n            <div class=\"at-plate-label\">PLATE II · 互动月相观测窗</div>\n            <h2 class=\"at-heading\" style=\"font-size:1.18rem;\">转动你的纸面天文仪</h2>\n\n            <!-- 观测仪大圆窗 -->\n            <div style=\"display:flex; justify-content:center; margin:4px 0 6px;\">\n              <svg width=\"184\" height=\"184\" viewBox=\"0 0 200 200\" data-moon-dial role=\"img\" aria-label=\"互动月相观测窗口\">\n                <rect x=\"6\" y=\"6\" width=\"188\" height=\"188\" rx=\"94\" fill=\"#142136\" stroke=\"url(#gold-foil)\" stroke-width=\"3\"/>\n                <circle cx=\"100\" cy=\"100\" r=\"82\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"0.9\" stroke-dasharray=\"2 3\"/>\n                <line x1=\"192.0\" y1=\"100.0\" x2=\"179.0\" y2=\"100.0\" stroke=\"#D9B462\" stroke-width=\"1.4\" opacity=\"0.9\"/><line x1=\"188.9\" y1=\"123.8\" x2=\"181.1\" y2=\"121.7\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"179.7\" y1=\"146.0\" x2=\"168.4\" y2=\"139.5\" stroke=\"#D9B462\" stroke-width=\"1.4\" opacity=\"0.9\"/><line x1=\"165.1\" y1=\"165.1\" x2=\"159.4\" y2=\"159.4\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"146.0\" y1=\"179.7\" x2=\"139.5\" y2=\"168.4\" stroke=\"#D9B462\" stroke-width=\"1.4\" opacity=\"0.9\"/><line x1=\"123.8\" y1=\"188.9\" x2=\"121.7\" y2=\"181.1\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"100.0\" y1=\"192.0\" x2=\"100.0\" y2=\"179.0\" stroke=\"#D9B462\" stroke-width=\"1.4\" opacity=\"0.9\"/><line x1=\"76.2\" y1=\"188.9\" x2=\"78.3\" y2=\"181.1\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"54.0\" y1=\"179.7\" x2=\"60.5\" y2=\"168.4\" stroke=\"#D9B462\" stroke-width=\"1.4\" opacity=\"0.9\"/><line x1=\"34.9\" y1=\"165.1\" x2=\"40.6\" y2=\"159.4\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"20.3\" y1=\"146.0\" x2=\"31.6\" y2=\"139.5\" stroke=\"#D9B462\" stroke-width=\"1.4\" opacity=\"0.9\"/><line x1=\"11.1\" y1=\"123.8\" x2=\"18.9\" y2=\"121.7\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"8.0\" y1=\"100.0\" x2=\"21.0\" y2=\"100.0\" stroke=\"#D9B462\" stroke-width=\"1.4\" opacity=\"0.9\"/><line x1=\"11.1\" y1=\"76.2\" x2=\"18.9\" y2=\"78.3\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"20.3\" y1=\"54.0\" x2=\"31.6\" y2=\"60.5\" stroke=\"#D9B462\" stroke-width=\"1.4\" opacity=\"0.9\"/><line x1=\"34.9\" y1=\"34.9\" x2=\"40.6\" y2=\"40.6\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"54.0\" y1=\"20.3\" x2=\"60.5\" y2=\"31.6\" stroke=\"#D9B462\" stroke-width=\"1.4\" opacity=\"0.9\"/><line x1=\"76.2\" y1=\"11.1\" x2=\"78.3\" y2=\"18.9\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"100.0\" y1=\"8.0\" x2=\"100.0\" y2=\"21.0\" stroke=\"#D9B462\" stroke-width=\"1.4\" opacity=\"0.9\"/><line x1=\"123.8\" y1=\"11.1\" x2=\"121.7\" y2=\"18.9\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"146.0\" y1=\"20.3\" x2=\"139.5\" y2=\"31.6\" stroke=\"#D9B462\" stroke-width=\"1.4\" opacity=\"0.9\"/><line x1=\"165.1\" y1=\"34.9\" x2=\"159.4\" y2=\"40.6\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/><line x1=\"179.7\" y1=\"54.0\" x2=\"168.4\" y2=\"60.5\" stroke=\"#D9B462\" stroke-width=\"1.4\" opacity=\"0.9\"/><line x1=\"188.9\" y1=\"76.2\" x2=\"181.1\" y2=\"78.3\" stroke=\"#D9B462\" stroke-width=\"0.7\" opacity=\"0.55\"/>\n                <g data-moon-viewport>\n                  \n    <g>\n      <circle cx=\"100\" cy=\"100\" r=\"52\" fill=\"#192942\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n      <circle cx=\"100\" cy=\"100\" r=\"52\" fill=\"#F4E3B2\"/>\n        <circle cx=\"87\" cy=\"90.64\" r=\"11.44\" fill=\"#D6C08A\" opacity=\"0.5\"/>\n        <circle cx=\"111.44\" cy=\"107.28\" r=\"14.560000000000002\" fill=\"#D6C08A\" opacity=\"0.45\"/>\n        <circle cx=\"95.84\" cy=\"117.68\" r=\"7.8\" fill=\"#D6C08A\" opacity=\"0.4\"/>\n      <circle cx=\"100\" cy=\"100\" r=\"52\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n    </g>\n  \n                </g>\n              </svg>\n            </div>\n\n            <!-- 8 个月相选择印章按钮 -->\n            <div class=\"at-moon-grid\">\n              \n                <button type=\"button\" class=\"at-moon-chip \" data-interactive data-moon-idx=\"0\">\n                  <svg width=\"24\" height=\"24\" viewBox=\"0 0 30 30\" aria-hidden=\"true\">\n    <g>\n      <circle cx=\"15\" cy=\"15\" r=\"11\" fill=\"#192942\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n      \n      <circle cx=\"15\" cy=\"15\" r=\"11\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n    </g>\n  </svg>\n                  <span>新月</span>\n                </button>\n              \n                <button type=\"button\" class=\"at-moon-chip \" data-interactive data-moon-idx=\"1\">\n                  <svg width=\"24\" height=\"24\" viewBox=\"0 0 30 30\" aria-hidden=\"true\">\n    <g>\n      <circle cx=\"15\" cy=\"15\" r=\"11\" fill=\"#192942\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n      <path d=\"M 15 4 A 11 11 0 0 1 15 26 A 5.7 11 0 0 0 15 4 Z\" fill=\"#F4E3B2\"/>\n      <circle cx=\"15\" cy=\"15\" r=\"11\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n    </g>\n  </svg>\n                  <span>蛾眉月</span>\n                </button>\n              \n                <button type=\"button\" class=\"at-moon-chip \" data-interactive data-moon-idx=\"2\">\n                  <svg width=\"24\" height=\"24\" viewBox=\"0 0 30 30\" aria-hidden=\"true\">\n    <g>\n      <circle cx=\"15\" cy=\"15\" r=\"11\" fill=\"#192942\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n      <path d=\"M 15 4 A 11 11 0 0 1 15 26 L 15 4 Z\" fill=\"#F4E3B2\"/>\n      <circle cx=\"15\" cy=\"15\" r=\"11\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n    </g>\n  </svg>\n                  <span>上弦月</span>\n                </button>\n              \n                <button type=\"button\" class=\"at-moon-chip \" data-interactive data-moon-idx=\"3\">\n                  <svg width=\"24\" height=\"24\" viewBox=\"0 0 30 30\" aria-hidden=\"true\">\n    <g>\n      <circle cx=\"15\" cy=\"15\" r=\"11\" fill=\"#192942\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n      <path d=\"M 15 4 A 11 11 0 0 1 15 26 A 5.7 11 0 0 1 15 4 Z\" fill=\"#F4E3B2\"/>\n      <circle cx=\"15\" cy=\"15\" r=\"11\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n    </g>\n  </svg>\n                  <span>盈凸月</span>\n                </button>\n              \n                <button type=\"button\" class=\"at-moon-chip is-selected\" data-interactive data-moon-idx=\"4\">\n                  <svg width=\"24\" height=\"24\" viewBox=\"0 0 30 30\" aria-hidden=\"true\">\n    <g>\n      <circle cx=\"15\" cy=\"15\" r=\"11\" fill=\"#192942\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n      <circle cx=\"15\" cy=\"15\" r=\"11\" fill=\"#F4E3B2\"/>\n        <circle cx=\"12.25\" cy=\"13.02\" r=\"2.42\" fill=\"#D6C08A\" opacity=\"0.5\"/>\n        <circle cx=\"17.42\" cy=\"16.54\" r=\"3.08\" fill=\"#D6C08A\" opacity=\"0.45\"/>\n        <circle cx=\"14.12\" cy=\"18.740000000000002\" r=\"1.65\" fill=\"#D6C08A\" opacity=\"0.4\"/>\n      <circle cx=\"15\" cy=\"15\" r=\"11\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n    </g>\n  </svg>\n                  <span>满月</span>\n                </button>\n              \n                <button type=\"button\" class=\"at-moon-chip \" data-interactive data-moon-idx=\"5\">\n                  <svg width=\"24\" height=\"24\" viewBox=\"0 0 30 30\" aria-hidden=\"true\">\n    <g>\n      <circle cx=\"15\" cy=\"15\" r=\"11\" fill=\"#192942\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n      <path d=\"M 15 4 A 11 11 0 0 0 15 26 A 5.7 11 0 0 0 15 4 Z\" fill=\"#F4E3B2\"/>\n      <circle cx=\"15\" cy=\"15\" r=\"11\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n    </g>\n  </svg>\n                  <span>亏凸月</span>\n                </button>\n              \n                <button type=\"button\" class=\"at-moon-chip \" data-interactive data-moon-idx=\"6\">\n                  <svg width=\"24\" height=\"24\" viewBox=\"0 0 30 30\" aria-hidden=\"true\">\n    <g>\n      <circle cx=\"15\" cy=\"15\" r=\"11\" fill=\"#192942\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n      <path d=\"M 15 4 A 11 11 0 0 0 15 26 L 15 4 Z\" fill=\"#F4E3B2\"/>\n      <circle cx=\"15\" cy=\"15\" r=\"11\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n    </g>\n  </svg>\n                  <span>下弦月</span>\n                </button>\n              \n                <button type=\"button\" class=\"at-moon-chip \" data-interactive data-moon-idx=\"7\">\n                  <svg width=\"24\" height=\"24\" viewBox=\"0 0 30 30\" aria-hidden=\"true\">\n    <g>\n      <circle cx=\"15\" cy=\"15\" r=\"11\" fill=\"#192942\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n      <path d=\"M 15 4 A 11 11 0 0 0 15 26 A 5.7 11 0 0 1 15 4 Z\" fill=\"#F4E3B2\"/>\n      <circle cx=\"15\" cy=\"15\" r=\"11\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"1.3\"/>\n    </g>\n  </svg>\n                  <span>残月</span>\n                </button>\n              \n            </div>\n\n            <!-- 对应月相的博物志卡片 -->\n            <div class=\"at-moon-card\" data-moon-card>\n              <strong>满月（望） · 农历十五至十六</strong>\n              <div style=\"color:#8A6523; font-size:0.72rem; margin-bottom:4px;\">观测窗口：黄昏东升，黎明西落，整夜可见</div>\n              <div>地球正好站在太阳和月亮之间，阳光把整张月面照得通亮。深色斑块叫“月海”，其实是古老的玄武岩平原。</div>\n            </div>\n\n            <div class=\"page-folio\" style=\"color:#6E5A35;\">\n              <span>点击 8 枚月相印章观测变化</span>\n              <span>V</span>\n            </div>\n          </div>\n        </div>\n      "}, {"density": "hard", "className": "is-back-cover page-atlas-back", "noGrain": true, "label": "封底：复古博物版画风制作档案", "html": "\n        <div class=\"page-canvas\" style=\"padding: 18px;\">\n          <div class=\"at-frame\" style=\"border-color: rgba(215,179,98,0.58); padding: 26px 24px;\">\n            <div style=\"text-align:center; margin-top:26px;\">\n              <svg width=\"160\" height=\"90\" viewBox=\"0 0 180 96\" aria-hidden=\"true\">\n                <circle cx=\"58\" cy=\"48\" r=\"38\" fill=\"none\" stroke=\"url(#gold-foil)\" stroke-width=\"1.6\"/>\n                <circle cx=\"122\" cy=\"48\" r=\"38\" fill=\"none\" stroke=\"url(#gold-foil)\" stroke-width=\"1.6\"/>\n                <ellipse cx=\"58\" cy=\"48\" rx=\"18\" ry=\"38\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"0.9\" opacity=\"0.65\"/>\n                <ellipse cx=\"122\" cy=\"48\" rx=\"18\" ry=\"38\" fill=\"none\" stroke=\"#C89B3C\" stroke-width=\"0.9\" opacity=\"0.65\"/>\n                <line x1=\"20\" y1=\"48\" x2=\"160\" y2=\"48\" stroke=\"#C89B3C\" stroke-width=\"0.9\" opacity=\"0.7\"/>\n              </svg>\n              <h2 style=\"margin:14px 0 8px; font-size:1.3rem; letter-spacing:0.1em; color:#EED596;\">抬头看，宇宙正为你亮灯</h2>\n              <p style=\"margin:0 auto; max-width:300px; font-family:var(--font-sans); font-size:0.8rem; line-height:1.72; color:#C4B99E;\">\n                不需要昂贵的望远镜，只要一张清晰的星图与一点好奇心，阳台上就能看见几百光年外发出的古老星光。\n              </p>\n            </div>\n\n            <div class=\"book-made-by\" style=\"color:#C9B78D;\">Made by kids-flipbook-maker Skills</div>\n          </div>\n        </div>\n      "}]};
+    const INITIAL_ENGINE = "curl";
+
+    // Built-in generic interactive mechanics (Lift-the-flap works automatically on any [data-flap] button)
+    function bindDefaultMechanics(rootEl) {
+      rootEl.querySelectorAll('[data-flap]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+        });
+      });
+    }
+
+    function runBookMount(rootEl) {
+      bindDefaultMechanics(rootEl);
+      try {
+        function renderMoonPhaseSVG(phaseIdx, cx, cy, r) {
+  const darkFill = "#192942";
+  const litFill = "#F4E3B2";
+  const strokeCol = "#C89B3C";
+  const rxHalf = (r * 0.52).toFixed(1);
+  let litPath = "";
+  switch (phaseIdx) {
+    case 1: litPath = "<path d=\"M " + cx + " " + (cy - r) + " A " + r + " " + r + " 0 0 1 " + cx + " " + (cy + r) + " A " + rxHalf + " " + r + " 0 0 0 " + cx + " " + (cy - r) + " Z\" fill=\"" + litFill + "\"/>"; break;
+    case 2: litPath = "<path d=\"M " + cx + " " + (cy - r) + " A " + r + " " + r + " 0 0 1 " + cx + " " + (cy + r) + " L " + cx + " " + (cy - r) + " Z\" fill=\"" + litFill + "\"/>"; break;
+    case 3: litPath = "<path d=\"M " + cx + " " + (cy - r) + " A " + r + " " + r + " 0 0 1 " + cx + " " + (cy + r) + " A " + rxHalf + " " + r + " 0 0 1 " + cx + " " + (cy - r) + " Z\" fill=\"" + litFill + "\"/>"; break;
+    case 4: litPath = "<circle cx=\"" + cx + "\" cy=\"" + cy + "\" r=\"" + r + "\" fill=\"" + litFill + "\"/><circle cx=\"" + (cx - r * 0.25) + "\" cy=\"" + (cy - r * 0.18) + "\" r=\"" + (r * 0.22) + "\" fill=\"#D6C08A\" opacity=\"0.5\"/><circle cx=\"" + (cx + r * 0.22) + "\" cy=\"" + (cy + r * 0.14) + "\" r=\"" + (r * 0.28) + "\" fill=\"#D6C08A\" opacity=\"0.45\"/>"; break;
+    case 5: litPath = "<path d=\"M " + cx + " " + (cy - r) + " A " + r + " " + r + " 0 0 0 " + cx + " " + (cy + r) + " A " + rxHalf + " " + r + " 0 0 0 " + cx + " " + (cy - r) + " Z\" fill=\"" + litFill + "\"/>"; break;
+    case 6: litPath = "<path d=\"M " + cx + " " + (cy - r) + " A " + r + " " + r + " 0 0 0 " + cx + " " + (cy + r) + " L " + cx + " " + (cy - r) + " Z\" fill=\"" + litFill + "\"/>"; break;
+    case 7: litPath = "<path d=\"M " + cx + " " + (cy - r) + " A " + r + " " + r + " 0 0 0 " + cx + " " + (cy + r) + " A " + rxHalf + " " + r + " 0 0 1 " + cx + " " + (cy - r) + " Z\" fill=\"" + litFill + "\"/>"; break;
+  }
+  return "<g><circle cx=\"" + cx + "\" cy=\"" + cy + "\" r=\"" + r + "\" fill=\"" + darkFill + "\" stroke=\"" + strokeCol + "\" stroke-width=\"1.3\"/>" + litPath + "<circle cx=\"" + cx + "\" cy=\"" + cy + "\" r=\"" + r + "\" fill=\"none\" stroke=\"" + strokeCol + "\" stroke-width=\"1.3\"/></g>";
+}
+
+const MOON_PHASES = [
+  { name: "新月（朔）", day: "农历初一", windowTime: "与太阳同升同落，几乎看不见", fact: "此时月球运行到地球与太阳之间，被照亮的那一面背对着我们。日食只会发生在“新月”这一天！" },
+  { name: "蛾眉月", day: "农历初三至初四", windowTime: "傍晚出现在西方低空", fact: "像一道细细的金眉毛挂在晚霞边。古诗“可怜九月初三夜，露似真珠月似弓”描写的正是它！" },
+  { name: "上弦月", day: "农历初七至初八", windowTime: "上半夜高悬南天，午夜落下", fact: "记住口诀“上上上西西”：上弦月出现在上半月、上半夜，西边亮（北半球朝南看是右侧半圆发光）！" },
+  { name: "盈凸月", day: "农历十一至十二", windowTime: "下午升起，后半夜落下", fact: "月亮像一块正在鼓起来的大饼，用双筒望远镜沿着明暗交界线看，能清楚看到月球环形山的阴影！" },
+  { name: "满月（望）", day: "农历十五至十六", windowTime: "黄昏东升，黎明西落，整夜可见", fact: "地球正好站在太阳和月亮之间，阳光把整张月面照得通亮。深色斑块叫“月海”，其实是古老的玄武岩平原。" },
+  { name: "亏凸月", day: "农历十八至十九", windowTime: "晚饭后升起，上午仍在西空", fact: "满月过后，月亮右侧开始一点点变暗，每天升起的时间比前一天晚大约 50 分钟。" },
+  { name: "下弦月", day: "农历廿二至廿三", windowTime: "午夜升起，清晨还挂在天空", fact: "早起去上学时，有时抬头能在湛蓝色的早晨天空看见一个白色的“半圆月亮”，那就是下弦月！" },
+  { name: "残月", day: "农历廿六至廿八", windowTime: "黎明前出现在东方地平线", fact: "在天亮前最后闪耀的细银钩，再过两天它就会悄悄藏进日光里，开启下一个 29.5 天的循环。" },
+];
+
+const plate = rootEl.querySelector("[data-star-plate]");
+const linesBtn = rootEl.querySelector("[data-star-lines]");
+const polarisBtn = rootEl.querySelector("[data-polaris-line]");
+if (plate && linesBtn) {
+  linesBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const next = linesBtn.getAttribute("aria-pressed") !== "true";
+    linesBtn.setAttribute("aria-pressed", String(next));
+    plate.classList.toggle("at-show-lines", next);
+    linesBtn.textContent = next ? "星官连线：开" : "星官连线：关";
+  });
+}
+if (plate && polarisBtn) {
+  polarisBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const next = polarisBtn.getAttribute("aria-pressed") !== "true";
+    polarisBtn.setAttribute("aria-pressed", String(next));
+    plate.classList.toggle("at-show-polaris", next);
+    polarisBtn.textContent = next ? "5 倍寻北线：开" : "5 倍寻北线：关";
+  });
+}
+
+const viewport = rootEl.querySelector("[data-moon-viewport]");
+const card = rootEl.querySelector("[data-moon-card]");
+const chips = rootEl.querySelectorAll("[data-moon-idx]");
+chips.forEach((chip) => {
+  chip.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const idx = Number(chip.dataset.moonIdx);
+    const phase = MOON_PHASES[idx];
+    if (!phase) return;
+    chips.forEach((c) => c.classList.toggle("is-selected", c === chip));
+    if (viewport) viewport.innerHTML = renderMoonPhaseSVG(idx, 100, 100, 52);
+    if (card) {
+      card.innerHTML = "<strong>" + phase.name + " · " + phase.day + "</strong><div style=\"color:#8A6523; font-size:0.72rem; margin-bottom:4px;\">观测窗口：" + phase.windowTime + "</div><div>" + phase.fact + "</div>";
+    }
+  });
+});
+      } catch (err) {
+        console.error('Book mountScript error:', err);
+      }
+    }
+
+    // Dynamic spread mapping supporting ANY even page count (4, 6, 8, 10, 12, 16...)
+    function buildSpreadStops(totalPages) {
+      const stops = [{ label: '封面', pageIndex: 0 }];
+      for (let p = 1; p < totalPages - 1; p += 2) {
+        const rightNum = Math.min(p + 2, totalPages);
+        stops.push({ label: `第 ${p + 1}–${rightNum} 页`, pageIndex: p });
+      }
+      stops.push({ label: '封底', pageIndex: totalPages - 1 });
+      return stops;
+    }
+
+    function pageToSpreadStep(pageIdx, stops) {
+      if (pageIdx <= 0) return 0;
+      const last = stops[stops.length - 1];
+      if (pageIdx >= last.pageIndex) return stops.length - 1;
+      for (let i = 1; i < stops.length - 1; i++) {
+        if (pageIdx <= stops[i].pageIndex + 1) return i;
+      }
+      return 0;
+    }
+
+    function formatCounter(pageIdx, totalPages) {
+      if (pageIdx <= 0) return `封面 · 1 / ${totalPages}`;
+      if (pageIdx >= totalPages - 1) return `封底 · ${totalPages} / ${totalPages}`;
+      const left = pageIdx % 2 === 1 ? pageIdx + 1 : pageIdx;
+      const right = Math.min(left + 1, totalPages);
+      return `第 ${left}–${right} 页 / 共 ${totalPages} 页`;
+    }
+
+    class StandaloneBookController {
+      constructor(stageEl, onPageChange) {
+        this.stageEl = stageEl;
+        this.onPageChange = onPageChange;
+        this.engine = INITIAL_ENGINE;
+        this.pageFlip = null;
+        this.currentPage = 0;
+        this.pageCount = BOOK_DATA.pages.length;
+        this.stops = buildSpreadStops(this.pageCount);
+        this.hard3d = { flippedCount: 0, totalSheets: 0 };
+        this._cleanups = [];
+      }
+
+      destroy() {
+        this._cleanups.forEach((fn) => fn());
+        this._cleanups = [];
+        if (this.pageFlip) {
+          try { this.pageFlip.destroy(); } catch {}
+          this.pageFlip = null;
+        }
+        this.stageEl.innerHTML = '';
+      }
+
+      mount(engineMode, initialPage = 0) {
+        this.destroy();
+        const useCurl = engineMode === 'curl' && window.St && window.St.PageFlip;
+        this.engine = useCurl ? 'curl' : 'hard3d';
+        if (this.engine === 'curl') {
+          this._mountCurl(initialPage);
+        } else {
+          this._mountHard3D(initialPage);
+        }
+      }
+
+      _computeBookMetrics() {
+        const isPortrait = window.innerWidth < 820;
+        const maxH = Math.max(460, Math.min(860, window.innerHeight - 118));
+        const horizontalChrome = window.innerWidth >= 980 ? 148 : 32;
+        const maxSpreadW = Math.max(320, Math.min(1320, window.innerWidth - horizontalChrome));
+        const maxSingleW = isPortrait ? maxSpreadW : Math.floor(maxSpreadW / 2);
+
+        const scaleByH = maxH / 610;
+        const scaleByW = maxSingleW / 470;
+        const scale = Math.max(0.68, Math.min(scaleByH, scaleByW, 1.42));
+        const singleW = Math.round(470 * scale);
+        const pageH = Math.round(610 * scale);
+        return { isPortrait, scale, singleW, pageH };
+      }
+
+      _buildPageEl(pageDef, idx) {
+        const el = document.createElement('section');
+        el.className = `book-page ${pageDef.className || ''}`.trim();
+        el.dataset.pageIndex = String(idx);
+        el.dataset.density = pageDef.density || (idx === 0 || idx === this.pageCount - 1 ? 'hard' : 'soft');
+        el.setAttribute('aria-label', pageDef.label || `第 ${idx + 1} 页`);
+
+        const scaler = document.createElement('div');
+        scaler.className = 'page-scaler';
+        scaler.innerHTML = pageDef.html;
+        el.appendChild(scaler);
+
+        if (!pageDef.noGrain) {
+          const grain = document.createElement('div');
+          grain.className = 'paper-grain-overlay';
+          grain.setAttribute('aria-hidden', 'true');
+          el.appendChild(grain);
+        }
+        return el;
+      }
+
+      _guardInteractive(rootEl) {
+        const stopIfInteractive = (event) => {
+          if (event.target.closest('button, a, [data-interactive], input, summary')) {
+            event.stopPropagation();
+          }
+        };
+        const pages = rootEl.querySelectorAll('.book-page');
+        pages.forEach((p) => {
+          p.addEventListener('mousedown', stopIfInteractive, false);
+          p.addEventListener('touchstart', stopIfInteractive, false);
+          p.addEventListener('click', stopIfInteractive, false);
+        });
+        this._cleanups.push(() => {
+          pages.forEach((p) => {
+            p.removeEventListener('mousedown', stopIfInteractive, false);
+            p.removeEventListener('touchstart', stopIfInteractive, false);
+            p.removeEventListener('click', stopIfInteractive, false);
+          });
+        });
+      }
+
+      _mountCurl(initialPage) {
+        const { isPortrait, scale, singleW, pageH } = this._computeBookMetrics();
+        this.stageEl.style.setProperty('--book-scale', scale.toFixed(4));
+
+        const host = document.createElement('div');
+        host.className = 'flipbook-host';
+        host.style.width = `${isPortrait ? singleW : singleW * 2}px`;
+        host.style.height = `${pageH}px`;
+
+        const bookEl = document.createElement('div');
+        bookEl.className = 'st-book-root';
+        BOOK_DATA.pages.forEach((p, idx) => bookEl.appendChild(this._buildPageEl(p, idx)));
+
+        host.appendChild(bookEl);
+        this.stageEl.appendChild(host);
+        this._guardInteractive(bookEl);
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        this.pageFlip = new window.St.PageFlip(bookEl, {
+          width: singleW,
+          height: pageH,
+          size: 'fixed',
+          minWidth: 310,
+          maxWidth: 720,
+          minHeight: 400,
+          maxHeight: 920,
+          drawShadow: true,
+          maxShadowOpacity: 0.42,
+          showCover: true,
+          usePortrait: isPortrait,
+          mobileScrollSupport: false,
+          flippingTime: prefersReduced ? 160 : 760,
+          useMouseEvents: true,
+          swipeDistance: 28,
+          clickEventForward: true,
+          showPageCorners: true,
+          disableFlipByClick: false,
+        });
+
+        this.pageFlip.loadFromHTML(bookEl.querySelectorAll('.book-page'));
+        runBookMount(bookEl);
+
+        this.pageFlip.on('flip', (e) => {
+          this.currentPage = e.data;
+          this.onPageChange(this.currentPage);
+        });
+
+        const safeIdx = Math.max(0, Math.min(initialPage, this.pageCount - 1));
+        this.currentPage = safeIdx;
+        if (safeIdx > 0) {
+          requestAnimationFrame(() => { if (this.pageFlip) this.pageFlip.turnToPage(safeIdx); });
+        }
+        this.onPageChange(this.currentPage);
+      }
+
+      _mountHard3D(initialPage) {
+        const { scale } = this._computeBookMetrics();
+        this.stageEl.style.setProperty('--book-scale', scale.toFixed(4));
+
+        const wrap = document.createElement('div');
+        wrap.className = 'hard3d-book-wrap';
+
+        const bookEl = document.createElement('div');
+        bookEl.className = 'hard3d-book';
+
+        const totalSheets = Math.ceil(this.pageCount / 2);
+        const sheets = [];
+
+        for (let s = 0; s < totalSheets; s++) {
+          const frontIdx = s * 2;
+          const backIdx = s * 2 + 1;
+          const sheet = document.createElement('div');
+          sheet.className = 'hard3d-sheet';
+
+          const frontFace = document.createElement('div');
+          frontFace.className = 'sheet-face sheet-front';
+          if (BOOK_DATA.pages[frontIdx]) frontFace.appendChild(this._buildPageEl(BOOK_DATA.pages[frontIdx], frontIdx));
+
+          const backFace = document.createElement('div');
+          backFace.className = 'sheet-face sheet-back';
+          if (BOOK_DATA.pages[backIdx]) backFace.appendChild(this._buildPageEl(BOOK_DATA.pages[backIdx], backIdx));
+
+          sheet.appendChild(frontFace);
+          sheet.appendChild(backFace);
+
+          sheet.addEventListener('click', (e) => {
+            if (e.target.closest('button, a, [data-interactive], input, summary')) return;
+            if (sheet.classList.contains('is-flipped')) this.flipPrev();
+            else this.flipNext();
+          });
+
+          sheets.push(sheet);
+          bookEl.appendChild(sheet);
+        }
+
+        wrap.appendChild(bookEl);
+        this.stageEl.appendChild(wrap);
+        runBookMount(bookEl);
+
+        const initFlipped = initialPage <= 0
+          ? 0
+          : initialPage >= this.pageCount - 1
+            ? totalSheets
+            : Math.ceil(initialPage / 2);
+
+        this.hard3d = {
+          bookEl,
+          sheets,
+          totalSheets,
+          flippedCount: Math.max(0, Math.min(initFlipped, totalSheets)),
+        };
+        this._syncHard3D();
+      }
+
+      _syncHard3D() {
+        const { bookEl, sheets, totalSheets, flippedCount } = this.hard3d;
+        bookEl.classList.toggle('is-front-closed', flippedCount === 0);
+        bookEl.classList.toggle('is-back-closed', flippedCount === totalSheets);
+
+        sheets.forEach((sheet, idx) => {
+          const isFlipped = idx < flippedCount;
+          sheet.classList.toggle('is-flipped', isFlipped);
+          sheet.style.zIndex = String(isFlipped ? idx + 1 : totalSheets - idx + 2);
+        });
+
+        this.currentPage = flippedCount === 0
+          ? 0
+          : flippedCount === totalSheets
+            ? this.pageCount - 1
+            : flippedCount * 2 - 1;
+        this.onPageChange(this.currentPage);
+      }
+
+      flipNext() {
+        if (this.engine === 'curl' && this.pageFlip) this.pageFlip.flipNext('bottom');
+        else if (this.engine === 'hard3d' && this.hard3d.flippedCount < this.hard3d.totalSheets) {
+          this.hard3d.flippedCount += 1;
+          this._syncHard3D();
+        }
+      }
+
+      flipPrev() {
+        if (this.engine === 'curl' && this.pageFlip) this.pageFlip.flipPrev('bottom');
+        else if (this.engine === 'hard3d' && this.hard3d.flippedCount > 0) {
+          this.hard3d.flippedCount -= 1;
+          this._syncHard3D();
+        }
+      }
+
+      goToSpread(stepIdx) {
+        const target = this.stops[stepIdx];
+        if (!target) return;
+        if (this.engine === 'curl' && this.pageFlip) {
+          this.pageFlip.flip(target.pageIndex, 'bottom');
+        } else if (this.engine === 'hard3d') {
+          this.hard3d.flippedCount = Math.max(0, Math.min(stepIdx, this.hard3d.totalSheets));
+          this._syncHard3D();
+        }
+      }
+    }
+
+    // Wire UI
+    const stageEl = document.getElementById('book-stage');
+    const pageDotsEl = document.getElementById('page-dots');
+    const pageCounterEl = document.getElementById('page-counter');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnSidePrev = document.getElementById('btn-side-prev');
+    const btnSideNext = document.getElementById('btn-side-next');
+    const btnPinyin = document.getElementById('btn-pinyin');
+    const btnMotion = document.getElementById('btn-motion-toggle');
+    const motionLabel = document.getElementById('motion-label');
+    const iconPause = btnMotion.querySelector('.icon-pause');
+    const iconPlay = btnMotion.querySelector('.icon-play');
+    const btnPrint = document.getElementById('btn-print');
+    const printContainer = document.getElementById('print-export-container');
+
+    const totalPages = BOOK_DATA.pages.length;
+    const stops = buildSpreadStops(totalPages);
+
+    function updateNav(pageIdx) {
+      pageCounterEl.textContent = formatCounter(pageIdx, totalPages);
+      const atStart = pageIdx <= 0;
+      const atEnd = pageIdx >= totalPages - 1;
+      btnPrev.disabled = atStart;
+      btnSidePrev.disabled = atStart;
+      btnNext.disabled = atEnd;
+      btnSideNext.disabled = atEnd;
+
+      const activeStep = pageToSpreadStep(pageIdx, stops);
+      pageDotsEl.querySelectorAll('.page-dot').forEach((dot, idx) => {
+        dot.classList.toggle('is-current', idx === activeStep);
+        dot.setAttribute('aria-current', idx === activeStep ? 'step' : 'false');
+      });
+    }
+
+    const controller = new StandaloneBookController(stageEl, updateNav);
+
+    // Render spread dots
+    stops.forEach((stop, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'page-dot';
+      dot.setAttribute('aria-label', `跳转到${stop.label}`);
+      dot.addEventListener('click', () => controller.goToSpread(idx));
+      pageDotsEl.appendChild(dot);
+    });
+
+    btnPrev.addEventListener('click', () => controller.flipPrev());
+    btnSidePrev.addEventListener('click', () => controller.flipPrev());
+    btnNext.addEventListener('click', () => controller.flipNext());
+    btnSideNext.addEventListener('click', () => controller.flipNext());
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); controller.flipNext(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); controller.flipPrev(); }
+    });
+
+    // Optional engine switcher
+    const engineBtns = Array.from(document.querySelectorAll('[data-engine]'));
+    engineBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.engine;
+        if (!mode || mode === controller.engine) return;
+        engineBtns.forEach((b) => {
+          const on = b.dataset.engine === mode;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        controller.mount(mode, controller.currentPage);
+      });
+    });
+
+    // Pinyin toggle
+    if (btnPinyin) {
+      btnPinyin.addEventListener('click', () => {
+        const nextOn = document.body.dataset.pinyin !== 'on';
+        document.body.dataset.pinyin = nextOn ? 'on' : 'off';
+        btnPinyin.setAttribute('aria-pressed', String(nextOn));
+      });
+    }
+
+    // Motion pause/play
+    btnMotion.addEventListener('click', () => {
+      const nextPaused = document.body.dataset.motion !== 'paused';
+      document.body.dataset.motion = nextPaused ? 'paused' : 'running';
+      motionLabel.textContent = nextPaused ? '恢复动效' : '暂停动效';
+      btnMotion.setAttribute('aria-label', nextPaused ? '恢复页内微动效' : '暂停页内微动效');
+      iconPause.hidden = nextPaused;
+      iconPlay.hidden = !nextPaused;
+    });
+
+    // Print / Export PDF builder (clones live rendered pages including Rough.js SVGs)
+    function preparePrintPages() {
+      printContainer.innerHTML = '';
+      const livePages = Array.from(stageEl.querySelectorAll('.book-page'))
+        .sort((a, b) => Number(a.dataset.pageIndex) - Number(b.dataset.pageIndex));
+      livePages.forEach((p) => {
+        const clone = p.cloneNode(true);
+        clone.removeAttribute('style');
+        printContainer.appendChild(clone);
+      });
+    }
+
+    window.addEventListener('beforeprint', preparePrintPages);
+    window.addEventListener('afterprint', () => { printContainer.innerHTML = ''; });
+    btnPrint.addEventListener('click', () => {
+      preparePrintPages();
+      window.print();
+    });
+
+    // Responsive remount on viewport/container resize for both engines
+    let resizeTimer = null;
+    let lastDeskW = 0;
+    let lastDeskH = 0;
+    const deskEl = document.querySelector('.reading-desk');
+    const scheduleRefit = () => {
+      const w = deskEl ? deskEl.clientWidth : window.innerWidth;
+      const h = deskEl ? deskEl.clientHeight : window.innerHeight;
+      if (Math.abs(w - lastDeskW) < 16 && Math.abs(h - lastDeskH) < 16) return;
+      lastDeskW = w;
+      lastDeskH = h;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        controller.mount(controller.engine, controller.currentPage);
+      }, 120);
+    };
+    window.addEventListener('resize', scheduleRefit);
+    if (window.ResizeObserver && deskEl) {
+      new ResizeObserver(scheduleRefit).observe(deskEl);
+    }
+
+    lastDeskW = deskEl ? deskEl.clientWidth : window.innerWidth;
+    lastDeskH = deskEl ? deskEl.clientHeight : window.innerHeight;
+    controller.mount(INITIAL_ENGINE, 0);
+  })();
+  </script>
+</body>
+</html>

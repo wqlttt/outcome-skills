@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{BOOK_TITLE}}</title>
+  <!-- Optional online typography enhancement; fully legible offline via local CJK book font fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Long+Cang&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@500;700;900&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+  <style>
+{{CORE_CSS}}
+{{THEME_CSS}}
+{{CUSTOM_CSS}}
+  </style>
+</head>
+<body data-theme="{{THEME_ID}}" data-motion="running" data-pinyin="{{PINYIN_DEFAULT}}">
+  <!-- Shared SVG Filters & Gradients (Single Definition Host) -->
+  <svg width="0" height="0" class="svg-defs-host" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" stitchTiles="stitch" result="noise" />
+        <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.18  0 0 0 0.055 0" in="noise" result="tinted" />
+        <feComposite in="tinted" in2="SourceGraphic" operator="atop" />
+      </filter>
+      <filter id="cut-shadow-sm" x="-15%" y="-15%" width="135%" height="140%">
+        <feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#1A1510" flood-opacity="0.22" />
+      </filter>
+      <filter id="cut-shadow-md" x="-18%" y="-18%" width="140%" height="145%">
+        <feDropShadow dx="1" dy="5" stdDeviation="4.5" flood-color="#1A1510" flood-opacity="0.26" />
+      </filter>
+      <filter id="cut-shadow-lg" x="-20%" y="-20%" width="145%" height="150%">
+        <feDropShadow dx="2" dy="8" stdDeviation="7" flood-color="#14100B" flood-opacity="0.32" />
+      </filter>
+      <linearGradient id="gold-foil" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#E8C97A" />
+        <stop offset="45%" stop-color="#C89B3C" />
+        <stop offset="75%" stop-color="#F2DC9B" />
+        <stop offset="100%" stop-color="#9E7423" />
+      </linearGradient>
+      <linearGradient id="headlamp-beam" x1="0%" y1="50%" x2="100%" y2="50%">
+        <stop offset="0%" stop-color="#FFE885" stop-opacity="0.62" />
+        <stop offset="65%" stop-color="#FFE885" stop-opacity="0.22" />
+        <stop offset="100%" stop-color="#FFE885" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="cave-water" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#53D2DC" />
+        <stop offset="100%" stop-color="#165C75" />
+      </linearGradient>
+      {{CUSTOM_SVG_DEFS}}
+    </defs>
+  </svg>
+
+  <div class="reader-app">
+    <header class="reader-header">
+      <div class="book-identity">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 28 28" aria-hidden="true">
+          <path d="M3 6.5C3 5.4 3.9 4.5 5 4.5H12.5C13.3 4.5 14 5.2 14 6V23.5C14 22.7 13.3 22 12.5 22H5C3.9 22 3 21.1 3 20V6.5Z" fill="currentColor" opacity="0.9"/>
+          <path d="M25 6.5C25 5.4 24.1 4.5 23 4.5H15.5C14.7 4.5 14 5.2 14 6V23.5C14 22.7 14.7 22 15.5 22H23C24.1 22 25 21.1 25 20V6.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <h1 class="book-header-title">{{BOOK_TITLE}}</h1>
+        <span class="book-age-tag">{{BOOK_AGE_BADGE}}</span>
+      </div>
+
+      <div class="reader-tools">
+        {{ENGINE_SWITCHER_HTML}}
+
+        <button type="button" class="tool-pill" id="btn-pinyin" aria-pressed="{{PINYIN_PRESSED}}" {{PINYIN_HIDDEN_ATTR}}>
+          <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true">
+            <text x="3" y="8" font-size="7" font-weight="700" fill="currentColor">pīn</text>
+            <text x="4.5" y="17.5" font-size="10" font-weight="700" fill="currentColor">拼</text>
+          </svg>
+          <span>注音</span>
+        </button>
+
+        <button type="button" class="tool-pill" id="btn-motion-toggle" aria-label="暂停页内微动效">
+          <svg class="icon-pause" width="14" height="14" viewBox="0 0 20 20" aria-hidden="true">
+            <rect x="4" y="3.5" width="4" height="13" rx="1" fill="currentColor"/>
+            <rect x="12" y="3.5" width="4" height="13" rx="1" fill="currentColor"/>
+          </svg>
+          <svg class="icon-play" width="14" height="14" viewBox="0 0 20 20" aria-hidden="true" hidden>
+            <path d="M5 3.8L16.5 10L5 16.2Z" fill="currentColor"/>
+          </svg>
+          <span id="motion-label">暂停动效</span>
+        </button>
+
+        <button type="button" class="tool-pill" id="btn-print" aria-label="打印或导出 PDF 绘本">
+          <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M5 7V3H15V7M5 14H3.5C2.7 14 2 13.3 2 12.5V8.5C2 7.7 2.7 7 3.5 7H16.5C17.3 7 18 7.7 18 8.5V12.5C18 13.3 17.3 14 16.5 14H15M5 11H15V17H5V11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span>打印 / PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="reading-desk">
+      <div class="book-stage-wrap">
+        <button type="button" class="side-nav-btn" id="btn-side-prev" aria-label="翻到上一页">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 5L8 12L15 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="book-stage" id="book-stage" aria-live="polite"></div>
+
+        <button type="button" class="side-nav-btn" id="btn-side-next" aria-label="翻到下一页">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 5L16 12L9 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </main>
+
+    <footer class="reader-footer">
+      <div class="book-hint">{{BOOK_HINT}}</div>
+      <div class="pager-controls">
+        <button type="button" class="pager-btn" id="btn-prev">上一页</button>
+        <div class="page-dots" id="page-dots" role="group" aria-label="快速跳转书页"></div>
+        <span class="page-counter" id="page-counter">封面 · 1 / {{PAGE_COUNT}}</span>
+        <button type="button" class="pager-btn" id="btn-next">下一页</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Populated cleanly only during print / Save-as-PDF -->
+  <div class="print-export-container" id="print-export-container" aria-hidden="true"></div>
+
+  <!-- Optional Offline Bundled Libraries -->
+  {{VENDOR_PAGEFLIP_SCRIPT}}
+  {{VENDOR_ROUGH_SCRIPT}}
+
+  <script>
+  (function () {
+    'use strict';
+
+    // Shared Rough.js SVG convenience helper (available when rough.js is bundled)
+    window.FlipbookRough = {
+      create(svgEl, baseSeed = 42) {
+        if (!window.rough || !svgEl) return null;
+        const rc = window.rough.svg(svgEl);
+        let seedCounter = baseSeed;
+        const withSeed = (opts = {}) => ({
+          seed: opts.seed ?? seedCounter++,
+          roughness: 1.5,
+          bowing: 1.3,
+          strokeWidth: 1.7,
+          stroke: '#2B2D34',
+          ...opts,
+        });
+        const add = (node) => { svgEl.appendChild(node); return node; };
+        return {
+          rect: (x, y, w, h, o) => add(rc.rectangle(x, y, w, h, withSeed(o))),
+          circle: (cx, cy, d, o) => add(rc.circle(cx, cy, d, withSeed(o))),
+          ellipse: (cx, cy, w, h, o) => add(rc.ellipse(cx, cy, w, h, withSeed(o))),
+          line: (x1, y1, x2, y2, o) => add(rc.line(x1, y1, x2, y2, withSeed(o))),
+          polygon: (pts, o) => add(rc.polygon(pts, withSeed(o))),
+          path: (d, o) => add(rc.path(d, withSeed(o))),
+          curve: (pts, o) => add(rc.curve(pts, withSeed(o))),
+          text(x, y, content, attrs = {}) {
+            const el = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            el.setAttribute('x', String(x));
+            el.setAttribute('y', String(y));
+            Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+            el.textContent = content;
+            return add(el);
+          },
+        };
+      },
+    };
+
+    const BOOK_DATA = {{BOOK_DATA_JSON}};
+    const INITIAL_ENGINE = {{INITIAL_ENGINE_JSON}};
+
+    // Built-in generic interactive mechanics (Lift-the-flap works automatically on any [data-flap] button)
+    function bindDefaultMechanics(rootEl) {
+      rootEl.querySelectorAll('[data-flap]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+        });
+      });
+    }
+
+    function runBookMount(rootEl) {
+      bindDefaultMechanics(rootEl);
+      try {
+        {{MOUNT_SCRIPT}}
+      } catch (err) {
+        console.error('Book mountScript error:', err);
+      }
+    }
+
+    // Dynamic spread mapping supporting ANY even page count (4, 6, 8, 10, 12, 16...)
+    function buildSpreadStops(totalPages) {
+      const stops = [{ label: '封面', pageIndex: 0 }];
+      for (let p = 1; p < totalPages - 1; p += 2) {
+        const rightNum = Math.min(p + 2, totalPages);
+        stops.push({ label: `第 ${p + 1}–${rightNum} 页`, pageIndex: p });
+      }
+      stops.push({ label: '封底', pageIndex: totalPages - 1 });
+      return stops;
+    }
+
+    function pageToSpreadStep(pageIdx, stops) {
+      if (pageIdx <= 0) return 0;
+      const last = stops[stops.length - 1];
+      if (pageIdx >= last.pageIndex) return stops.length - 1;
+      for (let i = 1; i < stops.length - 1; i++) {
+        if (pageIdx <= stops[i].pageIndex + 1) return i;
+      }
+      return 0;
+    }
+
+    function formatCounter(pageIdx, totalPages) {
+      if (pageIdx <= 0) return `封面 · 1 / ${totalPages}`;
+      if (pageIdx >= totalPages - 1) return `封底 · ${totalPages} / ${totalPages}`;
+      const left = pageIdx % 2 === 1 ? pageIdx + 1 : pageIdx;
+      const right = Math.min(left + 1, totalPages);
+      return `第 ${left}–${right} 页 / 共 ${totalPages} 页`;
+    }
+
+    class StandaloneBookController {
+      constructor(stageEl, onPageChange) {
+        this.stageEl = stageEl;
+        this.onPageChange = onPageChange;
+        this.engine = INITIAL_ENGINE;
+        this.pageFlip = null;
+        this.currentPage = 0;
+        this.pageCount = BOOK_DATA.pages.length;
+        this.stops = buildSpreadStops(this.pageCount);
+        this.hard3d = { flippedCount: 0, totalSheets: 0 };
+        this._cleanups = [];
+      }
+
+      destroy() {
+        this._cleanups.forEach((fn) => fn());
+        this._cleanups = [];
+        if (this.pageFlip) {
+          try { this.pageFlip.destroy(); } catch {}
+          this.pageFlip = null;
+        }
+        this.stageEl.innerHTML = '';
+      }
+
+      mount(engineMode, initialPage = 0) {
+        this.destroy();
+        const useCurl = engineMode === 'curl' && window.St && window.St.PageFlip;
+        this.engine = useCurl ? 'curl' : 'hard3d';
+        if (this.engine === 'curl') {
+          this._mountCurl(initialPage);
+        } else {
+          this._mountHard3D(initialPage);
+        }
+      }
+
+      _computeBookMetrics() {
+        const isPortrait = window.innerWidth < 820;
+        const maxH = Math.max(460, Math.min(860, window.innerHeight - 118));
+        const horizontalChrome = window.innerWidth >= 980 ? 148 : 32;
+        const maxSpreadW = Math.max(320, Math.min(1320, window.innerWidth - horizontalChrome));
+        const maxSingleW = isPortrait ? maxSpreadW : Math.floor(maxSpreadW / 2);
+
+        const scaleByH = maxH / 610;
+        const scaleByW = maxSingleW / 470;
+        const scale = Math.max(0.68, Math.min(scaleByH, scaleByW, 1.42));
+        const singleW = Math.round(470 * scale);
+        const pageH = Math.round(610 * scale);
+        return { isPortrait, scale, singleW, pageH };
+      }
+
+      _buildPageEl(pageDef, idx) {
+        const el = document.createElement('section');
+        el.className = `book-page ${pageDef.className || ''}`.trim();
+        el.dataset.pageIndex = String(idx);
+        el.dataset.density = pageDef.density || (idx === 0 || idx === this.pageCount - 1 ? 'hard' : 'soft');
+        el.setAttribute('aria-label', pageDef.label || `第 ${idx + 1} 页`);
+
+        const scaler = document.createElement('div');
+        scaler.className = 'page-scaler';
+        scaler.innerHTML = pageDef.html;
+        el.appendChild(scaler);
+
+        if (!pageDef.noGrain) {
+          const grain = document.createElement('div');
+          grain.className = 'paper-grain-overlay';
+          grain.setAttribute('aria-hidden', 'true');
+          el.appendChild(grain);
+        }
+        return el;
+      }
+
+      _guardInteractive(rootEl) {
+        const stopIfInteractive = (event) => {
+          if (event.target.closest('button, a, [data-interactive], input, summary')) {
+            event.stopPropagation();
+          }
+        };
+        const pages = rootEl.querySelectorAll('.book-page');
+        pages.forEach((p) => {
+          p.addEventListener('mousedown', stopIfInteractive, false);
+          p.addEventListener('touchstart', stopIfInteractive, false);
+          p.addEventListener('click', stopIfInteractive, false);
+        });
+        this._cleanups.push(() => {
+          pages.forEach((p) => {
+            p.removeEventListener('mousedown', stopIfInteractive, false);
+            p.removeEventListener('touchstart', stopIfInteractive, false);
+            p.removeEventListener('click', stopIfInteractive, false);
+          });
+        });
+      }
+
+      _mountCurl(initialPage) {
+        const { isPortrait, scale, singleW, pageH } = this._computeBookMetrics();
+        this.stageEl.style.setProperty('--book-scale', scale.toFixed(4));
+
+        const host = document.createElement('div');
+        host.className = 'flipbook-host';
+        host.style.width = `${isPortrait ? singleW : singleW * 2}px`;
+        host.style.height = `${pageH}px`;
+
+        const bookEl = document.createElement('div');
+        bookEl.className = 'st-book-root';
+        BOOK_DATA.pages.forEach((p, idx) => bookEl.appendChild(this._buildPageEl(p, idx)));
+
+        host.appendChild(bookEl);
+        this.stageEl.appendChild(host);
+        this._guardInteractive(bookEl);
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        this.pageFlip = new window.St.PageFlip(bookEl, {
+          width: singleW,
+          height: pageH,
+          size: 'fixed',
+          minWidth: 310,
+          maxWidth: 720,
+          minHeight: 400,
+          maxHeight: 920,
+          drawShadow: true,
+          maxShadowOpacity: 0.42,
+          showCover: true,
+          usePortrait: isPortrait,
+          mobileScrollSupport: false,
+          flippingTime: prefersReduced ? 160 : 760,
+          useMouseEvents: true,
+          swipeDistance: 28,
+          clickEventForward: true,
+          showPageCorners: true,
+          disableFlipByClick: false,
+        });
+
+        this.pageFlip.loadFromHTML(bookEl.querySelectorAll('.book-page'));
+        runBookMount(bookEl);
+
+        this.pageFlip.on('flip', (e) => {
+          this.currentPage = e.data;
+          this.onPageChange(this.currentPage);
+        });
+
+        const safeIdx = Math.max(0, Math.min(initialPage, this.pageCount - 1));
+        this.currentPage = safeIdx;
+        if (safeIdx > 0) {
+          requestAnimationFrame(() => { if (this.pageFlip) this.pageFlip.turnToPage(safeIdx); });
+        }
+        this.onPageChange(this.currentPage);
+      }
+
+      _mountHard3D(initialPage) {
+        const { scale } = this._computeBookMetrics();
+        this.stageEl.style.setProperty('--book-scale', scale.toFixed(4));
+
+        const wrap = document.createElement('div');
+        wrap.className = 'hard3d-book-wrap';
+
+        const bookEl = document.createElement('div');
+        bookEl.className = 'hard3d-book';
+
+        const totalSheets = Math.ceil(this.pageCount / 2);
+        const sheets = [];
+
+        for (let s = 0; s < totalSheets; s++) {
+          const frontIdx = s * 2;
+          const backIdx = s * 2 + 1;
+          const sheet = document.createElement('div');
+          sheet.className = 'hard3d-sheet';
+
+          const frontFace = document.createElement('div');
+          frontFace.className = 'sheet-face sheet-front';
+          if (BOOK_DATA.pages[frontIdx]) frontFace.appendChild(this._buildPageEl(BOOK_DATA.pages[frontIdx], frontIdx));
+
+          const backFace = document.createElement('div');
+          backFace.className = 'sheet-face sheet-back';
+          if (BOOK_DATA.pages[backIdx]) backFace.appendChild(this._buildPageEl(BOOK_DATA.pages[backIdx], backIdx));
+
+          sheet.appendChild(frontFace);
+          sheet.appendChild(backFace);
+
+          sheet.addEventListener('click', (e) => {
+            if (e.target.closest('button, a, [data-interactive], input, summary')) return;
+            if (sheet.classList.contains('is-flipped')) this.flipPrev();
+            else this.flipNext();
+          });
+
+          sheets.push(sheet);
+          bookEl.appendChild(sheet);
+        }
+
+        wrap.appendChild(bookEl);
+        this.stageEl.appendChild(wrap);
+        runBookMount(bookEl);
+
+        const initFlipped = initialPage <= 0
+          ? 0
+          : initialPage >= this.pageCount - 1
+            ? totalSheets
+            : Math.ceil(initialPage / 2);
+
+        this.hard3d = {
+          bookEl,
+          sheets,
+          totalSheets,
+          flippedCount: Math.max(0, Math.min(initFlipped, totalSheets)),
+        };
+        this._syncHard3D();
+      }
+
+      _syncHard3D() {
+        const { bookEl, sheets, totalSheets, flippedCount } = this.hard3d;
+        bookEl.classList.toggle('is-front-closed', flippedCount === 0);
+        bookEl.classList.toggle('is-back-closed', flippedCount === totalSheets);
+
+        sheets.forEach((sheet, idx) => {
+          const isFlipped = idx < flippedCount;
+          sheet.classList.toggle('is-flipped', isFlipped);
+          sheet.style.zIndex = String(isFlipped ? idx + 1 : totalSheets - idx + 2);
+        });
+
+        this.currentPage = flippedCount === 0
+          ? 0
+          : flippedCount === totalSheets
+            ? this.pageCount - 1
+            : flippedCount * 2 - 1;
+        this.onPageChange(this.currentPage);
+      }
+
+      flipNext() {
+        if (this.engine === 'curl' && this.pageFlip) this.pageFlip.flipNext('bottom');
+        else if (this.engine === 'hard3d' && this.hard3d.flippedCount < this.hard3d.totalSheets) {
+          this.hard3d.flippedCount += 1;
+          this._syncHard3D();
+        }
+      }
+
+      flipPrev() {
+        if (this.engine === 'curl' && this.pageFlip) this.pageFlip.flipPrev('bottom');
+        else if (this.engine === 'hard3d' && this.hard3d.flippedCount > 0) {
+          this.hard3d.flippedCount -= 1;
+          this._syncHard3D();
+        }
+      }
+
+      goToSpread(stepIdx) {
+        const target = this.stops[stepIdx];
+        if (!target) return;
+        if (this.engine === 'curl' && this.pageFlip) {
+          this.pageFlip.flip(target.pageIndex, 'bottom');
+        } else if (this.engine === 'hard3d') {
+          this.hard3d.flippedCount = Math.max(0, Math.min(stepIdx, this.hard3d.totalSheets));
+          this._syncHard3D();
+        }
+      }
+    }
+
+    // Wire UI
+    const stageEl = document.getElementById('book-stage');
+    const pageDotsEl = document.getElementById('page-dots');
+    const pageCounterEl = document.getElementById('page-counter');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnSidePrev = document.getElementById('btn-side-prev');
+    const btnSideNext = document.getElementById('btn-side-next');
+    const btnPinyin = document.getElementById('btn-pinyin');
+    const btnMotion = document.getElementById('btn-motion-toggle');
+    const motionLabel = document.getElementById('motion-label');
+    const iconPause = btnMotion.querySelector('.icon-pause');
+    const iconPlay = btnMotion.querySelector('.icon-play');
+    const btnPrint = document.getElementById('btn-print');
+    const printContainer = document.getElementById('print-export-container');
+
+    const totalPages = BOOK_DATA.pages.length;
+    const stops = buildSpreadStops(totalPages);
+
+    function updateNav(pageIdx) {
+      pageCounterEl.textContent = formatCounter(pageIdx, totalPages);
+      const atStart = pageIdx <= 0;
+      const atEnd = pageIdx >= totalPages - 1;
+      btnPrev.disabled = atStart;
+      btnSidePrev.disabled = atStart;
+      btnNext.disabled = atEnd;
+      btnSideNext.disabled = atEnd;
+
+      const activeStep = pageToSpreadStep(pageIdx, stops);
+      pageDotsEl.querySelectorAll('.page-dot').forEach((dot, idx) => {
+        dot.classList.toggle('is-current', idx === activeStep);
+        dot.setAttribute('aria-current', idx === activeStep ? 'step' : 'false');
+      });
+    }
+
+    const controller = new StandaloneBookController(stageEl, updateNav);
+
+    // Render spread dots
+    stops.forEach((stop, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'page-dot';
+      dot.setAttribute('aria-label', `跳转到${stop.label}`);
+      dot.addEventListener('click', () => controller.goToSpread(idx));
+      pageDotsEl.appendChild(dot);
+    });
+
+    btnPrev.addEventListener('click', () => controller.flipPrev());
+    btnSidePrev.addEventListener('click', () => controller.flipPrev());
+    btnNext.addEventListener('click', () => controller.flipNext());
+    btnSideNext.addEventListener('click', () => controller.flipNext());
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); controller.flipNext(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); controller.flipPrev(); }
+    });
+
+    // Optional engine switcher
+    const engineBtns = Array.from(document.querySelectorAll('[data-engine]'));
+    engineBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.engine;
+        if (!mode || mode === controller.engine) return;
+        engineBtns.forEach((b) => {
+          const on = b.dataset.engine === mode;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        controller.mount(mode, controller.currentPage);
+      });
+    });
+
+    // Pinyin toggle
+    if (btnPinyin) {
+      btnPinyin.addEventListener('click', () => {
+        const nextOn = document.body.dataset.pinyin !== 'on';
+        document.body.dataset.pinyin = nextOn ? 'on' : 'off';
+        btnPinyin.setAttribute('aria-pressed', String(nextOn));
+      });
+    }
+
+    // Motion pause/play
+    btnMotion.addEventListener('click', () => {
+      const nextPaused = document.body.dataset.motion !== 'paused';
+      document.body.dataset.motion = nextPaused ? 'paused' : 'running';
+      motionLabel.textContent = nextPaused ? '恢复动效' : '暂停动效';
+      btnMotion.setAttribute('aria-label', nextPaused ? '恢复页内微动效' : '暂停页内微动效');
+      iconPause.hidden = nextPaused;
+      iconPlay.hidden = !nextPaused;
+    });
+
+    // Print / Export PDF builder (clones live rendered pages including Rough.js SVGs)
+    function preparePrintPages() {
+      printContainer.innerHTML = '';
+      const livePages = Array.from(stageEl.querySelectorAll('.book-page'))
+        .sort((a, b) => Number(a.dataset.pageIndex) - Number(b.dataset.pageIndex));
+      livePages.forEach((p) => {
+        const clone = p.cloneNode(true);
+        clone.removeAttribute('style');
+        printContainer.appendChild(clone);
+      });
+    }
+
+    window.addEventListener('beforeprint', preparePrintPages);
+    window.addEventListener('afterprint', () => { printContainer.innerHTML = ''; });
+    btnPrint.addEventListener('click', () => {
+      preparePrintPages();
+      window.print();
+    });
+
+    // Responsive remount on viewport/container resize for both engines
+    let resizeTimer = null;
+    let lastDeskW = 0;
+    let lastDeskH = 0;
+    const deskEl = document.querySelector('.reading-desk');
+    const scheduleRefit = () => {
+      const w = deskEl ? deskEl.clientWidth : window.innerWidth;
+      const h = deskEl ? deskEl.clientHeight : window.innerHeight;
+      if (Math.abs(w - lastDeskW) < 16 && Math.abs(h - lastDeskH) < 16) return;
+      lastDeskW = w;
+      lastDeskH = h;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        controller.mount(controller.engine, controller.currentPage);
+      }, 120);
+    };
+    window.addEventListener('resize', scheduleRefit);
+    if (window.ResizeObserver && deskEl) {
+      new ResizeObserver(scheduleRefit).observe(deskEl);
+    }
+
+    lastDeskW = deskEl ? deskEl.clientWidth : window.innerWidth;
+    lastDeskH = deskEl ? deskEl.clientHeight : window.innerHeight;
+    controller.mount(INITIAL_ENGINE, 0);
+  })();
+  </script>
+</body>
+</html>

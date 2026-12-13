@@ -1,0 +1,281 @@
+/* =========================================================
+   Theme 2: 手绘涂鸦手账风 (sketch)
+   ========================================================= */
+body[data-theme="sketch"] {
+  --desk-bg: #E8E3D8;
+  --desk-accent-tint: rgba(217, 65, 54, 0.07);
+  --accent-primary: #C73A30;
+  --accent-hover: #A12B22;
+  --focus-ring: #B53026;
+}
+
+.page-sketch {
+  background-color: #FCF9F0;
+  color: #2B2D34;
+  font-family: var(--font-sans);
+  background-image:
+    linear-gradient(to right, rgba(217, 65, 54, 0.22) 1px, transparent 1px),
+    repeating-linear-gradient(to bottom, transparent 0px, transparent 23px, rgba(160, 192, 224, 0.34) 23px, rgba(160, 192, 224, 0.34) 24px);
+  background-position: 36px 0, 0 18px;
+  background-size: 100% 100%, 100% 24px;
+}
+
+.page-sketch-cover {
+  background-color: #C9A97E;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(84, 58, 28, 0.03) 0 2px, transparent 2px 6px),
+    linear-gradient(to right, #322B24 0, #322B24 30px, transparent 30px);
+  color: #26221D;
+}
+
+.page-sketch-back {
+  background-color: #C1A074;
+  background-image: linear-gradient(to left, #322B24 0, #322B24 30px, transparent 30px);
+  color: #26221D;
+}
+
+.sk-binder-holes {
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  width: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.sk-binder-holes.is-left { left: 10px; }
+.sk-binder-holes.is-right { right: 10px; }
+
+.sk-hole {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #E2DACB;
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.sk-cover-label {
+  margin: 42px 34px 16px 52px;
+  padding: 20px 22px;
+  background: #FCF9F0;
+  border: 2px solid #2B2D34;
+  border-radius: 4px;
+  position: relative;
+  box-shadow: 3px 4px 0 rgba(43, 45, 52, 0.14);
+}
+
+.sk-tape {
+  position: absolute;
+  width: 68px;
+  height: 18px;
+  background: rgba(242, 224, 178, 0.82);
+  border: 1px solid rgba(158, 134, 84, 0.28);
+  top: -9px;
+}
+
+.sk-tape-left { left: 16px; transform: rotate(-5deg); }
+.sk-tape-right { right: 16px; transform: rotate(4deg); }
+
+.sk-hand-title {
+  font-family: var(--font-hand);
+  font-size: 2.2rem;
+  line-height: 1.15;
+  margin: 4px 0 6px;
+  color: #1F2229;
+  font-weight: 400;
+}
+
+.sk-red-stamp {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 2.2px solid #D94136;
+  border-radius: 5px;
+  color: #D94136;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  transform: rotate(-4deg);
+}
+
+.sk-date-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1.5px dashed rgba(43, 45, 52, 0.35);
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+  font-size: 0.76rem;
+  color: #555966;
+}
+
+.sk-journal-heading {
+  font-family: var(--font-hand);
+  font-size: 1.65rem;
+  margin: 0 0 8px;
+  color: #1E2128;
+  font-weight: 400;
+}
+
+.sk-entry-p {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: #2B2D34;
+}
+
+.sk-marker {
+  background: linear-gradient(104deg, rgba(253, 224, 71, 0) 0%, rgba(253, 224, 71, 0.72) 6%, rgba(253, 224, 71, 0.65) 95%, rgba(253, 224, 71, 0) 100%);
+  padding: 0 3px;
+  font-weight: 700;
+}
+
+.sk-red-note {
+  color: #C7352B;
+  font-family: var(--font-hand);
+  font-size: 1.05rem;
+}
+
+.sk-sticky-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sk-sticky {
+  padding: 9px 8px;
+  border-radius: 3px;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  box-shadow: 0 3px 8px rgba(43, 45, 52, 0.14);
+  position: relative;
+}
+
+.sk-sticky.is-yellow { background: #FEF3A5; transform: rotate(-1.6deg); }
+.sk-sticky.is-mint { background: #D3F3E7; transform: rotate(1.4deg); }
+.sk-sticky.is-pink { background: #FADCE0; transform: rotate(-0.8deg); }
+
+.sk-sticky strong {
+  display: block;
+  font-size: 0.78rem;
+  margin-bottom: 3px;
+  color: #1F2229;
+}
+
+.sk-map-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: 8px;
+  background: rgba(255, 253, 246, 0.85);
+}
+
+.sk-rough-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sk-pin-btn {
+  position: absolute;
+  appearance: none;
+  border: 2px solid #FFFFFF;
+  background: #D94136;
+  color: #FFFFFF;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(176, 36, 26, 0.38);
+  transition: transform 150ms ease, background-color 180ms ease;
+  z-index: 6;
+}
+
+.sk-pin-btn:hover { transform: scale(1.14); }
+.sk-pin-btn.is-found { background: #0F766E; box-shadow: 0 3px 8px rgba(15, 118, 110, 0.35); }
+
+.sk-clue-box {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #FFF9E6;
+  border: 1.5px dashed #C7352B;
+  min-height: 76px;
+}
+
+.sk-clue-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #C7352B;
+  margin-bottom: 4px;
+}
+
+.sk-clue-text {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #2B2D34;
+}
+
+.sk-verdict-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sk-suspect-btn {
+  appearance: none;
+  border: 1.8px solid #2B2D34;
+  background: #FFFFFF;
+  color: #2B2D34;
+  border-radius: 7px;
+  padding: 9px 12px;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: background-color 160ms ease, transform 140ms ease, border-color 160ms ease;
+}
+
+.sk-suspect-btn:hover { background: #FEF9D7; transform: translateX(2px); }
+.sk-suspect-btn.is-wrong { border-color: #D94136; background: #FFF1F0; }
+.sk-suspect-btn.is-correct { border-color: #0F766E; background: #E6F7F4; }
+
+.sk-verdict-result {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  background: #F4EFE3;
+  border: 1.5px solid rgba(43, 45, 52, 0.2);
+  font-size: 0.79rem;
+  line-height: 1.58;
+  min-height: 86px;
+}
+
+.sk-solved-seal {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 2px 8px;
+  border: 2px solid #0F766E;
+  color: #0F766E;
+  font-weight: 900;
+  font-size: 0.72rem;
+  border-radius: 4px;
+  transform: rotate(-2deg);
+}
